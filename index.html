@@ -87,9 +87,10 @@ function Level({x}){
 
 function Digest({d}){
  if(!d||!d.overview)return null;
- const today=d.date===day(0);
+ const md=s=>s?s.slice(5):'';
+ const range=d.from?(d.from===d.to?md(d.from):md(d.from)+' 至 '+md(d.to)):'';
  return <section aria-labelledby="digest-h" className="mt-6 rounded-xl bg-panel p-4 sm:p-6">
-  <h2 id="digest-h" className="text-sm font-semibold text-mute">{today?'今日总结':'最近一次总结'}<span className="font-normal">（{d.date}，根据当天收录的 {d.count} 条更新）</span></h2>
+  <h2 id="digest-h" className="text-sm font-semibold text-mute">最新总结<span className="font-normal">（{d.date} 整理，{d.count} 条新收录{range&&'，发布于 '+range}）</span></h2>
   <p className="mt-2 text-lg font-semibold leading-relaxed">{d.overview}</p>
   <ul className="mt-3 space-y-3">
    {(d.points||[]).map((p,i)=><li key={i} className="leading-relaxed">
@@ -126,11 +127,12 @@ function Row({x,mark,toggle,remove}){
     <p className="whitespace-pre-wrap break-words leading-relaxed">{x.raw}</p>
    </details>
    <div className="mt-3 flex flex-wrap items-center gap-2">
-    <Btn on={!!mark.read} onClick={()=>toggle(x.id,'read')}>{mark.read?'已读':'标记已读'}</Btn>
-    <Btn on={!!mark.fav} onClick={()=>toggle(x.id,'fav')}>{mark.fav?'已收藏':'收藏'}</Btn>
+    <Btn on={!!mark.read} onClick={()=>toggle(x,'read')}>{mark.read?'已读':'标记已读'}</Btn>
+    <Btn on={!!mark.fav} onClick={()=>toggle(x,'fav')}>{mark.fav?'已收藏':'收藏'}</Btn>
     {!x.auto&&<button type="button" onClick={()=>remove(x.id)} className="min-h-[40px] px-2 text-sm text-alert">删除</button>}
     {url&&<a href={url} target="_blank" rel="noreferrer" className="inline-flex min-h-[40px] items-center px-2 text-sm text-accent underline underline-offset-2">查看官方原文</a>}
    </div>
+   {x.more?.length>0&&<div className="mt-3 text-sm"><p className="text-mute">同一事件的其他原文</p>{x.more.filter(l=>safeUrl(l.url)).map(l=><a key={l.url} href={l.url} target="_blank" rel="noreferrer" className="block py-1 text-accent underline underline-offset-2">{l.title}</a>)}</div>}
   </div>}
  </article>;
 }
@@ -162,12 +164,14 @@ function App(){
   get('digest.json').then(setDigest).catch(()=>{});
  },[]);
  const theme=()=>{const n=!dark;setDark(n);document.documentElement.classList.toggle('dark',n);try{localStorage.setItem('radar-theme',JSON.stringify(n?'dark':'light'))}catch(e){}};
- const toggle=(id,k)=>setMarks({...marks,[id]:{...marks[id],[k]:!marks[id]?.[k]}});
+ const idsOf=x=>[x.id,...(x.more||[]).map(l=>l.url)];
+ const markOf=x=>({read:idsOf(x).some(i=>marks[i]?.read),fav:idsOf(x).some(i=>marks[i]?.fav)});
+ const toggle=(x,k)=>{const on=!markOf(x)[k],n={...marks};idsOf(x).forEach(i=>n[i]={...n[i],[k]:on});setMarks(n)};
  const reset=()=>{setV('全部');setT('全部');setLv('全部');setQ('');setFav(false);setUnread(false)};
  const filtered=v!=='全部'||t!=='全部'||lv!=='全部'||q.trim()||fav||unread;
  const all=[...items,...auto];
  const rank=x=>x.level==='高'?0:x.level==='低'?2:1;
- const list=all.filter(x=>(v==='全部'||x.vendor===v)&&(t==='全部'||x.type===t)&&(lv==='全部'||x.level===lv)&&(!fav||marks[x.id]?.fav)&&(!unread||!marks[x.id]?.read)&&[x.title,x.source_title,x.raw,x.what,x.use,x.vendor,...(x.who||[])].join(' ').toLowerCase().includes(q.trim().toLowerCase())).sort((a,b)=>b.date.localeCompare(a.date)||rank(a)-rank(b));
+ const list=all.filter(x=>(v==='全部'||x.vendor===v)&&(t==='全部'||x.type===t)&&(lv==='全部'||x.level===lv)&&(!fav||markOf(x).fav)&&(!unread||!markOf(x).read)&&[x.title,x.source_title,x.raw,x.what,x.use,x.vendor,...(x.who||[]),...(x.more||[]).map(l=>l.title)].join(' ').toLowerCase().includes(q.trim().toLowerCase())).sort((a,b)=>b.date.localeCompare(a.date)||rank(a)-rank(b));
  const group=d=>d>=day(0)?'今天':d===day(1)?'昨天':d>=day(6)?'近 7 天':'更早';
  const vendors=['全部',...Object.keys(VENDORS).filter(n=>['OpenAI','Anthropic','Google','Meta'].includes(n)||all.some(x=>x.vendor===n))];
  const add=()=>{
@@ -192,7 +196,7 @@ function App(){
   </div>
   <main>
    {state==='error'&&<p role="alert" className="mt-6 rounded-lg border border-alert p-4 leading-relaxed">{location.protocol==='file:'?'直接双击打开时，浏览器不允许读取 updates.json。请用本地服务器预览，或打开线上网页。':'更新数据没有读取成功，请刷新重试。'}{items.length>0&&'下面只显示你手动导入的更新。'}</p>}
-   {['今天','昨天','近 7 天','更早'].map(g=>{const s=list.filter(x=>group(x.date)===g);return s.length>0&&<section key={g} className="mt-8"><h2 className="border-b border-line pb-2 text-sm font-semibold text-mute">{g}（{s.length}）</h2>{s.map(x=><Row key={x.id} x={x} mark={marks[x.id]||{}} toggle={toggle} remove={id=>setItems(items.filter(i=>i.id!==id))}/>)}</section>})}
+   {['今天','昨天','近 7 天','更早'].map(g=>{const s=list.filter(x=>group(x.date)===g);return s.length>0&&<section key={g} className="mt-8"><h2 className="border-b border-line pb-2 text-sm font-semibold text-mute">{g}（{s.length}）</h2>{s.map(x=><Row key={x.id} x={x} mark={markOf(x)} toggle={toggle} remove={id=>setItems(items.filter(i=>i.id!==id))}/>)}</section>})}
    {state==='loading'&&<p className="mt-10 text-center text-mute">正在读取更新…</p>}
    {state==='ok'&&!list.length&&<div className="mt-10 text-center text-mute"><p>{filtered?'没有符合条件的更新。':'还没有收录任何更新。'}</p>{filtered&&<Btn className="mt-3" onClick={reset}>清除筛选</Btn>}</div>}
   </main>
