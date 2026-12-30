@@ -37,7 +37,7 @@
    "企业用户"
   ],
   "type": "模型升级",
-  "level": "中",
+  "level": "高",
   "why": "",
   "id": "https://openai.com/index/chatgpt-financial-services-updates",
   "url": "https://openai.com/index/chatgpt-financial-services-updates",
@@ -609,7 +609,7 @@
    "付费订阅者"
   ],
   "type": "新功能",
-  "level": "中",
+  "level": "低",
   "why": "",
   "id": "https://claude.com/changelog/personal-finance-privacy-mode",
   "url": "https://claude.com/changelog/personal-finance-privacy-mode",
@@ -701,7 +701,7 @@
    "付费订阅者"
   ],
   "type": "新功能",
-  "level": "中",
+  "level": "低",
   "why": "",
   "id": "https://claude.com/changelog/saved-logins-for-browser-tasks",
   "url": "https://claude.com/changelog/saved-logins-for-browser-tasks",
@@ -909,8 +909,8 @@
    "企业用户"
   ],
   "type": "新功能",
-  "level": "中",
-  "why": "推出了实用的新功能，影响多个平台和计划的用户。",
+  "level": "低",
+  "why": "",
   "id": "https://claude.com/changelog/files-now-work-with-connectors",
   "url": "https://claude.com/changelog/files-now-work-with-connectors",
   "vendor": "Anthropic",
@@ -967,7 +967,7 @@
    "企业用户"
   ],
   "type": "新功能",
-  "level": "低",
+  "level": "中",
   "why": "",
   "id": "https://claude.com/changelog/project-tags-is-now-generally-available",
   "url": "https://claude.com/changelog/project-tags-is-now-generally-available",
@@ -1016,6 +1016,26 @@
    "why": "Introduced practical new features that enhance security and experience."
   },
   "image": "https://assets.claude.com/d9ad0c23ab420eaa9dbcf8eb493f6af376100e8a.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
+ },
+ {
+  "title": "Claude 团队版现支持自动查找验证码",
+  "what": "在使用 Claude 内置浏览器时，如果网站要求两步验证码，Claude 现在可以从连接的应用（如邮箱）中查找验证码，并在你确认后自动填写。",
+  "use": "帮助用户在网页任务中自动查找并填写两步验证码。",
+  "who": [
+   "付费订阅者",
+   "企业用户"
+  ],
+  "type": "新功能",
+  "level": "低",
+  "why": "",
+  "id": "https://claude.com/changelog/claude-finds-verification-codes",
+  "url": "https://claude.com/changelog/claude-finds-verification-codes",
+  "vendor": "Anthropic",
+  "date": "2026-12-18",
+  "source_title": "Have Claude find verification codes on Team plans",
+  "raw": "When a site asks for a two-step verification code partway through a task in the built-in browser in Claude Cowork , Claude in Chrome, or the cloud browser, you can now have Claude find the code in a connected app, like your email, and fill it with your OK. Claude can see the codes it finds, so you c",
+  "added": "2026-12-30",
+  "image": "https://assets.claude.com/d9cdba30c5d563c5edd11c20aa1e4311b4181515.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
  },
  {
   "title": "Claude Code v2.1.352 更新：增强代码审查与MCP工具支持",
@@ -1081,7 +1101,7 @@
    "企业用户"
   ],
   "type": "新功能",
-  "level": "低",
+  "level": "中",
   "why": "",
   "id": "https://claude.com/changelog/smart-reports-mcp",
   "url": "https://claude.com/changelog/smart-reports-mcp",
@@ -1239,7 +1259,49 @@
   "date": "2026-12-17",
   "source_title": "Claude Sheets is now generally available",
   "raw": "Claude Sheets is now generally available and rolling out on all plans, including Free. Ask Claude for a tracker, budget, or model in any chat, and you get a spreadsheet with tabs and formulas that you and your team can keep editing with Claude.\nYou can now also use:\nConnected sheets: Fill a tab from",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "image": "https://assets.claude.com/8ebe0d9b855259bc06981428976162a843695189.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
+ },
+ {
+  "title": "Claude Whiteboards 正式全面推出",
+  "what": "Claude Whiteboards 功能现已结束测试并全面推出，支持团队在共享白板上与 Claude 一起头脑风暴、规划方案或转换文档。该功能正逐步向 Free、Pro、Max、Ultra、Team 和 Enterprise 计划推出。",
+  "use": "帮助团队在共享白板上与 Claude 进行头脑风暴并整理内容。",
+  "who": [
+   "普通用户",
+   "付费订阅者",
+   "企业用户"
+  ],
+  "type": "新功能",
+  "level": "中",
+  "why": "推出面向多层级计划的全新协作白板功能。",
+  "id": "https://claude.com/changelog/claude-whiteboards-is-now-generally-available",
+  "url": "https://claude.com/changelog/claude-whiteboards-is-now-generally-available",
+  "vendor": "Anthropic",
+  "date": "2026-12-17",
+  "source_title": "Claude Whiteboards is now generally available",
+  "raw": "Claude Whiteboards is now generally available and out of the beta it entered in November. Your team brainstorms with Claude on one shared board, where Claude can map out a plan, group everyone's notes by theme, or turn the board into a doc or deck.\nClaude Whiteboards is rolling out to Free, Pro, Max",
+  "added": "2026-12-30",
+  "image": "https://assets.claude.com/4d50a47d48ceeaf7eba9106e853d7ea276071fe1.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
+ },
+ {
+  "title": "Claude Motion 正式全面推出",
+  "what": "Claude Motion 结束测试，在 Team 和 Enterprise 方案中全面可用。它能将图表、文本、形状和图像转换为由 Claude 用代码编写的动画，支持对文字、数字和时间进行编辑。",
+  "use": "帮助用户将图表和图像转换为可通过代码自由编辑的动画。",
+  "who": [
+   "Team 方案用户",
+   "Enterprise 方案用户"
+  ],
+  "type": "新功能",
+  "level": "中",
+  "why": "推出了面向特定方案的正式新功能。",
+  "id": "https://claude.com/changelog/claude-motion-is-now-generally-available",
+  "url": "https://claude.com/changelog/claude-motion-is-now-generally-available",
+  "vendor": "Anthropic",
+  "date": "2026-12-17",
+  "source_title": "Claude Motion is now generally available",
+  "raw": "Claude Motion is now out of beta and generally available on Team and Enterprise plans. You can turn your own charts, text, shapes, and images into animations that Claude writes as code, so you can edit any word, number, or timing.\nOn Enterprise plans, Claude Motion turns on by default on January 6 f",
+  "added": "2026-12-30",
+  "image": "https://assets.claude.com/22097f0cb564b4edc701d0b89d280520bc4e466d.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
  },
  {
   "title": "发布 Gemini Live 1 与 Gemini Live Duplex 1 实时音视频模型",
@@ -1259,7 +1321,8 @@
   "vendor": "Google",
   "date": "2026-12-16",
   "source_title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-  "raw": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1\nDec 16, 2026\n|\nx.com\nFacebook\nLinkedIn\nMail\nCopy link\nToday, we’re announcing Gemini Live 1 and Gemini Live Duplex 1. Built on a shared foundation of low-latency audio-visual dialogue, Gemini Live Duplex 1 debu"
+  "raw": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1\nDec 16, 2026\n|\nx.com\nFacebook\nLinkedIn\nMail\nCopy link\nToday, we’re announcing Gemini Live 1 and Gemini Live Duplex 1. Built on a shared foundation of low-latency audio-visual dialogue, Gemini Live Duplex 1 debu",
+  "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-live-duplex-1-and-gemini-live-1-bundle.width-1300_xoCI79j.png"
  },
  {
   "title": "推出网络安全模型 Gemini Titanium",
@@ -1271,14 +1334,15 @@
    "安全研究员"
   ],
   "type": "新功能",
-  "level": "中",
+  "level": "高",
   "why": "",
   "id": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
   "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
   "vendor": "Google",
   "date": "2026-12-16",
   "source_title": "Advancing frontier cyber defense with Gemini Titanium",
-  "raw": "Advancing frontier cyber defense with Gemini Titanium\nDec 16, 2026\n|\nx.com\nFacebook\nLinkedIn\nMail\nCopy link\nGemini Titanium is our frontier cybersecurity model with state-of-the-art performance for cyber defense.\nRaluca Ada Popa\nDistinguished Research Scientist, Google DeepMind\nShare\nx.com\nFacebook\n"
+  "raw": "Advancing frontier cyber defense with Gemini Titanium\nDec 16, 2026\n|\nx.com\nFacebook\nLinkedIn\nMail\nCopy link\nGemini Titanium is our frontier cybersecurity model with state-of-the-art performance for cyber defense.\nRaluca Ada Popa\nDistinguished Research Scientist, Google DeepMind\nShare\nx.com\nFacebook\n",
+  "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-titanium__blog-cover__16-9.width-1300.png"
  },
  {
   "title": "Claude Code v2.1.349 更新发布",
@@ -1297,7 +1361,8 @@
   "date": "2026-12-16",
   "source_title": "v2.1.349",
   "raw": "What's changed\nAdded subscribing to events from MCP servers (opt-in beta on Pro, Max and Ultra). See https://code.claude.com/docs/en/mcp , and share feedback at https://github.com/anthropics/claude-code/issues\nAdded Claude Platform, a built-in plugin that searches the Claude API docs as you build, o",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "image": ""
  },
  {
   "title": "Meta 发布 Muse Video 2 和 Muse Image 2 模型",
@@ -1317,7 +1382,152 @@
   "date": "2026-12-16",
   "source_title": "Tell Your Story With New Muse Image and Video Features",
   "raw": "Today, we’re introducing new ways to create with Muse, powered by Muse Video 2 and Muse Image 2, our most capable models for creating and editing video and images.\nYou set the creative direction and Muse works as a creative partner, using advanced tools to help you create and edit. Describe what you",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "image": "https://about.fb.com/wp-content/uploads/2026/12/Muse_Image2_Social-Share.png?w=1200"
+ },
+ {
+  "title": "支持使用 Claude 账号登录第三方插件",
+  "what": "用户现在可以使用 Claude 账号注册或登录支持的插件，无需创建单独的登录信息。开发者也可以将 Claude 添加为其插件、应用或网站的登录选项。",
+  "use": "简化第三方插件的登录和账号创建流程。",
+  "who": [
+   "普通用户",
+   "付费订阅者",
+   "企业用户",
+   "API 开发者"
+  ],
+  "type": "新功能",
+  "level": "低",
+  "why": "",
+  "id": "https://claude.com/changelog/sign-in-with-claude-is-now-available",
+  "url": "https://claude.com/changelog/sign-in-with-claude-is-now-available",
+  "vendor": "Anthropic",
+  "date": "2026-12-16",
+  "source_title": "Sign in to plugins with your Claude account",
+  "raw": "You can now sign up for or sign in to supported plugins with your Claude account, so you can add a plugin without creating a separate login.\nSigning in with Claude is in beta on Free, Pro, Max, Ultra, and Team plans, and it's for account creation and login only.\nUsers can now sign in with Claude to ",
+  "added": "2026-12-30",
+  "image": "https://assets.claude.com/d6ee657024f0ded5463ffd405fa1c170b96be584.png?rect=0%2C36%2C1920%2C1008&w=1920&h=1008&fit=crop"
+ },
+ {
+  "title": "Claude for PowerPoint 支持并行构建幻灯片",
+  "what": "Claude for PowerPoint 现在可以同时构建多张幻灯片，从而加快演示文稿的制作速度。它能遵循您添加的演示文稿或模板的外观与惯例，并为您的数据选择合适的图表。",
+  "use": "帮助用户快速并行生成符合模板风格和数据特征的 PowerPoint 幻灯片。",
+  "who": [
+   "Pro 订阅者",
+   "Max 订阅者",
+   "Team 订阅者",
+   "Enterprise 企业用户"
+  ],
+  "type": "新功能",
+  "level": "低",
+  "why": "",
+  "id": "https://claude.com/changelog/claude-for-powerpoint-parallel-slides",
+  "url": "https://claude.com/changelog/claude-for-powerpoint-parallel-slides",
+  "vendor": "Anthropic",
+  "date": "2026-12-16",
+  "source_title": "Claude for PowerPoint now builds slides in parallel",
+  "raw": "Claude for PowerPoint now builds several slides at once, for faster decks.\nClaude also follows the look and conventions of the deck or template you add to, starts from your templates, and picks a chart that fits your data.\nClaude for PowerPoint is generally available on Pro, Max, Team, and Enterpris",
+  "added": "2026-12-30",
+  "image": "https://assets.claude.com/34db7c5f019cf7e9692c7c7e8ea4f76664c686f3.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
+ },
+ {
+  "title": "Claude Enterprise 正式推出 MCP tunnels",
+  "what": "Claude Enterprise 现在正式全面推出 MCP tunnels 功能。它允许用户在不开放入站防火墙端口的情况下，将 Claude 连接到私有网络内部的 MCP 服务器。",
+  "use": "帮助企业在保证网络安全的前提下，连接私有网络内部的 MCP 服务器。",
+  "who": [
+   "企业用户"
+  ],
+  "type": "新功能",
+  "level": "中",
+  "why": "这是一项面向企业用户的重大新功能。",
+  "id": "https://claude.com/changelog/mcp-tunnels-is-generally-available",
+  "url": "https://claude.com/changelog/mcp-tunnels-is-generally-available",
+  "vendor": "Anthropic",
+  "date": "2026-12-16",
+  "source_title": "MCP tunnels are now generally available on Claude Enterprise",
+  "raw": "MCP tunnels are now generally available on Claude Enterprise, so you can connect Claude to MCP servers inside your private network without opening inbound firewall ports.\nTo get access, contact your Anthropic account team.\nYour infrastructure team runs the tunnel software inside your network. Member",
+  "added": "2026-12-30",
+  "image": "https://assets.claude.com/9d9bc61bbf8624f010efc55606709a4d5f6889b1.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
+ },
+ {
+  "title": "Claude Desktop 支持与托管 MCP 服务器收发文件",
+  "what": "Claude Desktop 现已支持将当前会话的文件发送给托管的 MCP 服务器，并保存服务器回传的文件（SSH 和 WSL 会话除外）。该功能默认关闭，可通过配置项开启。",
+  "use": "帮助用户在使用 Claude Desktop 时更方便地与 MCP 服务器交换文件。",
+  "who": [
+   "Claude Desktop 用户",
+   "管理员"
+  ],
+  "type": "新功能",
+  "level": "低",
+  "why": "",
+  "id": "https://claude.com/changelog/desktop-3p-mcp-file-transfers",
+  "url": "https://claude.com/changelog/desktop-3p-mcp-file-transfers",
+  "vendor": "Anthropic",
+  "date": "2026-12-16",
+  "source_title": "You can now send and save files with managed MCP servers",
+  "raw": "In Claude Desktop on third-party (3P) , you can now have Claude send a session's files to the http servers in managedMcpServers and save the files those servers send back, except in SSH and WSL sessions.\nSending files and saving files are each off by default, and mcpFileUploadsEnabled turns on sendi",
+  "added": "2026-12-30",
+  "image": "https://assets.claude.com/077f1de778ca20e0659b9b948308001ab4cd5467.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
+ },
+ {
+  "title": "Claude for Word 新增修订集中展示功能",
+  "what": "Claude for Word 现支持在修订模式下处理对方的批注，Claude 的每次修改都会作为修订返回，并集中列出供用户逐一审核、接受或拒绝。",
+  "use": "帮助用户在 Word 中更方便地批量审核和管理 Claude 的文档修改。",
+  "who": [
+   "Pro 订阅者",
+   "Max 订阅者",
+   "Team 订阅者",
+   "Enterprise 订阅者"
+  ],
+  "type": "新功能",
+  "level": "低",
+  "why": "",
+  "id": "https://claude.com/changelog/claude-for-word-redlining",
+  "url": "https://claude.com/changelog/claude-for-word-redlining",
+  "vendor": "Anthropic",
+  "date": "2026-12-16",
+  "source_title": "Claude for Word now lists its redlines in one place",
+  "raw": "You can now ask Claude for Word to work through a counterparty's markup. In tracked changes mode, each edit Claude makes comes back as a tracked change. The changes are listed in one place, so you review them and accept or reject each one yourself.\nThe new editing and redlining experience is availab",
+  "added": "2026-12-30",
+  "image": "https://assets.claude.com/5b2ede1d43ee077caa80bbf6842fef349ca41982.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
+ },
+ {
+  "title": "Claude 平台全面支持 OpenTelemetry 追踪",
+  "what": "OpenTelemetry 追踪现已在 Claude 平台上全面可用，包括 AWS 上的 Claude 平台和 Google Cloud 上的 Claude 模型。用户可以追踪消息批处理 API 请求、跟踪 MCP 服务器的工具使用情况，并通过最终用户追踪 token 使用量和错误。",
+  "use": "帮助开发者使用与 OpenTelemetry 兼容的工具追踪请求、工具使用、token 消耗和错误。",
+  "who": [
+   "API 开发者",
+   "企业用户"
+  ],
+  "type": "API/开发者",
+  "level": "中",
+  "why": "为开发者带来重要的监控和追踪新功能",
+  "id": "https://claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available",
+  "url": "https://claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available",
+  "vendor": "Anthropic",
+  "date": "2026-12-16",
+  "source_title": "OpenTelemetry for the Claude Platform is generally available",
+  "raw": "OpenTelemetry tracing is now generally available on the Claude Platform, including Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed). You can now trace Message Batches API requests, follow tool use into your MCP servers, and track token usage and errors by end user. It wor",
+  "added": "2026-12-30",
+  "image": "https://assets.claude.com/f66071070c4701ea2c37fc01b3c0f83623cf29d3.jpg?w=2400&h=1260&fit=crop"
+ },
+ {
+  "title": "Claude API 推出官方 Rust SDK（公测版）",
+  "what": "Anthropic 推出了适用于 Claude API 的全新 Rust SDK（公测版），可通过 crates.io 安装。它支持类型化的请求与响应、流式传输、结构化输出、自动重试、分页以及 OpenTelemetry 追踪。",
+  "use": "帮助开发者使用 Rust 语言更便捷地调用 Claude API 及各大云平台上的 Claude 模型。",
+  "who": [
+   "API 开发者"
+  ],
+  "type": "API/开发者",
+  "level": "中",
+  "why": "面向开发者的重要新工具发布。",
+  "id": "https://claude.com/changelog/rust-sdk-for-claude-api",
+  "url": "https://claude.com/changelog/rust-sdk-for-claude-api",
+  "vendor": "Anthropic",
+  "date": "2026-12-16",
+  "source_title": "Rust SDK for the Claude API is now available",
+  "raw": "You can now build with the Claude API in Rust using the new Rust SDK , in public beta. To start, install it from crates.io with cargo add anthropic . Requests and responses are typed, and the SDK also supports streaming, structured outputs, retries, pagination, and tracing with OpenTelemetry.\nThe Ru",
+  "added": "2026-12-30",
+  "image": "https://assets.claude.com/5ce3f4cb165626b0f40bb29434c14f253a691153.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
  },
  {
   "title": "谷歌发布全新音乐生成模型 Lyria 4",
@@ -1336,6 +1546,7 @@
   "vendor": "Google",
   "date": "2026-12-15",
   "source_title": "Lyria 4: Evolving music generation into co-production",
-  "raw": "Lyria 4: Evolving music generation into co-production\nDec 15, 2026\n|\nx.com\nFacebook\nLinkedIn\nMail\nCopy link\nDeep musical understanding, exceptional editing, and studio-grade sound — built to collaborate with musicians from first spark to finished track.\nThe Lyria Team\nShare\nx.com\nFacebook\nLinkedIn\nM"
+  "raw": "Lyria 4: Evolving music generation into co-production\nDec 15, 2026\n|\nx.com\nFacebook\nLinkedIn\nMail\nCopy link\nDeep musical understanding, exceptional editing, and studio-grade sound — built to collaborate with musicians from first spark to finished track.\nThe Lyria Team\nShare\nx.com\nFacebook\nLinkedIn\nM",
+  "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/lyria_blog_social-share_16-9.width-1300.png"
  }
 ]
