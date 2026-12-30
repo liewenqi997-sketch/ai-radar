@@ -1,25 +1,5 @@
 [
  {
-  "title": "Google 发布 Gemini Helium 等多款 AI 模型与功能",
-  "what": "Google 公布了 12 月的多项 AI 更新，推出 Gemini Helium、Gemini Titanium、Nano Banana 3、Lyria 4 等多款新模型，并升级了 Gemini Agent、Google Flow 及 Chrome 等产品的功能。",
-  "use": "帮助用户和开发者获得更高性能的 AI 智能、图像与音乐创作、代码安全检测以及更高效的日常办公助手。",
-  "who": [
-   "普通用户",
-   "API 开发者",
-   "企业用户"
-  ],
-  "type": "新功能",
-  "level": "高",
-  "why": "包含多个主力模型更新、重大功能发布及 API 变更。",
-  "id": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
-  "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
-  "vendor": "Google",
-  "date": "2026-12-29",
-  "source_title": "The latest AI news we announced in December 2026",
-  "raw": "The latest AI news we announced in December 2026\nDec 29, 2026\n|\nx.com\nFacebook\nLinkedIn\nMail\nCopy link\nHere’s a recap of some of our biggest updates from December, including Gemini Helium, Gemini Titanium, and Nano Banana 3.\nNews from Google Team\nShare\nx.com\nFacebook\nLinkedIn\nMail\nCopy link\n. Inlini",
-  "added": "2026-12-30"
- },
- {
   "title": "Claude Code 发布 v2.1.358 版本",
   "what": "发布了 v2.1.358 版本。在 Windows 系统上，改进了 Git Bash 中自动模式对 rm 命令的检查，针对目标未明确写出的情况进行优化。",
   "use": "帮助 Windows 用户在使用 Git Bash 时更流畅地处理删除操作。",
@@ -64,7 +44,7 @@
    "API 开发者"
   ],
   "type": "新功能",
-  "level": "高",
+  "level": "中",
   "why": "引入了影响实际安全和工作流的新防御功能。",
   "id": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
   "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
@@ -82,7 +62,7 @@
    "API 开发者"
   ],
   "type": "API/开发者",
-  "level": "中",
+  "level": "高",
   "why": "功能停用，影响相关开发工具用户。",
   "id": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default",
   "url": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default",
@@ -111,7 +91,13 @@
   "date": "2026-12-22",
   "source_title": "How we got Gemini back to the frontier",
   "raw": "How we got Gemini back to the frontier\nDec 22, 2026\n|\nx.com\nFacebook\nLinkedIn\nMail\nCopy link\nGoogle DeepMind VP Melvin Johnson goes behind the scenes of building our newest models, Gemini Neon and now Helium, sharing how his team handles post-training, builds safe agents, and tests models with 100,0",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "more": [
+   {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+    "title": "发布新模型 Gemini Helium"
+   }
+  ]
  },
  {
   "title": "API keys 仅能查看和测试 telemetry destinations",
@@ -122,7 +108,7 @@
    "企业用户"
   ],
   "type": "API/开发者",
-  "level": "中",
+  "level": "低",
   "why": "API 权限变更影响开发者的配置流程。",
   "id": "https://claude.com/changelog/api-keys-view-telemetry-destinations",
   "url": "https://claude.com/changelog/api-keys-view-telemetry-destinations",
@@ -153,20 +139,29 @@
   "added": "2026-12-30"
  },
  {
-  "title": "v2.1.354 版本更新：推出 Claude 5.6 模型及多项新功能",
-  "what": "新增了 Claude Opus 5.6 和 Claude Sonnet 5.6 模型，将其设为多数计划和提供商的默认版本；更新了账户保存的模型选择、默认努力程度及企业版控制；新增了连接器发送和保存本地文件、快捷键设置努力程度、沙盒文件系统路径限制、会话恢复提示、自动内存超限警告、全屏宽表格鼠标横向滚动及 iTerm2 中的图片缩略图等功能；修复了部分 JSON 架构报告及更新问题。",
-  "use": "使用快捷键 Shift+Up/Down 为最新的 5.6 模型设置努力程度。",
+  "title": "新增 Claude Opus 5.6 与 Sonnet 5.6 模型及多项功能更新",
+  "what": "新增了 Claude Opus 5.6 和 Sonnet 5.6 模型，更新了默认模型及相关端点设置。同时加入了发送与保存本地文件、调整工作强度快捷键及多项错误修复。",
+  "use": "让用户和开发者使用最新的 Claude 5.6 模型并管理文件与快捷操作。",
   "who": [
    "普通用户",
-   "Pro 订阅者",
-   "API 开发者"
+   "API 开发者",
+   "企业用户"
   ],
-  "type": "新功能",
+  "type": "模型升级",
+  "level": "高",
+  "why": "引入了新的旗舰模型及默认模型变更。",
   "id": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
   "vendor": "Anthropic",
   "date": "2026-12-21",
-  "raw": "What's changed \n \n Added Claude Opus 5.6 ( claude-opus-5-6 ), now the default Opus model on most plans and providers — 1M context, $4/$20 per Mtok \n Added Claude Sonnet 5.6 ( claude-sonnet-5-6 ), now the default Sonnet model on most plans and providers — 1M context, $2/$10 per Mtok \n Changed Opus 5."
+  "source_title": "v2.1.354",
+  "raw": "What's changed\nAdded Claude Opus 5.6 ( claude-opus-5-6 ), now the default Opus model on most plans and providers — 1M context, $4/$20 per Mtok\nAdded Claude Sonnet 5.6 ( claude-sonnet-5-6 ), now the default Sonnet model on most plans and providers — 1M context, $2/$10 per Mtok\nChanged Opus 5.5 and So",
+  "more": [
+   {
+    "url": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6",
+    "title": "推出 Claude Opus 5.6 和 Sonnet 5.6 模型"
+   }
+  ]
  },
  {
   "title": "OpenAI 推出 Voyager 计划与 GPT-Ada 模型",
@@ -195,7 +190,7 @@
    "普通用户"
   ],
   "type": "新功能",
-  "level": "高",
+  "level": "中",
   "why": "推出了全新的多用户协作 AI 功能。",
   "id": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
   "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
@@ -252,7 +247,7 @@
    "API 开发者"
   ],
   "type": "API/开发者",
-  "level": "中",
+  "level": "低",
   "why": "为企业级管理增加了新的 API 功能。",
   "id": "https://claude.com/changelog/better-time-estimates",
   "url": "https://claude.com/changelog/better-time-estimates",
@@ -260,7 +255,17 @@
   "date": "2026-12-21",
   "source_title": "Better time estimates in Claude Opus 5.6 and Claude Sonnet 5.6",
   "raw": "Dec 21, 2026 Admin API now returns Claude Academy enrollments\nThrough the Admin API, eligible Claude Enterprise organizations can now read their current members' Claude Academy enrollments, status, and completion dates for courses that count toward the organization.\nGenerally available Admin control",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "more": [
+   {
+    "url": "https://claude.com/changelog/thinking-summaries-no-longer-stream",
+    "title": "Admin API 支持查看 Claude Academy 注册信息"
+   },
+   {
+    "url": "https://claude.com/changelog/academy-enrollments-in-the-admin-api",
+    "title": "Admin API 新增 Claude Academy 报名信息查询"
+   }
+  ]
  },
  {
   "title": "Anthropic 推出 /eval-builder 新功能",
@@ -296,25 +301,6 @@
   "date": "2026-12-21",
   "source_title": "Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6",
   "raw": "Claude Opus 5.6 and Claude Sonnet 5.6 use Structured Outputs v2 , a breaking change: the API no longer guarantees that a response matches your schema. This applies to JSON outputs and strict tool use.\nIf a response can't match, it ends with a new stop reason, schema_enforcement_failed . On Amazon Be",
-  "added": "2026-12-30"
- },
- {
-  "title": "Admin API 支持查看 Claude Academy 注册信息",
-  "what": "Admin API 现在支持符合条件的 Claude Enterprise 组织读取其当前成员的 Claude Academy 课程注册、状态和完成日期。",
-  "use": "帮助企业组织通过 API 管理和查看成员的 Claude Academy 学习进度。",
-  "who": [
-   "企业用户",
-   "API 开发者"
-  ],
-  "type": "API/开发者",
-  "level": "中",
-  "why": "为企业管理员提供了实用的数据查询能力。",
-  "id": "https://claude.com/changelog/thinking-summaries-no-longer-stream",
-  "url": "https://claude.com/changelog/thinking-summaries-no-longer-stream",
-  "vendor": "Anthropic",
-  "date": "2026-12-21",
-  "source_title": "Thinking summaries no longer stream on Claude Opus 5.6 and Claude Sonnet 5.6",
-  "raw": "Dec 21, 2026 Admin API now returns Claude Academy enrollments\nThrough the Admin API, eligible Claude Enterprise organizations can now read their current members' Claude Academy enrollments, status, and completion dates for courses that count toward the organization.\nGenerally available Admin control",
   "added": "2026-12-30"
  },
  {
@@ -355,22 +341,66 @@
   "added": "2026-12-30"
  },
  {
-  "title": "MCP 服务器技能正式发布及多项修复",
-  "what": "MCP 服务器的技能现在全面可用，新增了多个命令行与显示选项，并修复了大量关于命令执行、MCP 连接、界面显示和稳定性的小错误。",
-  "use": "帮助用户更好地使用 MCP 技能、管理终端交互并提升 Claude Code 的稳定性。",
+  "title": "Claude 推出 3D Builds 功能（Beta版）",
+  "what": "Anthropic 推出了 Claude 3D Builds 功能，目前处于 beta 阶段。用户可以通过描述、照片、草图或 CAD 文件来设计 3D 模型，进行模拟测试，并导出用于 3D 打印的 STL 或 3MF 文件，或用于 CAD 软件的 STEP 文件。",
+  "use": "帮助用户根据描述或图片设计 3D 模型、运行模拟测试并导出打印文件。",
   "who": [
-   "API 开发者",
-   "普通用户"
+   "Pro订阅者",
+   "Max订阅者",
+   "Ultra订阅者"
   ],
   "type": "新功能",
   "level": "中",
-  "why": "新增了 MCP 技能和多项重要功能与修复。",
-  "id": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
-  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+  "why": "推出了面向特定订阅用户的全新 3D 设计功能。",
+  "id": "https://claude.com/changelog/design-3d-parts-in-claude",
+  "url": "https://claude.com/changelog/design-3d-parts-in-claude",
   "vendor": "Anthropic",
-  "date": "2026-12-18",
-  "source_title": "v2.1.353",
-  "raw": "What's changed\nSkills from MCP servers are now generally available\nAdded earlier_results to claude -p --output-format json : the answers of earlier turns, when background work starts another turn\nAdded ctrl+x d to deny a blocked site or command and go on to the next prompt\nAdded image thumbnails to ",
+  "date": "2026-12-21",
+  "source_title": "Introducing Claude 3D Builds, now in beta",
+  "raw": "Design it: Start with a description, photo, sketch, or CAD file. Ask Claude for changes, or adjust the model yourself.\nTry it: See how your design behaves in a simulation, or run a stress test to see an early estimate of where a part might bend or break. It's an estimate, so test anything that holds",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "MCP 服务器技能正式开放使用",
+  "what": "MCP 服务器技能功能已结束测试，正式全面可用。连接 MCP 服务器时，它会为 Claude 提供执行特定任务的指令和工具。",
+  "use": "帮助 Claude 通过连接的 MCP 服务器获得执行特定任务的指令和工具。",
+  "who": [
+   "付费订阅者",
+   "企业用户"
+  ],
+  "type": "新功能",
+  "level": "中",
+  "why": "引入了一项面向多端用户的正式新功能。",
+  "id": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available",
+  "url": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available",
+  "vendor": "Anthropic",
+  "date": "2026-12-19",
+  "source_title": "Skills from MCP servers are now generally available",
+  "raw": "Skills over MCP is out of beta. When you connect an MCP server, it can give Claude skills, the instructions for doing a task well, alongside its tools. The feature is on for Pro, Max, and Ultra plans with no switch to set.\nOn Team and Enterprise plans, it's off by default, and your organization can ",
+  "added": "2026-12-30",
+  "more": [
+   {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+    "title": "MCP 服务器技能正式发布及多项修复"
+   }
+  ]
+ },
+ {
+  "title": "Personal Finance 推出隐私模式",
+  "what": "Personal Finance 新增隐私模式，可隐藏账户余额，聊天记录不隐藏。用户可在网页端、桌面端或移动端开启该模式，并支持通过面容 ID、指纹或密码解锁查看余额。",
+  "use": "帮助用户在日常使用中保护账户余额隐私。",
+  "who": [
+   "付费订阅者"
+  ],
+  "type": "新功能",
+  "level": "中",
+  "why": "属于面向特定功能的常规更新。",
+  "id": "https://claude.com/changelog/personal-finance-privacy-mode",
+  "url": "https://claude.com/changelog/personal-finance-privacy-mode",
+  "vendor": "Anthropic",
+  "date": "2026-12-19",
+  "source_title": "Privacy mode for Personal Finance is now available",
+  "raw": "Privacy mode now hides your balances in Personal Finance , though your chats aren't hidden.\nOn the web or desktop, go to Personal Finance > 3 dots menu > Turn on privacy mode . On iPhone or Android, turn it on in Personal Finance > Settings > Privacy mode , and while it's on, you can show your balan",
   "added": "2026-12-30"
  },
  {
@@ -394,27 +424,6 @@
   "added": "2026-12-30"
  },
  {
-  "title": "发布新模型 Gemini Helium",
-  "what": "Google 推出了全新的 Gemini Helium 模型，专为高容量工作负载、复杂多步骤任务和高频编程而设计。相比旧模型，它具备更快的速度、更低的延迟和成本，且输出 token 更少。该模型已在 Gemini API、Google AI Studio、Gemini 应用等多个平台推出。",
-  "use": "帮助用户和开发者更快速、低成本地完成复杂编程、多步骤工作流、日常任务处理及数据分析。",
-  "who": [
-   "API 开发者",
-   "企业用户",
-   "普通用户",
-   "付费订阅者"
-  ],
-  "type": "新功能",
-  "level": "高",
-  "why": "推出了全新的主力 AI 模型并公布了定价与适用平台。",
-  "id": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
-  "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
-  "vendor": "Google",
-  "date": "2026-12-18",
-  "source_title": "Introducing Gemini Helium",
-  "raw": "Introducing Gemini Helium\nDec 18, 2026\n|\nx.com\nFacebook\nLinkedIn\nMail\nCopy link\nBringing best-in-class intelligence with speed and efficiency for high volume workflows\nKoray Kavukcuoglu\nSVP, Google DeepMind and Chief AI Architect, Google\nShare\nx.com\nFacebook\nLinkedIn\nMail\nCopy link\n. Inlining them h",
-  "added": "2026-12-30"
- },
- {
   "title": "OpenAI 推出 ChatGPT for Marketing 插件",
   "what": "OpenAI 推出了 ChatGPT for Marketing 插件，将 ChatGPT 与各种营销工具连接。它可以调用客户研究、品牌指南和过去的营销活动，帮助团队规划、创建和衡量营销项目。",
   "use": "帮助营销团队利用已有工具和品牌资料快速规划、创建和衡量营销活动。",
@@ -424,7 +433,7 @@
    "API 开发者"
   ],
   "type": "新功能",
-  "level": "高",
+  "level": "中",
   "why": "推出了全新的营销插件和生态工具连接功能。",
   "id": "https://openai.com/index/market-beyond-your-means",
   "url": "https://openai.com/index/market-beyond-your-means",
@@ -435,6 +444,62 @@
   "added": "2026-12-30"
  },
  {
+  "title": "Claude 浏览器任务支持保存登录信息",
+  "what": "Claude 浏览器任务现在支持保存登录信息，以便下次自动登录。用户可在登录时选择保存，并设置每次批准或自动允许登录。",
+  "use": "帮助用户在使用 Claude 浏览器任务时免去重复输入的麻烦，实现自动登录。",
+  "who": [
+   "付费订阅者"
+  ],
+  "type": "新功能",
+  "level": "中",
+  "why": "推出了一项实用的新功能，优化了浏览器任务体验。",
+  "id": "https://claude.com/changelog/saved-logins-for-browser-tasks",
+  "url": "https://claude.com/changelog/saved-logins-for-browser-tasks",
+  "vendor": "Anthropic",
+  "date": "2026-12-18",
+  "source_title": "Saved logins for Claude's browser tasks",
+  "raw": "You can now save a login so Claude can sign in for you next time. The browser enters your password, and password fields are hidden from Claude.\nTo start, select Save for next time when you sign in to a site during a browser task.\nBy default, saved passwords are locked with your passkey, and you appr",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "2027年2月16日起自动模式调整",
+  "what": "从2027年2月16日起，自动模式将强制进行服务器端安全检查，客户端检查将停止工作。用户需要更新相关客户端、SDK、网关或运行环境以避免失去访问权限。",
+  "use": "帮助用户在更新后继续正常使用自动模式及相关脚本和CI任务。",
+  "who": [
+   "普通用户",
+   "API 开发者"
+  ],
+  "type": "API/开发者",
+  "level": "高",
+  "why": "涉及功能停用与不兼容变更，需在期限前更新。",
+  "id": "https://claude.com/changelog/auto-mode-changes-february-16",
+  "url": "https://claude.com/changelog/auto-mode-changes-february-16",
+  "vendor": "Anthropic",
+  "date": "2026-12-18",
+  "source_title": "Auto mode changes on February 16, 2027",
+  "raw": "Starting February 16, 2027, auto mode will require server-side safety checks, and client-side checks will stop working. To keep using auto mode:\nClaude products: Update to Claude Code 2.1.345 or later and Claude Desktop 19.9903.1 or later.\nGateways: If you use an LLM gateway or proxy, make sure it p",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "企业版 Claude 默认开启网络搜索",
+  "what": "新企业组织将默认开启网络搜索功能。现有未保存相关设置的企业组织也将在 2027 年 1 月 15 日自动开启，且该功能会添加至可使用聊天的自定义角色中。",
+  "use": "让 Claude 能够搜索网络并读取链接页面。",
+  "who": [
+   "企业用户",
+   "API 开发者"
+  ],
+  "type": "新功能",
+  "level": "中",
+  "why": "涉及企业版默认功能的变更及配置调整。",
+  "id": "https://claude.com/changelog/web-search-on-by-default",
+  "url": "https://claude.com/changelog/web-search-on-by-default",
+  "vendor": "Anthropic",
+  "date": "2026-12-18",
+  "source_title": "Web search turns on by default",
+  "raw": "Web search is on by default for new Enterprise organizations. On January 15, 2027, it also turns on for existing Enterprise organizations that haven't saved a setting for it, and is added to custom roles that can use chat.\nWeb search lets Claude search the web and read linked pages. Search results c",
+  "added": "2026-12-30"
+ },
+ {
   "title": "Claude Code v2.1.352 更新：增强代码审查与MCP工具支持",
   "what": "Anthropic 推出了 Claude Code v2.1.352 更新。本次更新新增了带 --stack 参数的代码审查、MCP 工具参数的 deny/ask 规则支持，以及多项错误修复和性能改进。",
   "use": "帮助开发者更高效地进行多分支代码审查、配置 MCP 工具访问权限及提升工具稳定性。",
@@ -442,7 +507,7 @@
    "API 开发者"
   ],
   "type": "新功能",
-  "level": "中",
+  "level": "低",
   "why": "包含多项实用的开发工具新功能与错误修复。",
   "id": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
@@ -482,7 +547,7 @@
    "安全研究员"
   ],
   "type": "新功能",
-  "level": "高",
+  "level": "中",
   "why": "推出了全新的主力网络安全模型及访问层级。",
   "id": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
   "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
@@ -500,7 +565,7 @@
    "付费订阅者"
   ],
   "type": "新功能",
-  "level": "中",
+  "level": "低",
   "why": "包含多项新功能和大量问题修复，提升了开发体验。",
   "id": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
