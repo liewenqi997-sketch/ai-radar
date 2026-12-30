@@ -730,7 +730,7 @@
    "API 开发者"
   ],
   "type": "API/开发者",
-  "level": "中",
+  "level": "高",
   "why": "",
   "id": "https://claude.com/changelog/auto-mode-changes-february-16",
   "url": "https://claude.com/changelog/auto-mode-changes-february-16",
@@ -996,7 +996,7 @@
    "企业用户"
   ],
   "type": "新功能",
-  "level": "低",
+  "level": "中",
   "why": "",
   "id": "https://claude.com/changelog/secure-form-pins-and-api-keys",
   "url": "https://claude.com/changelog/secure-form-pins-and-api-keys",
@@ -1083,7 +1083,7 @@
    "企业用户"
   ],
   "type": "新功能",
-  "level": "低",
+  "level": "中",
   "why": "",
   "id": "https://claude.com/changelog/claude-data-certified-queries-live-sharing-ga",
   "url": "https://claude.com/changelog/claude-data-certified-queries-live-sharing-ga",
@@ -1111,7 +1111,7 @@
    "企业用户"
   ],
   "type": "新功能",
-  "level": "低",
+  "level": "中",
   "why": "",
   "id": "https://claude.com/changelog/smart-reports-mcp",
   "url": "https://claude.com/changelog/smart-reports-mcp",
@@ -1230,7 +1230,7 @@
    "付费订阅者"
   ],
   "type": "新功能",
-  "level": "低",
+  "level": "中",
   "why": "",
   "id": "https://claude.com/changelog/dictate-with-quick-write",
   "url": "https://claude.com/changelog/dictate-with-quick-write",
@@ -1293,7 +1293,7 @@
    "企业用户"
   ],
   "type": "新功能",
-  "level": "高",
+  "level": "中",
   "why": "",
   "id": "https://claude.com/changelog/claude-whiteboards-is-now-generally-available",
   "url": "https://claude.com/changelog/claude-whiteboards-is-now-generally-available",
@@ -1449,7 +1449,7 @@
    "企业用户"
   ],
   "type": "新功能",
-  "level": "高",
+  "level": "中",
   "why": "",
   "id": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
   "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
@@ -1547,7 +1547,7 @@
    "企业用户"
   ],
   "type": "新功能",
-  "level": "低",
+  "level": "中",
   "why": "",
   "id": "https://claude.com/changelog/mcp-tunnels-is-generally-available",
   "url": "https://claude.com/changelog/mcp-tunnels-is-generally-available",
@@ -1640,7 +1640,7 @@
    "企业用户"
   ],
   "type": "API/开发者",
-  "level": "低",
+  "level": "中",
   "why": "",
   "id": "https://claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available",
   "url": "https://claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available",
@@ -1727,7 +1727,7 @@
    "API 开发者"
   ],
   "type": "模型升级",
-  "level": "中",
+  "level": "高",
   "why": "",
   "id": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
   "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
