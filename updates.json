@@ -26,8 +26,8 @@
    "企业用户"
   ],
   "type": "模型升级",
-  "level": "高",
-  "why": "引入了主力新模型及面向金融行业的重大功能升级。",
+  "level": "中",
+  "why": "",
   "id": "https://openai.com/index/chatgpt-financial-services-updates",
   "url": "https://openai.com/index/chatgpt-financial-services-updates",
   "vendor": "OpenAI",
@@ -62,8 +62,8 @@
    "API 开发者"
   ],
   "type": "API/开发者",
-  "level": "高",
-  "why": "功能停用，影响相关开发工具用户。",
+  "level": "中",
+  "why": "",
   "id": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default",
   "url": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default",
   "vendor": "Anthropic",
@@ -275,8 +275,8 @@
    "符合条件的 Claude 订阅者"
   ],
   "type": "新功能",
-  "level": "中",
-  "why": "新增了实用的代码审查评估和调优功能。",
+  "level": "低",
+  "why": "",
   "id": "https://claude.com/changelog/eval-builder-for-code-review-beta",
   "url": "https://claude.com/changelog/eval-builder-for-code-review-beta",
   "vendor": "Anthropic",
@@ -293,8 +293,8 @@
    "API 开发者"
   ],
   "type": "API/开发者",
-  "level": "高",
-  "why": "属于 API 的破坏性变更，需应用进行适配。",
+  "level": "中",
+  "why": "",
   "id": "https://claude.com/changelog/structured-outputs-v2",
   "url": "https://claude.com/changelog/structured-outputs-v2",
   "vendor": "Anthropic",
@@ -311,8 +311,8 @@
    "API 开发者"
   ],
   "type": "API/开发者",
-  "level": "高",
-  "why": "涉及 API 行为破坏性变更与计费规则调整。",
+  "level": "中",
+  "why": "",
   "id": "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on",
   "url": "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on",
   "vendor": "Anthropic",
@@ -393,8 +393,8 @@
    "付费订阅者"
   ],
   "type": "新功能",
-  "level": "中",
-  "why": "属于面向特定功能的常规更新。",
+  "level": "低",
+  "why": "",
   "id": "https://claude.com/changelog/personal-finance-privacy-mode",
   "url": "https://claude.com/changelog/personal-finance-privacy-mode",
   "vendor": "Anthropic",
@@ -451,8 +451,8 @@
    "付费订阅者"
   ],
   "type": "新功能",
-  "level": "中",
-  "why": "推出了一项实用的新功能，优化了浏览器任务体验。",
+  "level": "低",
+  "why": "",
   "id": "https://claude.com/changelog/saved-logins-for-browser-tasks",
   "url": "https://claude.com/changelog/saved-logins-for-browser-tasks",
   "vendor": "Anthropic",
@@ -470,8 +470,8 @@
    "API 开发者"
   ],
   "type": "API/开发者",
-  "level": "高",
-  "why": "涉及功能停用与不兼容变更，需在期限前更新。",
+  "level": "中",
+  "why": "",
   "id": "https://claude.com/changelog/auto-mode-changes-february-16",
   "url": "https://claude.com/changelog/auto-mode-changes-february-16",
   "vendor": "Anthropic",
@@ -500,6 +500,156 @@
   "added": "2026-12-30"
  },
  {
+  "title": "Claude Code 推出自托管 Agent Proxy 测试版",
+  "what": "Anthropic 推出了 Claude Code 的自托管 Agent Proxy 测试版，这是一个可在本地网络中运行的 Linux 程序，用于在 Claude Code 会话与所调用的服务之间进行请求检查和凭证添加。",
+  "use": "帮助团队在本地网络中安全地管理和审计 Claude Code 的外部请求与凭证。",
+  "who": [
+   "Team 组织",
+   "Enterprise 组织"
+  ],
+  "type": "API/开发者",
+  "level": "低",
+  "why": "",
+  "id": "https://claude.com/changelog/proxy-for-self-hosted-claude-code",
+  "url": "https://claude.com/changelog/proxy-for-self-hosted-claude-code",
+  "vendor": "Anthropic",
+  "date": "2026-12-18",
+  "source_title": "The self-hosted Agent Proxy for Claude Code is now available in beta",
+  "raw": "You can now run the self-hosted Agent Proxy , a Linux program, in your network between self-hosted Claude Code sessions and the services they call. It checks each request with Anthropic's servers and adds your credentials to allowed requests.\nThe proxy runs in your network, but some session data sti",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "Claude 语音模式支持分派任务并后台执行",
+  "what": "在语音模式下，你可以让 Claude 执行制作演示文稿、写文档或更新电子表格等任务，并在它工作时继续对话。Claude 会在对话中告诉你结果，你可以在同一聊天中打开完成的工作。",
+  "use": "帮助用户在语音对话时直接安排 Claude 完成复杂的生产力任务。",
+  "who": [
+   "付费订阅者",
+   "企业用户"
+  ],
+  "type": "新功能",
+  "level": "中",
+  "why": "新增了实用的语音分派任务功能。",
+  "id": "https://claude.com/changelog/request-work-in-voice-mode",
+  "url": "https://claude.com/changelog/request-work-in-voice-mode",
+  "vendor": "Anthropic",
+  "date": "2026-12-18",
+  "source_title": "Give Claude tasks in voice mode",
+  "raw": "In voice mode, you can now give Claude a task, like making a presentation, writing a document, or updating a spreadsheet, and keep talking while it works. Claude tells you about the results during the conversation, and you open the finished work in the same chat.\nTo start, start voice mode in a chat",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "Claude for Government 推出使用情况和费用查看功能",
+  "what": "Claude for Government 的组织所有者和租户管理员现在可以查看按成员、产品和模型统计的使用情况和预计费用，并支持下载 CSV 文件。同时推出了用于获取使用量和成本数据的 Analytics API。",
+  "use": "帮助组织管理者监控使用情况和费用，并将其导入自己的工具中。",
+  "who": [
+   "企业用户"
+  ],
+  "type": "新功能",
+  "level": "低",
+  "why": "",
+  "id": "https://claude.com/changelog/government-usage-and-spend-views",
+  "url": "https://claude.com/changelog/government-usage-and-spend-views",
+  "vendor": "Anthropic",
+  "date": "2026-12-18",
+  "source_title": "Usage and estimated spend views are now available in Claude for Government",
+  "raw": "Organization Owners in Claude for Government can now open the Breakdown tab to see usage and estimated spend by member, product, and model, and download the figures as a CSV file. The tab is in beta, and nothing changes for members. Anthropic-managed seats show usage but no spend.\nTo bring usage and",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "侧边栏 Artifacts 更名为 Your library",
+  "what": "侧边栏的 Artifacts 行已更名为 Your library，用户可以在一个地方同时查看旧聊天记录和 artifacts。现有聊天和 artifacts 都保留在原处。网页版和 Claude Desktop 的 Free、Pro、Max 和 Ultra 套餐均可使用。",
+  "use": "帮助用户在同一个地方统一查找过去的聊天记录和 artifacts。",
+  "who": [
+   "普通用户",
+   "付费订阅者"
+  ],
+  "type": "新功能",
+  "level": "低",
+  "why": "仅为界面重命名与分类整合的小更新",
+  "id": "https://claude.com/changelog/your-library",
+  "url": "https://claude.com/changelog/your-library",
+  "vendor": "Anthropic",
+  "date": "2026-12-18",
+  "source_title": "Your library is now available",
+  "raw": "The sidebar's Artifacts row is now Your library, so you can get back to older chats and your artifacts from one place. To get started, open Your library in the sidebar. Your existing chats and artifacts are all still there.\nYour library is available on Free, Pro, Max, and Ultra plans on the web and ",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "Claude 支持通过连接器传输文件",
+  "what": "你可以让 Claude 将文件发送到已连接的应用，或者保存应用提供的文件。该功能支持添加了文件支持的目录连接器，并在向每个应用发送第一个文件前进行询问。",
+  "use": "帮助用户在 Claude 与云存储等已连接应用之间传输和保存文件。",
+  "who": [
+   "普通用户",
+   "付费订阅者",
+   "企业用户"
+  ],
+  "type": "新功能",
+  "level": "中",
+  "why": "推出了实用的新功能，影响多个平台和计划的用户。",
+  "id": "https://claude.com/changelog/files-now-work-with-connectors",
+  "url": "https://claude.com/changelog/files-now-work-with-connectors",
+  "vendor": "Anthropic",
+  "date": "2026-12-18",
+  "source_title": "Transfer files with connectors",
+  "raw": "You can now ask Claude to send a file to a connected app, or save a file the app offers, like putting a deck Claude made into your cloud storage. It works with directory connectors whose developers have added file support, and Claude asks before it sends the first file to each app.\nFile transfers ar",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "Claude 的 MCP 连接器现可处理图像",
+  "what": "当远程 Model Context Protocol (MCP) 服务器上的工具返回图像结果时，MCP 连接器现在会将该图像传递给 Claude。此功能目前正面向直接从 Messages API 连接到远程 MCP 服务器的开发者进行测试。",
+  "use": "帮助开发者在使用 MCP 连接器时让 Claude 能够看到工具返回的图像。",
+  "who": [
+   "API 开发者"
+  ],
+  "type": "API/开发者",
+  "level": "低",
+  "why": "",
+  "id": "https://claude.com/changelog/mcp-tool-images-on-the-messages-api",
+  "url": "https://claude.com/changelog/mcp-tool-images-on-the-messages-api",
+  "vendor": "Anthropic",
+  "date": "2026-12-18",
+  "source_title": "Claude can now see images returned through the MCP connector",
+  "raw": "When a tool on a remote Model Context Protocol (MCP) server returns an image in its result, the MCP connector now passes that image to Claude. Before, Claude couldn't see the image and got only a line of text saying the tool had returned an image.\nThe change is in beta for developers who connect to ",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "Claude Enterprise 推出项目标签功能",
+  "what": "Claude Enterprise 推出了项目标签功能，允许使用组织现有的代码（如计费代码或客户事务编号）来标记项目、聊天和会话，并在组织设置或 API 中按标签查看大部分支出。该功能对符合条件的组织默认开启，需由所有者在组织设置中创建标签后生效。",
+  "use": "帮助企业组织通过标签追踪和管理 Claude 的使用支出。",
+  "who": [
+   "企业用户"
+  ],
+  "type": "新功能",
+  "level": "低",
+  "why": "",
+  "id": "https://claude.com/changelog/project-tags-is-now-generally-available",
+  "url": "https://claude.com/changelog/project-tags-is-now-generally-available",
+  "vendor": "Anthropic",
+  "date": "2026-12-18",
+  "source_title": "Project tags is now generally available",
+  "raw": "Project tags is now generally available, so you can tag projects, chats, and sessions with a code your organization already uses, like a charge code or client-matter number, and see most of their spend by tag in organization settings or through the API. Project tags is for eligible Claude Enterprise",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "Claude 推出安全的表单输入功能",
+  "what": "在使用 Claude 内置浏览器时，用户可以通过安全的表单直接输入 PIN 码和 API 密钥，而无需粘贴到聊天中。该功能正在向 Pro、Max、Ultra 以及符合条件的 Team 和 Enterprise 计划推出。",
+  "use": "帮助用户更安全地在网页表单中输入敏感信息。",
+  "who": [
+   "付费订阅者",
+   "企业用户"
+  ],
+  "type": "新功能",
+  "level": "中",
+  "why": "推出了实用的新功能，提升了安全性与体验。",
+  "id": "https://claude.com/changelog/secure-form-pins-and-api-keys",
+  "url": "https://claude.com/changelog/secure-form-pins-and-api-keys",
+  "vendor": "Anthropic",
+  "date": "2026-12-18",
+  "source_title": "You can now enter PINs and API keys in a secure form",
+  "raw": "When you use the built-in browser in Claude Cowork, Claude in Chrome, or the cloud browser, you can now type PINs and API keys into a secure form, rather than pasting them into your chat. Once you've typed them in the form, the browser fills them in on the page.\nEntering PINs and API keys in the sec",
+  "added": "2026-12-30"
+ },
+ {
   "title": "Claude Code v2.1.352 更新：增强代码审查与MCP工具支持",
   "what": "Anthropic 推出了 Claude Code v2.1.352 更新。本次更新新增了带 --stack 参数的代码审查、MCP 工具参数的 deny/ask 规则支持，以及多项错误修复和性能改进。",
   "use": "帮助开发者更高效地进行多分支代码审查、配置 MCP 工具访问权限及提升工具稳定性。",
@@ -515,6 +665,24 @@
   "date": "2026-12-17",
   "source_title": "v2.1.352",
   "raw": "What's changed\nAdded /code-review --stack to review a branch and those it is stacked on in one run, with findings grouped by branch. With --comment , each finding goes to its own branch's pull request\nAdded support in settings files for deny and ask rules on one parameter of an MCP tool, such as mcp",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "Claude Data 认证查询与实时共享功能全面可用",
+  "what": "Claude Data 的认证查询和实时共享功能现已正式全面推出。团队和企业计划用户可以通过数据连接器使用这些功能，并由管理员在设置中进行管理。",
+  "use": "帮助团队复用官方认证的查询，并在共享仪表盘时让其他人无需直接访问数据源即可查看结果。",
+  "who": [
+   "企业用户"
+  ],
+  "type": "新功能",
+  "level": "中",
+  "why": "推出了两项新的实用协作功能并说明了默认开启规则",
+  "id": "https://claude.com/changelog/claude-data-certified-queries-live-sharing-ga",
+  "url": "https://claude.com/changelog/claude-data-certified-queries-live-sharing-ga",
+  "vendor": "Anthropic",
+  "date": "2026-12-17",
+  "source_title": "Claude Data certified queries and live sharing now generally available",
+  "raw": "Certified queries and live sharing in Claude Data are now generally available. Your data team can certify the official queries it has approved, so new dashboards can reuse them, and any chart built on a certified query carries a badge.\nOn Team plans, certified queries and live sharing are both on by",
   "added": "2026-12-30"
  },
  {
@@ -547,8 +715,8 @@
    "安全研究员"
   ],
   "type": "新功能",
-  "level": "中",
-  "why": "推出了全新的主力网络安全模型及访问层级。",
+  "level": "高",
+  "why": "",
   "id": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
   "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
   "vendor": "Google",
@@ -585,8 +753,8 @@
    "企业用户"
   ],
   "type": "新功能",
-  "level": "高",
-  "why": "推出了全新的主力图像和视频模型及重大功能更新。",
+  "level": "中",
+  "why": "",
   "id": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
   "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
   "vendor": "Meta",
@@ -605,8 +773,8 @@
    "API 开发者"
   ],
   "type": "模型升级",
-  "level": "高",
-  "why": "推出了全新的主力音乐生成模型及多平台重大功能更新。",
+  "level": "中",
+  "why": "",
   "id": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
   "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
   "vendor": "Google",

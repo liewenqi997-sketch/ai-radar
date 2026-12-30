@@ -1,12 +1,12 @@
 {
  "date": "2026-12-30",
  "count": 20,
- "from": "2026-12-16",
+ "from": "2026-12-17",
  "to": "2026-12-22",
- "overview": "近期多家 AI 厂商发布了重大更新，包括 Google 的 Gemini Helium 模型、OpenAI 的 Voyager 计划与多模态语音模型，以及 Anthropic 的多项 Claude 模型与功能调整。",
+ "overview": "各大 AI 厂商近期密集发布新模型与多项功能更新，Google 推出 Gemini Helium，OpenAI 带来 GPT-Ada 与安全模型，Anthropic 则发布了 Opus 5.6 并升级多项企业及开发工具。",
  "points": [
   {
-   "text": "Google 于 2026-12-22 发布了兼具高智能与高速度的新模型 Gemini Helium，并成为智能体默认模型。",
+   "text": "Google 于 2026-12-22 发布高智能与高速度的新模型 Gemini Helium，已作为新智能体的默认模型面向订阅者及开发者推出。",
    "links": [
     {
      "title": "发布新模型 Gemini Helium 并介绍其特性",
@@ -16,13 +16,18 @@
    ]
   },
   {
-   "text": "OpenAI 于 2026-12-21 推出了 Voyager 计划与 GPT-Ada 模型，以及专注于自主网络安全的 GPT-6.2 Cyber 模型。",
+   "text": "OpenAI 于 2026-12-21 推出 Voyager 计划及首款模型 GPT-Ada，用于芯片设计和游戏开发等复杂任务。",
    "links": [
     {
      "title": "OpenAI 推出 Voyager 计划与 GPT-Ada 模型",
      "vendor": "OpenAI",
      "url": "https://openai.com/index/voyager"
-    },
+    }
+   ]
+  },
+  {
+   "text": "OpenAI 于 2026-12-21 推出用于自主网络安全研究的 GPT-6.2 Cyber 模型，能发现漏洞并修补二进制文件。",
+   "links": [
     {
      "title": "推出 GPT-6.2 Cyber 与网络安全模型",
      "vendor": "OpenAI",
@@ -31,7 +36,17 @@
    ]
   },
   {
-   "text": "OpenAI 于 2026-12-18 推出了支持全双工视频与屏幕共享的 GPT-Live-1.2 语音模型。",
+   "text": "Anthropic 于 2026-12-21 发布 Claude Opus 5.6，为企业客户提供零数据保留选项及前沿防护机制。",
+   "links": [
+    {
+     "title": "Opus 5.6 发布并支持企业级零数据保留",
+     "vendor": "Anthropic",
+     "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+    }
+   ]
+  },
+  {
+   "text": "OpenAI 于 2026-12-18 推出原生支持全双工视频和屏幕共享的语音模型 GPT-Live-1.2。",
    "links": [
     {
      "title": "发布支持全双工视频的 GPT-Live-1.2 模型",
@@ -39,34 +54,9 @@
      "url": "https://openai.com/index/introducing-gpt-live-1-2"
     }
    ]
-  },
-  {
-   "text": "Anthropic 于 2026-12-22 宣布 Claude Code 的 experimental advisor 将于 1 月关闭。",
-   "links": [
-    {
-     "title": "Claude Code 的 experimental advisor 将于 1 月关闭",
-     "vendor": "Anthropic",
-     "url": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default"
-    }
-   ]
-  },
-  {
-   "text": "Anthropic 于 2026-12-21 对 Claude Opus 5.6 和 Sonnet 5.6 的结构化输出进行了变更并强制开启思考功能。",
-   "links": [
-    {
-     "title": "Claude Opus 5.6 和 Sonnet 5.6 结构化输出变更",
-     "vendor": "Anthropic",
-     "url": "https://claude.com/changelog/structured-outputs-v2"
-    },
-    {
-     "title": "Claude Sonnet 5.6 强制开启思考功能",
-     "vendor": "Anthropic",
-     "url": "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on"
-    }
-   ]
   }
  ],
- "rules": 2,
+ "rules": 3,
  "skipped": {
   "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/": "2026-12-30",
   "https://about.fb.com/news/2026/12/meta-2026-highlights-ai-glasses-data-centers-muse-youth-well-being/": "2026-12-30",
