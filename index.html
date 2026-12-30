@@ -53,6 +53,9 @@ body{background-image:radial-gradient(60rem 30rem at 85% -8rem,rgb(var(--accent)
 .dark .lift-1{box-shadow:0 6px 18px -6px rgb(0 0 0/.5)}
 .dark .lift-2{box-shadow:0 24px 48px -8px rgb(0 0 0/.75)}
 .beat-run{opacity:0}
+/* 轮播封面下半部分模糊 */
+.cover-blur{filter:blur(14px);transform:scale(1.08);-webkit-mask-image:linear-gradient(to top,#000 62%,transparent 80%);mask-image:linear-gradient(to top,#000 62%,transparent 80%)}
+.brand-art{-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent);mask-image:linear-gradient(to bottom,#000 72%,transparent)}
 /* 文章卡片 */
 .card{box-shadow:0 1px 2px rgb(70 49 43/.05);transition:box-shadow .2s,transform .2s}
 .card:hover{box-shadow:0 10px 24px -10px rgb(70 49 43/.28)}
@@ -246,11 +249,15 @@ function Carousel({items}){
  </button>;
  return <section aria-roledescription={tr('轮播','carousel')} aria-label={tr('各家厂商重点更新','Top updates by company')} onKeyDown={onKey} className="relative mt-6 overflow-hidden rounded-xl">
   <div ref={box} tabIndex="0" onPointerDown={down} onPointerMove={drag} onPointerUp={up} onPointerCancel={up} onDragStart={e=>e.preventDefault()} onClickCapture={e=>{if(m.moved){e.preventDefault();e.stopPropagation();m.moved=false}}} className="relative isolate h-[24rem] cursor-grab touch-pan-y select-none overflow-hidden active:cursor-grabbing">
-   {BRANDS.map((v,i)=>{const f=featured(items,v),x=f&&view(f),url=x&&safeUrl(x.url);return <div key={v} role="group" aria-roledescription={tr('幻灯片','slide')} aria-label={tr(v+'，第 '+(i+1)+' 张，共 '+BRANDS.length+' 张',v+', slide '+(i+1)+' of '+BRANDS.length)} inert={i===at?undefined:''} className="absolute inset-0 text-cream">
+   {BRANDS.map((v,i)=>{const f=featured(items,v),x=f&&view(f),url=x&&safeUrl(x.url),brandArt=!!(x&&x.image)&&items.filter(y=>y.image===x.image).length>1;return <div key={v} role="group" aria-roledescription={tr('幻灯片','slide')} aria-label={tr(v+'，第 '+(i+1)+' 张，共 '+BRANDS.length+' 张',v+', slide '+(i+1)+' of '+BRANDS.length)} inert={i===at?undefined:''} className="absolute inset-0 text-cream">
     <div className="absolute inset-0 bg-gradient-to-br from-[#b23a48] to-cocoa will-change-transform">
     <span aria-hidden="true" className="absolute inset-x-0 top-12 text-center text-5xl font-black tracking-tight text-cream/25 sm:text-7xl">{v}</span>
     {x&&x.image&&<img src={x.image} alt="" decoding="async" draggable="false" onError={e=>e.target.remove()} className="absolute inset-0 h-full w-full object-cover"/>}
+    {/* 封面图自带的大字会和标题打架：标题背后再叠一层模糊的同一张图 */}
+    {x&&x.image&&<img src={x.image} alt="" aria-hidden="true" decoding="async" draggable="false" onError={e=>e.target.remove()} className="cover-blur absolute inset-0 h-full w-full object-cover"/>}
     <div className="absolute inset-0 bg-gradient-to-t from-cocoa via-cocoa/75 to-cocoa/5"/>
+    {/* 多条共用的封面是品牌标志图：在标题上方清晰地放一条，避免标志被模糊或被文字盖住 */}
+    {brandArt&&<img src={x.image} alt="" aria-hidden="true" decoding="async" draggable="false" onError={e=>e.target.remove()} className="brand-art absolute inset-x-0 top-0 h-32 w-full object-cover sm:h-36"/>}
     </div>
     <div className="absolute inset-x-0 bottom-0 z-[3] px-16 pb-12 will-change-transform">
      <p className="text-sm font-semibold"><span className="rounded bg-cocoa/80 px-2 py-0.5">{v}</span>{x&&<span className="ml-2 font-normal text-cream/85">{x.date}</span>}</p>
