@@ -69,7 +69,18 @@
   "https://claude.com/changelog/academy-enrollments-in-the-admin-api": "2026-12-30",
   "https://claude.com/changelog/thinking-summaries-no-longer-stream": "2026-12-30",
   "https://github.com/anthropics/claude-code/releases/tag/v2.1.353": "2026-12-30",
-  "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/": "2026-12-30"
+  "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/": "2026-12-30",
+  "https://claude.com/changelog/connect-multiple-google-accounts": "2026-12-30"
  },
- "checked": "2026-12-30"
+ "checked": "2026-12-30",
+ "en": {
+  "overview": "Major AI vendors have recently launched new models and various feature updates in rapid succession: Google introduced Gemini Helium, OpenAI brought GPT-Ada and a security model, while Anthropic released Opus 5.6 and upgraded multiple enterprise and developer tools.",
+  "points": [
+   "On 2026-12-22, Google released Gemini Helium, a new high-intelligence and high-speed model, which is now available to subscribers and developers as the default model for new agents.",
+   "On 2026-12-21, OpenAI launched the Voyager initiative and its first model, GPT-Ada, designed for complex tasks such as chip design and game development.",
+   "On 2026-12-21, OpenAI introduced the GPT-6.2 Cyber model for autonomous cybersecurity research, capable of discovering vulnerabilities and patching binaries.",
+   "On 2026-12-21, Anthropic released Claude Opus 5.6, providing enterprise customers with a zero-data-retention option and cutting-edge protection mechanisms.",
+   "On 2026-12-18, OpenAI launched GPT-Live-1.2, a voice model with native support for full-duplex video and screen sharing."
+  ]
+ }
 }

@@ -15,7 +15,18 @@
   "vendor": "Anthropic",
   "date": "2026-12-24",
   "source_title": "v2.1.358",
-  "raw": "v2.1.358\nLatest\nLatest\nCompare\nChoose a tag to compare\nSorry, something went wrong.\nFilter\nLoading\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page .\nNo results found\nView all tags\nclaude-code-publisher\nreleased this\n24 Dec 03:55\n·\n16 commits\nto main\nsinc"
+  "raw": "v2.1.358\nLatest\nLatest\nCompare\nChoose a tag to compare\nSorry, something went wrong.\nFilter\nLoading\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page .\nNo results found\nView all tags\nclaude-code-publisher\nreleased this\n24 Dec 03:55\n·\n16 commits\nto main\nsinc",
+  "en": {
+   "title": "Claude Code released v2.1.358",
+   "what": "Released version v2.1.358. On Windows, improved auto-mode rm command checks in Git Bash, optimizing for cases where the target is not explicitly specified.",
+   "use": "Helps Windows users handle deletion operations more smoothly when using Git Bash.",
+   "who": [
+    "普通用户",
+    "开发者"
+   ],
+   "why": "Minor improvements made only to specific commands on Windows."
+  },
+  "image": ""
  },
  {
   "title": "ChatGPT for Financial Services 升级 GPT-6.3 Astra",
@@ -33,7 +44,18 @@
   "vendor": "OpenAI",
   "date": "2026-12-22",
   "source_title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
-  "raw": "December 22, 2026\nProduct\nThe new ChatGPT for Financial Services gets smarter with GPT‑6.3 Astra\nStronger financial reasoning and judgment, improved financial search, and new tools help financial professionals evaluate more opportunities in greater depth.\nContact sales\nShare\nEarlier this month, we r"
+  "raw": "December 22, 2026\nProduct\nThe new ChatGPT for Financial Services gets smarter with GPT‑6.3 Astra\nStronger financial reasoning and judgment, improved financial search, and new tools help financial professionals evaluate more opportunities in greater depth.\nContact sales\nShare\nEarlier this month, we r",
+  "en": {
+   "title": "ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+   "what": "ChatGPT for Financial Services integrated the GPT-6.3 Astra model, enhancing financial reasoning and search capabilities, and added tools such as a company screener, email analysis, Office plugin sync, and new financial datasets.",
+   "use": "Helps financial professionals evaluate investment opportunities more deeply, screen companies, and analyze complex financial reports.",
+   "who": [
+    "金融从业人员",
+    "企业用户"
+   ],
+   "why": "Not stated in the announcement"
+  },
+  "image": "https://images.ctfassets.net/kftzwdyauwt9/7grEDs8TbEn0oohKk5BL6v/557f45a869cbd24edbaeea72e960d4c0/chatgpt-financial-services-updates-social.png?w=1600&h=900&fit=fill"
  },
  {
   "title": "Google 推出的 AI 代理安全监督代理开始灰度推出",
@@ -51,7 +73,18 @@
   "vendor": "Google",
   "date": "2026-12-22",
   "source_title": "Bringing real-time security oversight to AI agents",
-  "raw": "December 21, 2026 Responsibility & Safety\nBringing real-time security oversight to AI agents\nPushmeet Kohli and Raluca Ada Popa\nRead the technical paper\nShare\nSecuring agent actions by combining AI reasoning, classic security rules, and Google security ecosystem tools\nUnlike traditional chatbots, au"
+  "raw": "December 21, 2026 Responsibility & Safety\nBringing real-time security oversight to AI agents\nPushmeet Kohli and Raluca Ada Popa\nRead the technical paper\nShare\nSecuring agent actions by combining AI reasoning, classic security rules, and Google security ecosystem tools\nUnlike traditional chatbots, au",
+  "en": {
+   "title": "Bringing real-time security oversight to AI agents",
+   "what": "Google introduced a built-in security oversight agent that intercepts and monitors AI agent actions in real time before execution, currently initial roll-out in Google Antigravity Auto mode and Gemini app code execution.",
+   "use": "Helps intercept malicious attacks such as prompt injection or high-risk misoperations when AI agents execute multi-step workflows.",
+   "who": [
+    "普通用户",
+    "API 开发者"
+   ],
+   "why": "Introduced new defense features impacting actual security and workflows."
+  },
+  "image": ""
  },
  {
   "title": "Claude Code 的 experimental advisor 将于 1 月关闭",
@@ -70,7 +103,18 @@
   "date": "2026-12-22",
   "source_title": "The experimental advisor in Claude Code turns off in January",
   "raw": "Starting January 5, 2027, the experimental advisor feature turns off in the Claude Code CLI, Claude Desktop, and VS Code when you use Claude Code through Anthropic's own API and apps, except Claude Enterprise in AWS Marketplace.\nModels have become much more capable since we introduced the advisor, s",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "The experimental advisor in Claude Code turns off in January",
+   "what": "Starting January 5, 2027, the experimental advisor feature in Claude Code CLI, Claude Desktop, and VS Code will be turned off. Due to improved model capabilities, most tasks no longer require input from a second model.",
+   "use": "Helps users reduce unnecessary auxiliary model calls in daily development.",
+   "who": [
+    "Claude Code 用户",
+    "API 开发者"
+   ],
+   "why": "Not stated in the announcement"
+  },
+  "image": "https://assets.claude.com/f66071070c4701ea2c37fc01b3c0f83623cf29d3.jpg?w=2400&h=1260&fit=crop"
  },
  {
   "title": "发布新模型 Gemini Helium 并介绍其特性",
@@ -97,7 +141,20 @@
     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
     "title": "发布新模型 Gemini Helium"
    }
-  ]
+  ],
+  "en": {
+   "title": "How we got Gemini back to the frontier",
+   "what": "Google introduced the Gemini Helium model, combining high intelligence and high speed, adapting to heavy workloads by lowering output token counts and improving efficiency. The model is now the default in Gemini apps' new Gemini agents and rolled out to Google AI Pro and Ultra subscribers' Search AI mode as well as developer and enterprise tools.",
+   "use": "Helps users process heavy workloads, parallel sub-agents, and complex daily tasks quickly and efficiently.",
+   "who": [
+    "付费订阅者",
+    "API 开发者",
+    "企业用户",
+    "普通用户"
+   ],
+   "why": "Introduced the new flagship model Helium and its application and scope changes."
+  },
+  "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Thought_Leadership_Roundtable_Option_02_-_Upd.width-1300.jpg"
  },
  {
   "title": "API keys 仅能查看和测试 telemetry destinations",
@@ -116,7 +173,24 @@
   "date": "2026-12-22",
   "source_title": "Console API keys can now only view and test telemetry destinations",
   "raw": "API keys, including Admin API keys, can view and test telemetry destinations but can’t change them. To add, change or delete one, use OpenTelemetry settings in the Console, run ant auth login --admin --profile otel-setup as an admin, or use a service account’s org:admin token.",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "more": [
+   {
+    "url": "https://claude.com/changelog/connect-multiple-google-accounts",
+    "title": "Console API keys 功能调整"
+   }
+  ],
+  "en": {
+   "title": "Console API keys can now only view and test telemetry destinations",
+   "what": "API keys (including Admin API keys) can now only view and test telemetry destinations rather than making changes. To add, change, or delete, users must use OpenTelemetry settings in the console, run ant auth login --admin --profile otel-setup as an admin, or use a service account's org:admin token.",
+   "use": "Helps users manage telemetry destinations through specified methods.",
+   "who": [
+    "API 开发者",
+    "企业用户"
+   ],
+   "why": "API permission changes affect developer configuration workflows."
+  },
+  "image": "https://assets.claude.com/aaab426fd268533c442e7a4aed243a2de9f3844b.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
  },
  {
   "title": "Claude 项目现支持项目间互相发消息",
@@ -136,7 +210,19 @@
   "date": "2026-12-22",
   "source_title": "Projects can now message each other",
   "raw": "If you run more than one project , you can now let one project message your other projects.\nThe first time a project messages another project, you're asked for permission, with Allow once and Always allow options. You can turn off messaging for a project in its settings.\nMessaging between projects i",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Projects can now message each other",
+   "what": "Claude launched an experimental feature allowing Projects to message each other. Users need to authorize when cross-project messaging is used for the first time, and the feature can also be disabled in settings.",
+   "use": "Helps users achieve message delivery and collaboration between different projects.",
+   "who": [
+    "Pro 用户",
+    "Max 用户",
+    "Ultra 用户"
+   ],
+   "why": "Introduced a brand new cross-project communication feature."
+  },
+  "image": "https://assets.claude.com/86fb673695c23945967b834400b74648269f5996.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
  },
  {
   "title": "新增 Claude Opus 5.6 与 Sonnet 5.6 模型及多项功能更新",
@@ -161,7 +247,19 @@
     "url": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6",
     "title": "推出 Claude Opus 5.6 和 Sonnet 5.6 模型"
    }
-  ]
+  ],
+  "en": {
+   "title": "v2.1.354",
+   "what": "Added Claude Opus 5.6 and Sonnet 5.6 models, updating default models and related endpoint settings. Also added sending and saving local files, a shortcut to adjust work intensity, and multiple bug fixes.",
+   "use": "Allows users and developers to use the latest Claude 5.6 models and manage files and shortcut operations.",
+   "who": [
+    "普通用户",
+    "API 开发者",
+    "企业用户"
+   ],
+   "why": "Introduced new flagship models and default model changes."
+  },
+  "image": ""
  },
  {
   "title": "OpenAI 推出 Voyager 计划与 GPT-Ada 模型",
@@ -180,7 +278,18 @@
   "date": "2026-12-21",
   "source_title": "Introducing OpenAI Voyager",
   "raw": "Resize the artwork. Use the arrow keys to move a square. Press Enter to select\nthe next square.\n00:00\nEverything you see in this video was made by GPT-Ada from a single prompt. We iterated on the prompt, but the entire video came from one run.\n1 of 5\n“GPT-Ada through Voyager has demonstrated abiliti",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Introducing OpenAI Voyager",
+   "what": "OpenAI launched a brand new project called OpenAI Voyager, aimed at bringing enterprises and research institutions closer to the AI frontier. The first model introduced by this project is GPT-Ada, which demonstrated strong capabilities in complex tasks such as chip design, kernel optimization, 3D and game development.",
+   "use": "Helps enterprises and developers achieve technological breakthroughs and efficiency improvements in complex tasks such as chip design, software engineering, and game and animation development.",
+   "who": [
+    "企业用户",
+    "API 开发者"
+   ],
+   "why": "Introduced the brand new flagship model GPT-Ada and enterprise participation program."
+  },
+  "image": "https://cdn.openai.com/mdx-assets/9d62293a-2c41-4545-882c-e572feccec50/1fc7a522-16a3-106a-7d46-4c62bd198b36.332806e3.png"
  },
  {
   "title": "Meta 推出 Muse Network 与共享空间功能",
@@ -198,7 +307,17 @@
   "date": "2026-12-21",
   "source_title": "Muse Network: Connect Your Muses and Get More Done Together",
   "raw": "We built Muse as a step toward personal superintelligence — AI that helps you do more of what matters to you. As your personal AI agent, Muse proactively helps you work toward your goals, suggests ideas, and takes tasks off your plate.\nNow, we’re extending that help to the life you share with others",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Muse Network: Connect Your Muses and Get More Done Together",
+   "what": "Meta launched Muse Network, allowing users to connect their personal Muse AI with Muses of trusted people to enable agent-to-agent collaboration. It also launched a shareable space feature supporting multi-person collaboration on planning. Users can use these new features through the Muse app or WhatsApp.",
+   "use": "Helps users collaborate with family, friends, and colleagues via AI to handle schedules, plan activities, and share information.",
+   "who": [
+    "普通用户"
+   ],
+   "why": "Introduced brand new multi-user collaborative AI features."
+  },
+  "image": "https://about.fb.com/wp-content/uploads/2026/12/Muse-Network-x-Shared-Spaces_Social-Share.jpg?w=1200"
  },
  {
   "title": "推出 GPT-6.2 Cyber 与网络安全模型",
@@ -217,7 +336,18 @@
   "date": "2026-12-21",
   "source_title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
   "raw": "December 21, 2026\nProduct Security Safety and Alignment\nIntroducing GPT‑6.2 Cyber and cyber-critical models in Daybreak\nA leap forward in autonomous cybersecurity research, from working exploits to tested fixes, even without source code.\nHow to request Daybreak\nWe are introducing GPT‑6.2 Cyber, our ",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Introducing GPT-6.2 Cyber and Cyber-Critical Models",
+   "what": "OpenAI has introduced GPT-6.2 Cyber, a model dedicated to autonomous cybersecurity research, and expanded access to general models for cybersecurity tasks. The model can discover vulnerabilities, patch binaries, and conduct penetration testing with less human intervention.",
+   "use": "Help security personnel discover vulnerabilities, write patches, and conduct automated cybersecurity red and blue teaming.",
+   "who": [
+    "Enterprise users",
+    "API developers"
+   ],
+   "why": "A new model with advanced autonomous cybersecurity research and vulnerability patching capabilities was introduced."
+  },
+  "image": "https://images.ctfassets.net/kftzwdyauwt9/5C62B5WttiYAEpHKVDuw3C/f6a54e387803ef737a81d1465a9a0cbd/gpt-6-2-cyber-open-graph.png?w=1600&h=900&fit=fill"
  },
  {
   "title": "Claude Duet 推出模型与思考努力程度选择功能",
@@ -236,7 +366,18 @@
   "date": "2026-12-21",
   "source_title": "You can now choose a model and effort level in Claude Duet",
   "raw": "You can now choose a model and an effort level for Claude Duet in Settings , and your choice applies to chat and tasks you start.\nChoosing a model and effort level is available on Pro, Max, and Ultra plans and, when your organization's settings allow it, on Team plans. The models you see depend on y",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Claude Duet Introduces Model and Effort Level Selection",
+   "what": "Users can now select a model and thinking effort level for Claude Duet in the settings, which will apply to chats and launched tasks. This feature is available for Pro, Max, and Ultra plans, as well as Team plans when permitted by organizational settings.",
+   "use": "Help users flexibly choose the model and thinking effort level for Claude Duet based on their needs.",
+   "who": [
+    "Paid subscribers",
+    "Enterprise users"
+   ],
+   "why": "New customization setting options were introduced."
+  },
+  "image": "https://assets.claude.com/d9229301d4037a265fc449aa4228efbc57264a91.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
  },
  {
   "title": "Admin API 支持查看 Claude Academy 注册信息",
@@ -265,7 +406,18 @@
     "url": "https://claude.com/changelog/academy-enrollments-in-the-admin-api",
     "title": "Admin API 新增 Claude Academy 报名信息查询"
    }
-  ]
+  ],
+  "en": {
+   "title": "Admin API Supports Viewing Claude Academy Registrations",
+   "what": "Eligible Claude Enterprise organizations can now use the Admin API to read current members' course registrations, statuses, and completion dates in Claude Academy.",
+   "use": "Help enterprise administrators view and manage employee course learning progress in Claude Academy via the API.",
+   "who": [
+    "Enterprise users",
+    "API developers"
+   ],
+   "why": "New API capabilities were added for enterprise-grade management."
+  },
+  "image": "https://assets.claude.com/786da2889c8e64cf3b7beab912f0b8d8aaf68317.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
  },
  {
   "title": "Anthropic 推出 /eval-builder 新功能",
@@ -283,7 +435,17 @@
   "date": "2026-12-21",
   "source_title": "Tune code review with /eval-builder",
   "raw": "You can now run /eval-builder to check how /code-review does on your own code, for example after a bug slips through review.\nTo start, run /eval-builder at your repository root. /eval-builder helps you build a test set from old pull requests that introduced bugs you later fixed, then runs /code-revi",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Anthropic Introduces /eval-builder Feature",
+   "what": "Users can now run /eval-builder to check the performance of /code-review on their own code. It can build test sets using old PRs containing historical defects, run evaluations, and report which errors /code-review can catch.",
+   "use": "Help users evaluate and optimize code review effectiveness, and improve code inspection by adding rules.",
+   "who": [
+    "Eligible Claude subscribers"
+   ],
+   "why": "Not stated in the announcement"
+  },
+  "image": "https://assets.claude.com/8efe59f9d5e0f5bd3016af0a558e4bcdf7a48e25.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
  },
  {
   "title": "Claude Opus 5.6 和 Sonnet 5.6 结构化输出变更",
@@ -301,7 +463,17 @@
   "date": "2026-12-21",
   "source_title": "Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6",
   "raw": "Claude Opus 5.6 and Claude Sonnet 5.6 use Structured Outputs v2 , a breaking change: the API no longer guarantees that a response matches your schema. This applies to JSON outputs and strict tool use.\nIf a response can't match, it ends with a new stop reason, schema_enforcement_failed . On Amazon Be",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Structured Outputs Change on Claude Opus 5.6 and Claude Sonnet 5.6",
+   "what": "Claude Opus 5.6 and Claude Sonnet 5.6 have been upgraded to structured outputs v2. The API no longer strictly guarantees that responses will completely match your data schema; if a match fails, a new stop reason schema_enforcement_failed will be returned, and a 400 error will be received on Amazon Bedrock.",
+   "use": "Help developers handle adaptation for API structured output and tool calling changes.",
+   "who": [
+    "API developers"
+   ],
+   "why": "Not stated in the announcement"
+  },
+  "image": "https://assets.claude.com/445c59b8fedd1e584c43993462678567a4beadc7.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
  },
  {
   "title": "Claude Sonnet 5.6 强制开启思考功能",
@@ -319,7 +491,17 @@
   "date": "2026-12-21",
   "source_title": "Thinking is always on in Claude Sonnet 5.6",
   "raw": "Thinking can't be turned off on Claude Sonnet 5.6, which is a breaking change from Claude Sonnet 5.5. Requests that set thinking.type to between_tools return a 400 error on Sonnet 5.6.\nIf your app uses that setting, set thinking.type to adaptive before you switch to Sonnet 5.6. Claude then decides h",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Thinking is Always On in Claude Sonnet 5.6",
+   "what": "The thinking feature in Claude Sonnet 5.6 cannot be turned off, and previously the between_tools setting would throw an error. Applications must set the thinking type to adaptive before switching to this version, and the system will determine the reasoning degree itself, with the thinking process billed as output tokens.",
+   "use": "Help developers configure adaptive thinking reasoning and manage output token consumption in Claude Sonnet 5.6.",
+   "who": [
+    "API developers"
+   ],
+   "why": "Not stated in the announcement"
+  },
+  "image": "https://assets.claude.com/7c09e672c38fa3d5b9a42b7a0b8cdd287f64a321.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
  },
  {
   "title": "Opus 5.6 发布并支持企业级零数据保留",
@@ -338,7 +520,18 @@
   "date": "2026-12-21",
   "source_title": "Claude Opus 5.6 and data retention",
   "raw": "There are no changes to data retention for Claude Free, Pro, Max, or Ultra plans, including on Claude Code. Learn more .\nOpus 5.6 is available with Zero Data Retention (ZDR) for enterprise customers on the Claude Platform or through cloud platforms that have a relationship with Anthropic or our part",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Opus 5.6 Released with Enterprise-Grade Zero Data Retention Support",
+   "what": "Anthropic has released Claude Opus 5.6, offering a Zero Data Retention (ZDR) option for enterprise customers on the Claude Platform or cloud platforms. Self-serve Claude Platform customers default to a 30-day data retention period. Additionally, the company introduced Enterprise Frontier Shield (EFS) mechanics, allowing customers to encrypt and store their own data while permitting automated systems to monitor for abuse.",
+   "use": "Help enterprise customers use the Opus 5.6 model while meeting compliance requirements.",
+   "who": [
+    "Enterprise users",
+    "API developers"
+   ],
+   "why": "Involves the release of a new model and important enterprise data retention policies."
+  },
+  "image": "https://assets.claude.com/f66071070c4701ea2c37fc01b3c0f83623cf29d3.jpg?w=2400&h=1260&fit=crop"
  },
  {
   "title": "Claude 推出 3D Builds 功能（Beta版）",
@@ -358,7 +551,19 @@
   "date": "2026-12-21",
   "source_title": "Introducing Claude 3D Builds, now in beta",
   "raw": "Design it: Start with a description, photo, sketch, or CAD file. Ask Claude for changes, or adjust the model yourself.\nTry it: See how your design behaves in a simulation, or run a stress test to see an early estimate of where a part might bend or break. It's an estimate, so test anything that holds",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Introducing Claude 3D Builds, Now in Beta",
+   "what": "Anthropic has introduced Claude 3D Builds, currently in beta. Users can design 3D models through descriptions, photos, sketches, or CAD files, conduct simulation tests, and export STL or 3MF files for 3D printing or STEP files for CAD software.",
+   "use": "Help users design 3D models, run simulation tests, and export print files based on descriptions or images.",
+   "who": [
+    "Pro subscribers",
+    "Max subscribers",
+    "Ultra subscribers"
+   ],
+   "why": "A brand new 3D design feature was launched for specific subscription users."
+  },
+  "image": "https://assets.claude.com/084273f14fd5e8f31a4df1a442b6220d65bcbff8.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
  },
  {
   "title": "MCP 服务器技能正式开放使用",
@@ -383,7 +588,18 @@
     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
     "title": "MCP 服务器技能正式发布及多项修复"
    }
-  ]
+  ],
+  "en": {
+   "title": "Skills from MCP Servers Are Now Generally Available",
+   "what": "The MCP server skills feature has ended testing and is now generally available. When connected to an MCP server, it provides Claude with instructions and tools for executing specific tasks.",
+   "use": "Help Claude acquire instructions and tools to execute specific tasks through connected MCP servers.",
+   "who": [
+    "Paid subscribers",
+    "Enterprise users"
+   ],
+   "why": "A new official feature targeting multi-terminal users was introduced."
+  },
+  "image": "https://assets.claude.com/4d5195f0a5adca6a85c5f0e280d497b45ef01092.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
  },
  {
   "title": "Personal Finance 推出隐私模式",
@@ -393,7 +609,7 @@
    "付费订阅者"
   ],
   "type": "新功能",
-  "level": "低",
+  "level": "中",
   "why": "",
   "id": "https://claude.com/changelog/personal-finance-privacy-mode",
   "url": "https://claude.com/changelog/personal-finance-privacy-mode",
@@ -401,7 +617,17 @@
   "date": "2026-12-19",
   "source_title": "Privacy mode for Personal Finance is now available",
   "raw": "Privacy mode now hides your balances in Personal Finance , though your chats aren't hidden.\nOn the web or desktop, go to Personal Finance > 3 dots menu > Turn on privacy mode . On iPhone or Android, turn it on in Personal Finance > Settings > Privacy mode , and while it's on, you can show your balan",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Privacy Mode for Personal Finance is Now Available",
+   "what": "Personal Finance has added a privacy mode to hide account balances, while chat history remains visible. Users can enable this mode on the web, desktop, or mobile apps, and unlock and view balances using Face ID, fingerprints, or a passcode.",
+   "use": "Help users protect account balance privacy during daily use.",
+   "who": [
+    "Paid subscribers"
+   ],
+   "why": "Not stated in the announcement"
+  },
+  "image": "https://assets.claude.com/409aae9a01fd1c1bea3aa041845f095cbb9f2d6f.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
  },
  {
   "title": "发布支持全双工视频的 GPT-Live-1.2 模型",
@@ -421,7 +647,19 @@
   "date": "2026-12-18",
   "source_title": "Introducing GPT-Live-1.2 with full-duplex video",
   "raw": "December 18, 2026\nRelease Product\nIntroducing GPT‑Live‑1.2 with full-duplex video\nA new voice model that can listen, speak, and see—all at the same time\nShare\nWe’re introducing GPT‑Live‑1.2, our smartest and most natural-sounding voice model yet, with native support for full-duplex video.\nWith GPT‑L",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Introducing GPT-Live-1.2 with full-duplex video",
+   "what": "OpenAI has introduced the new voice model GPT-Live-1.2, featuring native support for full-duplex video and screen sharing, allowing it to simultaneously listen, speak, and see. This model has become the default voice model for ChatGPT paid users, while free users default to GPT-Live-1.2 Quip. API developers can also access the model.",
+   "use": "Allows users and developers to engage in natural multimodal conversations with AI through real-time voice, video, and screen sharing, solve real-world problems, or build audio-video intelligent agents.",
+   "who": [
+    "普通用户",
+    "付费订阅者",
+    "API 开发者"
+   ],
+   "why": "Introduced a major new multimodal voice model impacting users across multiple platforms and developers."
+  },
+  "image": "https://images.ctfassets.net/kftzwdyauwt9/6ovMGFKAgBbIuf1Mm3ScD0/1df26d1f3c8dad304b3451ec3dee6e3f/chatgpt-voice-cup-social.png?w=1600&h=900&fit=fill"
  },
  {
   "title": "OpenAI 推出 ChatGPT for Marketing 插件",
@@ -441,7 +679,19 @@
   "date": "2026-12-18",
   "source_title": "Market beyond your means",
   "raw": "December 18, 2026\nProduct\nMarket beyond your means\nChatGPT for Marketing helps you turn a single idea into an entire campaign, whatever the size of your team.\nInstall the Marketing plugin (opens in a new window)\nShare\nAs marketers, we’ve learned to edit our ambition to fit our resources, often befor",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Market beyond your means",
+   "what": "OpenAI has released the ChatGPT for Marketing plugin, connecting ChatGPT with various marketing tools. It can call upon customer research, brand guidelines, and past marketing campaigns to help teams plan, create, and measure marketing projects.",
+   "use": "Helps marketing teams quickly plan, create, and measure marketing campaigns using existing tools and brand materials.",
+   "who": [
+    "普通用户",
+    "企业用户",
+    "API 开发者"
+   ],
+   "why": "Introduced a new marketing plugin and ecosystem tool connection feature."
+  },
+  "image": "https://images.ctfassets.net/kftzwdyauwt9/3WH0xhxTLHe9R5qTr13FMG/66c303f19f922b7b237923a75b5a2fe0/market-beyond-your-means-social.png?w=1600&h=900&fit=fill"
  },
  {
   "title": "Claude 浏览器任务支持保存登录信息",
@@ -451,7 +701,7 @@
    "付费订阅者"
   ],
   "type": "新功能",
-  "level": "低",
+  "level": "中",
   "why": "",
   "id": "https://claude.com/changelog/saved-logins-for-browser-tasks",
   "url": "https://claude.com/changelog/saved-logins-for-browser-tasks",
@@ -459,7 +709,17 @@
   "date": "2026-12-18",
   "source_title": "Saved logins for Claude's browser tasks",
   "raw": "You can now save a login so Claude can sign in for you next time. The browser enters your password, and password fields are hidden from Claude.\nTo start, select Save for next time when you sign in to a site during a browser task.\nBy default, saved passwords are locked with your passkey, and you appr",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Saved logins for Claude's browser tasks",
+   "what": "Claude's browser tasks now support saving login credentials for automatic login next time. Users can choose to save them upon logging in and set whether to approve each time or automatically allow logins.",
+   "use": "Helps users avoid repetitive typing and enables automatic login when using Claude browser tasks.",
+   "who": [
+    "付费订阅者"
+   ],
+   "why": "Not stated in the announcement"
+  },
+  "image": "https://assets.claude.com/d3ec40517ffa65445bbbb8c60d8ff4bfe15d9ec6.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
  },
  {
   "title": "2027年2月16日起自动模式调整",
@@ -470,7 +730,7 @@
    "API 开发者"
   ],
   "type": "API/开发者",
-  "level": "中",
+  "level": "高",
   "why": "",
   "id": "https://claude.com/changelog/auto-mode-changes-february-16",
   "url": "https://claude.com/changelog/auto-mode-changes-february-16",
@@ -478,7 +738,18 @@
   "date": "2026-12-18",
   "source_title": "Auto mode changes on February 16, 2027",
   "raw": "Starting February 16, 2027, auto mode will require server-side safety checks, and client-side checks will stop working. To keep using auto mode:\nClaude products: Update to Claude Code 2.1.345 or later and Claude Desktop 19.9903.1 or later.\nGateways: If you use an LLM gateway or proxy, make sure it p",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Auto mode changes on February 16, 2027",
+   "what": "Starting February 16, 2027, auto mode will enforce server-side security checks, and client-side checks will stop working. Users need to update related clients, SDKs, gateways, or runtime environments to avoid losing access.",
+   "use": "Helps users continue normal use of auto mode as well as related scripts and CI tasks after updates.",
+   "who": [
+    "普通用户",
+    "API 开发者"
+   ],
+   "why": "Not stated in the announcement"
+  },
+  "image": "https://assets.claude.com/f66071070c4701ea2c37fc01b3c0f83623cf29d3.jpg?w=2400&h=1260&fit=crop"
  },
  {
   "title": "企业版 Claude 默认开启网络搜索",
@@ -497,7 +768,18 @@
   "date": "2026-12-18",
   "source_title": "Web search turns on by default",
   "raw": "Web search is on by default for new Enterprise organizations. On January 15, 2027, it also turns on for existing Enterprise organizations that haven't saved a setting for it, and is added to custom roles that can use chat.\nWeb search lets Claude search the web and read linked pages. Search results c",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Web search turns on by default",
+   "what": "Web search will be enabled by default for new enterprise organizations. Existing enterprise organizations without saved settings will also have it automatically enabled on January 15, 2027, and this feature will be added to custom roles that can use chat.",
+   "use": "Enables Claude to search the web and read linked pages.",
+   "who": [
+    "企业用户",
+    "API 开发者"
+   ],
+   "why": "Involves changes to default enterprise features and configuration adjustments."
+  },
+  "image": "https://assets.claude.com/51b74b4f4a310402e58de6e8c6717e2e84098924.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
  },
  {
   "title": "Claude Code 推出自托管 Agent Proxy 测试版",
@@ -516,7 +798,18 @@
   "date": "2026-12-18",
   "source_title": "The self-hosted Agent Proxy for Claude Code is now available in beta",
   "raw": "You can now run the self-hosted Agent Proxy , a Linux program, in your network between self-hosted Claude Code sessions and the services they call. It checks each request with Anthropic's servers and adds your credentials to allowed requests.\nThe proxy runs in your network, but some session data sti",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "The self-hosted Agent Proxy for Claude Code is now available in beta",
+   "what": "Anthropic has released a beta version of the self-hosted Agent Proxy for Claude Code, which is a Linux program running within the local network used for request inspection and credential addition between Claude Code sessions and called services.",
+   "use": "Helps teams securely manage and audit external requests and credentials for Claude Code within their local network.",
+   "who": [
+    "Team 组织",
+    "Enterprise 组织"
+   ],
+   "why": "Not stated in the announcement"
+  },
+  "image": "https://assets.claude.com/5d45123cce94666e695c275efa838fb0af65d429.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
  },
  {
   "title": "Claude 语音模式支持分派任务并后台执行",
@@ -535,7 +828,18 @@
   "date": "2026-12-18",
   "source_title": "Give Claude tasks in voice mode",
   "raw": "In voice mode, you can now give Claude a task, like making a presentation, writing a document, or updating a spreadsheet, and keep talking while it works. Claude tells you about the results during the conversation, and you open the finished work in the same chat.\nTo start, start voice mode in a chat",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Give Claude tasks in voice mode",
+   "what": "In voice mode, you can have Claude perform tasks such as creating presentations, writing documents, or updating spreadsheets, and continue the conversation while it works. Claude will inform you of the results in the conversation, and you can open the completed work in the same chat.",
+   "use": "Helps users directly assign Claude to complete complex productivity tasks during voice conversations.",
+   "who": [
+    "付费订阅者",
+    "企业用户"
+   ],
+   "why": "Added a practical voice task assignment feature."
+  },
+  "image": "https://assets.claude.com/f66071070c4701ea2c37fc01b3c0f83623cf29d3.jpg?w=2400&h=1260&fit=crop"
  },
  {
   "title": "Claude for Government 推出使用情况和费用查看功能",
@@ -553,7 +857,17 @@
   "date": "2026-12-18",
   "source_title": "Usage and estimated spend views are now available in Claude for Government",
   "raw": "Organization Owners in Claude for Government can now open the Breakdown tab to see usage and estimated spend by member, product, and model, and download the figures as a CSV file. The tab is in beta, and nothing changes for members. Anthropic-managed seats show usage but no spend.\nTo bring usage and",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Usage and estimated spend views are now available in Claude for Government",
+   "what": "Organization owners and tenant administrators of Claude for Government can now view usage and estimated costs broken down by member, product, and model, with support for downloading CSV files. An Analytics API for retrieving usage and cost data has also been launched.",
+   "use": "Helps organization administrators monitor usage and costs and import them into their own tools.",
+   "who": [
+    "企业用户"
+   ],
+   "why": "Not stated in the announcement"
+  },
+  "image": "https://assets.claude.com/b68b7553667be52429c2c562e4d064e7e64c85aa.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
  },
  {
   "title": "侧边栏 Artifacts 更名为 Your library",
@@ -572,7 +886,18 @@
   "date": "2026-12-18",
   "source_title": "Your library is now available",
   "raw": "The sidebar's Artifacts row is now Your library, so you can get back to older chats and your artifacts from one place. To get started, open Your library in the sidebar. Your existing chats and artifacts are all still there.\nYour library is available on Free, Pro, Max, and Ultra plans on the web and ",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Your library is now available",
+   "what": "The Artifacts row in the sidebar has been renamed to Your library, allowing users to view old chat history and artifacts in one place. Existing chats and artifacts remain in their original places. It is available for Free, Pro, Max, and Ultra plans on the web version and Claude Desktop.",
+   "use": "Helps users uniformly find past chat histories and artifacts in a single place.",
+   "who": [
+    "普通用户",
+    "付费订阅者"
+   ],
+   "why": "A minor update solely for interface renaming and category integration."
+  },
+  "image": "https://assets.claude.com/02b65671ca11f5844a611f7d3b9438350cb98aab.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
  },
  {
   "title": "Claude 支持通过连接器传输文件",
@@ -592,7 +917,19 @@
   "date": "2026-12-18",
   "source_title": "Transfer files with connectors",
   "raw": "You can now ask Claude to send a file to a connected app, or save a file the app offers, like putting a deck Claude made into your cloud storage. It works with directory connectors whose developers have added file support, and Claude asks before it sends the first file to each app.\nFile transfers ar",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Transfer files with connectors",
+   "what": "You can have Claude send files to connected applications or save files provided by applications. This feature supports directory connectors with file support enabled, and prompts the user before sending the first file to each application.",
+   "use": "Helps users transfer and save files between Claude and connected applications such as cloud storage.",
+   "who": [
+    "普通用户",
+    "付费订阅者",
+    "企业用户"
+   ],
+   "why": "Introduced a practical new feature impacting users across multiple platforms and plans."
+  },
+  "image": "https://assets.claude.com/5a868c186e695c7b873eda4fa7b54794e107d261.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
  },
  {
   "title": "Claude 的 MCP 连接器现可处理图像",
@@ -610,7 +947,17 @@
   "date": "2026-12-18",
   "source_title": "Claude can now see images returned through the MCP connector",
   "raw": "When a tool on a remote Model Context Protocol (MCP) server returns an image in its result, the MCP connector now passes that image to Claude. Before, Claude couldn't see the image and got only a line of text saying the tool had returned an image.\nThe change is in beta for developers who connect to ",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Claude's MCP connector can now process images",
+   "what": "When tools on a remote Model Context Protocol (MCP) server return image results, the MCP connector now passes those images to Claude. This feature is currently in testing for developers connecting directly from the Messages API to remote MCP servers.",
+   "use": "Helps developers enable Claude to see images returned by tools when using the MCP connector.",
+   "who": [
+    "API 开发者"
+   ],
+   "why": "Not stated in the announcement"
+  },
+  "image": "https://assets.claude.com/89276e91c8f6d20b3d03a9668e122a6875f82f1a.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
  },
  {
   "title": "Claude Enterprise 推出项目标签功能",
@@ -628,7 +975,17 @@
   "date": "2026-12-18",
   "source_title": "Project tags is now generally available",
   "raw": "Project tags is now generally available, so you can tag projects, chats, and sessions with a code your organization already uses, like a charge code or client-matter number, and see most of their spend by tag in organization settings or through the API. Project tags is for eligible Claude Enterprise",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Project tags is now generally available",
+   "what": "Claude Enterprise has launched the project tags feature, allowing the use of an organization's existing codes (such as billing codes or client transaction numbers) to tag projects, chats, and sessions, and view most spending by tag in organization settings or the API. This feature is enabled by default for eligible organizations and takes effect after owners create tags in organization settings.",
+   "use": "Helps enterprise organizations track and manage Claude usage spending through tags.",
+   "who": [
+    "企业用户"
+   ],
+   "why": "Not stated in the announcement"
+  },
+  "image": "https://assets.claude.com/0a4a0aea7c24dd493c70e7a9d4c7fc9b339e4e71.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
  },
  {
   "title": "Claude 推出安全的表单输入功能",
@@ -647,7 +1004,18 @@
   "date": "2026-12-18",
   "source_title": "You can now enter PINs and API keys in a secure form",
   "raw": "When you use the built-in browser in Claude Cowork, Claude in Chrome, or the cloud browser, you can now type PINs and API keys into a secure form, rather than pasting them into your chat. Once you've typed them in the form, the browser fills them in on the page.\nEntering PINs and API keys in the sec",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Claude introduces secure form input",
+   "what": "When using Claude's built-in browser, users can directly enter PINs and API keys through secure forms instead of pasting them into the chat. This feature is rolling out to Pro, Max, Ultra, and eligible Team and Enterprise plans.",
+   "use": "Helps users securely enter sensitive information in web forms.",
+   "who": [
+    "付费订阅者",
+    "企业用户"
+   ],
+   "why": "Introduced practical new features that enhance security and experience."
+  },
+  "image": "https://assets.claude.com/d9ad0c23ab420eaa9dbcf8eb493f6af376100e8a.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
  },
  {
   "title": "Claude Code v2.1.352 更新：增强代码审查与MCP工具支持",
@@ -665,7 +1033,17 @@
   "date": "2026-12-17",
   "source_title": "v2.1.352",
   "raw": "What's changed\nAdded /code-review --stack to review a branch and those it is stacked on in one run, with findings grouped by branch. With --comment , each finding goes to its own branch's pull request\nAdded support in settings files for deny and ask rules on one parameter of an MCP tool, such as mcp",
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "en": {
+   "title": "Claude Code v2.1.352 update: Enhanced code review and MCP tool support",
+   "what": "Anthropic has released the Claude Code v2.1.352 update. This update adds code review with the --stack parameter, support for deny/ask rules for MCP tool parameters, as well as multiple bug fixes and performance improvements.",
+   "use": "Helps developers perform multi-branch code reviews more efficiently, configure MCP tool access permissions, and improve tool stability.",
+   "who": [
+    "API 开发者"
+   ],
+   "why": "Contains multiple practical new features and bug fixes for development tools."
+  },
+  "image": ""
  },
  {
   "title": "Claude Data 认证查询与实时共享功能全面可用",
@@ -683,6 +1061,184 @@
   "date": "2026-12-17",
   "source_title": "Claude Data certified queries and live sharing now generally available",
   "raw": "Certified queries and live sharing in Claude Data are now generally available. Your data team can certify the official queries it has approved, so new dashboards can reuse them, and any chart built on a certified query carries a badge.\nOn Team plans, certified queries and live sharing are both on by",
+  "added": "2026-12-30",
+  "en": {
+   "title": "Claude Data certified queries and live sharing now generally available",
+   "what": "Certified queries and live sharing features for Claude Data are now officially generally available. Team and Enterprise plan users can use these features through data connectors, managed by administrators in settings.",
+   "use": "Helps teams reuse official certified queries and allows others to view results without directly accessing data sources when sharing dashboards.",
+   "who": [
+    "企业用户"
+   ],
+   "why": "Introduced two new practical collaboration features and explained the default enabling rules."
+  },
+  "image": "https://assets.claude.com/de1c6de73ff76194be37e3b9e4e6557a4d814777.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
+ },
+ {
+  "title": "Claude Enterprise 推出 Smart Reports MCP ␤测试版",
+  "what": "Claude Enterprise 管理员和用户现在可以在常规聊天中查询组织的使用情况，并结合 CRM 等连接器的数据进行对比。该功能目前处于测试阶段，默认关闭，需在设置中手动开启。",
+  "use": "帮助企业管理员和授权用户在聊天中分析和对比组织对 Claude 的使用数据。",
+  "who": [
+   "企业用户"
+  ],
+  "type": "新功能",
+  "level": "低",
+  "why": "",
+  "id": "https://claude.com/changelog/smart-reports-mcp",
+  "url": "https://claude.com/changelog/smart-reports-mcp",
+  "vendor": "Anthropic",
+  "date": "2026-12-17",
+  "source_title": "Smart Reports MCP is now available in beta",
+  "raw": "Admins on Claude Enterprise can now ask Claude in a regular chat how their organization uses it, and compare the answers with data from their own connectors, like a CRM.\nTo start, an Owner turns on Smart Reports MCP under Organization settings > Organization > Capabilities > Analytics , and then eac",
+  "added": "2026-12-30",
+  "en": {
+   "title": "Smart Reports MCP is now available in beta",
+   "what": "Claude Enterprise administrators and users can now query organization usage in regular chats and compare it with data from connectors like CRM. This feature is currently in beta, disabled by default, and must be manually enabled in settings.",
+   "use": "Helps enterprise administrators and authorized users analyze and compare organizational usage data of Claude within chats.",
+   "who": [
+    "企业用户"
+   ],
+   "why": "Not stated in the announcement"
+  },
+  "image": "https://assets.claude.com/f66071070c4701ea2c37fc01b3c0f83623cf29d3.jpg?w=2400&h=1260&fit=crop"
+ },
+ {
+  "title": "Claude 推出零数据保留与企业前沿防护",
+  "what": "在 Claude 平台上推出带有企业前沿防护的零数据 retention 功能（现已进入测试阶段）。符合条件的公司可以让其客户在产品中使用强大模型并享受零数据保留和自动安全监控。",
+  "use": "帮助企业客户在使用 Claude 构建产品时实现零数据保留并进行自动安全监控。",
+  "who": [
+   "API 开发者",
+   "企业用户"
+  ],
+  "type": "新功能",
+  "level": "中",
+  "why": "面向企业和开发者的新功能",
+  "id": "https://claude.com/changelog/enterprise-frontier-safeguards-for-platforms-beta",
+  "url": "https://claude.com/changelog/enterprise-frontier-safeguards-for-platforms-beta",
+  "vendor": "Anthropic",
+  "date": "2026-12-17",
+  "source_title": "Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers",
+  "raw": "Companies building products on Claude can now offer their eligible customers zero data retention (ZDR) with Enterprise Frontier Safeguards (EFS) , available today in beta. Your customers can get access to our most capable models in your products with ZDR and automated safety monitoring to help detec",
+  "added": "2026-12-30",
+  "en": {
+   "title": "Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers",
+   "what": "Introduced zero data retention functionality with Enterprise Frontier Safeguards on the Claude platform (now in beta). Eligible companies can allow their customers to use powerful models in their products while enjoying zero data retention and automated safety monitoring.",
+   "use": "Helps enterprise customers achieve zero data retention and automated safety monitoring when building products using Claude.",
+   "who": [
+    "API 开发者",
+    "企业用户"
+   ],
+   "why": "New features oriented toward enterprises and developers."
+  },
+  "image": "https://assets.claude.com/f75a01045de9963983cd7dafc62130e9c88277e0.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
+ },
+ {
+  "title": "Claude 语音模式与听写支持更多语言",
+  "what": "Claude 的语音模式和听写功能现已支持更多语言，且所有套餐的用户均可使用这些非英语语言的测试版。",
+  "use": "用户可以使用更多语言与 Claude 对话或通过语音输入提示词。",
+  "who": [
+   "普通用户",
+   "付费订阅者",
+   "企业用户"
+  ],
+  "type": "新功能",
+  "level": "低",
+  "why": "",
+  "id": "https://claude.com/changelog/more-voice-and-dictation-languages",
+  "url": "https://claude.com/changelog/more-voice-and-dictation-languages",
+  "vendor": "Anthropic",
+  "date": "2026-12-17",
+  "source_title": "More voice and dictation languages",
+  "raw": "Voice mode and dictation now work in more languages, so you can talk with Claude or speak your prompts in more of the languages you use.\nVoice mode and dictation in languages other than English are in beta on all plans, including Free, Pro, Max, Ultra, Team, and Enterprise. Voice mode works on Claud",
+  "added": "2026-12-30",
+  "en": {
+   "title": "More voice and dictation languages",
+   "what": "Claude's voice mode and dictation features now support more languages, and users on all plans can use these non-English languages in beta.",
+   "use": "Users can converse with Claude or input prompts via voice in more languages.",
+   "who": [
+    "普通用户",
+    "付费订阅者",
+    "企业用户"
+   ],
+   "why": "Not stated in the announcement"
+  },
+  "image": "https://assets.claude.com/6c0d395655a6ae035563cb5e5b4fb082dd2f1620.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
+ },
+ {
+  "title": "Claude 推出语音实时翻译功能",
+  "what": "Claude 推出语音实时翻译功能，支持 iPhone 和 Android 端的 Pro、Max 及 Ultra 计划用户。用户可在语音模式下进行不同语言之间的实时翻译。",
+  "use": "帮助用户与说其他语言的人进行跨语言语音交流。",
+  "who": [
+   "付费订阅者"
+  ],
+  "type": "新功能",
+  "level": "中",
+  "why": "推出了全新的语音实时翻译功能。",
+  "id": "https://claude.com/changelog/claude-translates-face-to-face-conversations",
+  "url": "https://claude.com/changelog/claude-translates-face-to-face-conversations",
+  "vendor": "Anthropic",
+  "date": "2026-12-17",
+  "source_title": "Claude can now translate conversations out loud",
+  "raw": "Claude can now translate out loud between you and someone who speaks another language. Live translation is in beta on iPhone and Android, for Pro, Max, and Ultra plans, in all 50 voice mode languages.\nTo use live translation, update the Claude app on your phone, start a chat, and ask Claude somethin",
+  "added": "2026-12-30",
+  "en": {
+   "title": "Claude can now translate conversations out loud",
+   "what": "Claude has introduced voice real-time translation, supporting Pro, Max, and Ultra plan users on iPhone and Android. Users can perform real-time translation between different languages in voice mode.",
+   "use": "Helps users communicate across languages with people who speak other languages via voice.",
+   "who": [
+    "付费订阅者"
+   ],
+   "why": "Introduced a brand-new voice real-time translation feature."
+  },
+  "image": "https://assets.claude.com/93da154fad682cc63bd0713ffb29eede95d4fbe8.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
+ },
+ {
+  "title": "Claude 桌面端推出随地语音输入功能",
+  "what": "Claude 桌面端在 macOS、Windows 和 Linux 上推出了 Quick write 语音输入功能，目前正在各项订阅计划中逐步公测。用户开启该功能后，可通过快捷键在电脑的其他应用中直接进行语音输入，系统会自动清理口语化表达，也可以关闭清理以保留原话。",
+  "use": "帮助用户在电脑的其他应用中通过语音直接输入和撰写文本。",
+  "who": [
+   "普通用户",
+   "付费订阅者"
+  ],
+  "type": "新功能",
+  "level": "中",
+  "why": "推出了面向大众用户的全新桌面端功能。",
+  "id": "https://claude.com/changelog/dictate-with-quick-write",
+  "url": "https://claude.com/changelog/dictate-with-quick-write",
+  "vendor": "Anthropic",
+  "date": "2026-12-17",
+  "source_title": "Dictate with quick write",
+  "raw": "In Claude Desktop for macOS, Windows, and Linux (X11), you can now dictate with Claude into other apps on your computer. Quick write is rolling out in beta on Free, Pro, Max, and Ultra plans.\nTo start, in Claude Desktop go to Settings > Desktop app and, under Quick write, turn on Dictate anywhere. O",
+  "added": "2026-12-30",
+  "en": {
+   "title": "Dictate with quick write",
+   "what": "Claude desktop has launched the Quick write voice input feature on macOS, Windows, and Linux, currently rolling out in public beta across subscription plans. After enabling this feature, users can use shortcuts to perform voice input directly in other computer applications, and the system automatically cleans up colloquial expressions, with an option to disable cleanup to retain original wording.",
+   "use": "Helps users directly input and compose text via voice in other applications on their computers.",
+   "who": [
+    "普通用户",
+    "付费订阅者"
+   ],
+   "why": "Introduced a brand-new desktop feature aimed at general users."
+  },
+  "image": "https://assets.claude.com/87d3809941efed2ffb9db6cd34dd8b32cbfbf965.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
+ },
+ {
+  "title": "Claude Sheets 正式推出并向所有计划开放",
+  "what": "Claude Sheets 已正式推出，支持在聊天中生成带标签页和公式的表格。它还支持连接表格、动态表格、自定义图表和分步导览等功能。",
+  "use": "帮助用户在对话中直接生成和编辑表格、图表并进行数据分析。",
+  "who": [
+   "普通用户",
+   "付费订阅者",
+   "企业用户"
+  ],
+  "type": "新功能",
+  "level": "中",
+  "why": "",
+  "id": "https://claude.com/changelog/claude-sheets-is-generally-available",
+  "url": "https://claude.com/changelog/claude-sheets-is-generally-available",
+  "vendor": "Anthropic",
+  "date": "2026-12-17",
+  "source_title": "Claude Sheets is now generally available",
+  "raw": "Claude Sheets is now generally available and rolling out on all plans, including Free. Ask Claude for a tracker, budget, or model in any chat, and you get a spreadsheet with tabs and formulas that you and your team can keep editing with Claude.\nYou can now also use:\nConnected sheets: Fill a tab from",
   "added": "2026-12-30"
  },
  {
@@ -715,7 +1271,7 @@
    "安全研究员"
   ],
   "type": "新功能",
-  "level": "高",
+  "level": "中",
   "why": "",
   "id": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
   "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
@@ -773,7 +1329,7 @@
    "API 开发者"
   ],
   "type": "模型升级",
-  "level": "中",
+  "level": "高",
   "why": "",
   "id": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
   "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
