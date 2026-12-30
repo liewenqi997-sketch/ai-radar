@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI 官方更新雷达</title>
-<meta name="description" content="每天汇总 OpenAI、Anthropic、Google、Meta 的官方更新：更新了什么、有什么用、谁受影响。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2346312b'/%3E%3Cg fill='none' stroke='%23fff8ec' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 38h5l10-21 11 30 4-9'/%3E%3Cpath d='M51 31v16'/%3E%3C/g%3E%3Ccircle cx='51' cy='19' r='5' fill='%23f0969b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>AI 脉搏（AI Pulse）</title>
+<meta name="description" content="每天汇总 OpenAI、Anthropic、Google、Meta 的官方更新：更新内容、用处和影响群体。">
 <script>
 // 在页面绘制前决定深浅色，避免闪烁
 (function(){
@@ -15,16 +18,53 @@
 </script>
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>
-tailwind.config={darkMode:'class',theme:{extend:{colors:Object.fromEntries(['bg','panel','ink','mute','line','accent','alert'].map(function(n){return [n,'rgb(var(--'+n+') / <alpha-value>)']}))}}};
+tailwind.config={darkMode:'class',theme:{extend:{colors:Object.fromEntries(['bg','panel','ink','mute','line','accent','alert','pulse','cream','cocoa','raise'].map(function(n){return [n,'rgb(var(--'+n+') / <alpha-value>)']}))}}};
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
 <style>
-:root{color-scheme:light;--bg:255 255 255;--panel:243 245 247;--ink:24 32 42;--mute:91 102 115;--line:221 226 231;--accent:11 99 146;--alert:180 48 32}
-.dark{color-scheme:dark;--bg:18 23 29;--panel:28 35 43;--ink:229 233 238;--mute:154 165 177;--line:49 58 68;--accent:116 190 230;--alert:255 146 128}
-body{background:rgb(var(--bg));color:rgb(var(--ink));font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+/* 三色：奶油白 #FFF8EC、可可棕 #46312B、莓果红 #B23A48；其余深浅都由这三色调出 */
+:root{color-scheme:light;--cream:255 248 236;--cocoa:70 49 43;--bg:var(--cream);--panel:247 235 220;--raise:255 253 249;--ink:var(--cocoa);--mute:120 96 89;--line:232 216 199;--accent:178 58 72;--alert:178 58 72;--pulse:178 58 72}
+.dark{color-scheme:dark;--bg:41 29 26;--panel:56 41 36;--raise:49 35 31;--ink:var(--cream);--mute:199 176 163;--line:84 64 57;--accent:240 150 155;--alert:240 150 155;--pulse:240 150 155}
+body{background:rgb(var(--bg));color:rgb(var(--ink));font-family:"SC Punct","Chiron GoRound TC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
 :focus-visible{outline:2px solid rgb(var(--accent));outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){
+.about-pop{transform-origin:48px -10px;animation:about-pop .32s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes logo-heart{0%,45%,100%{transform:scale(1)}12%{transform:scale(1.35)}22%{transform:scale(1)}32%{transform:scale(1.22)}}
+@keyframes about-pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.logo-line{stroke-dasharray:1;animation:logo-draw .9s cubic-bezier(.3,0,.2,1) both}
+.logo-dot{transform-box:fill-box;transform-origin:center;animation:logo-beat .5s .75s ease-out both,logo-heart 1.6s 2.36s ease-in-out infinite}
+.beat-run{stroke-dasharray:.24 2;animation:beat-run 1.6s 1.4s linear infinite}
+.beat-dot{transform-box:fill-box;transform-origin:center;animation:logo-heart 1.6s 2.36s ease-in-out infinite}
+@keyframes beat-run{0%{stroke-dashoffset:.24;opacity:0}8%{opacity:1}60%{stroke-dashoffset:-.76;opacity:1}72%,100%{stroke-dashoffset:-1;opacity:0}}
+@keyframes logo-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes logo-beat{0%{transform:scale(0)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+}
+/* 渐变：只用三色之间的过渡 */
+body{background-image:radial-gradient(60rem 30rem at 85% -8rem,rgb(var(--accent)/.26),transparent 70%),radial-gradient(48rem 26rem at 5% -6rem,rgb(var(--cocoa)/.13),transparent 70%);background-repeat:no-repeat}
+.dark body{background-image:radial-gradient(60rem 30rem at 85% -8rem,rgb(178 58 72/.42),transparent 70%)}
+.g-soft{background-image:linear-gradient(100deg,rgb(var(--panel)),color-mix(in srgb,rgb(var(--panel)),rgb(var(--accent)) 18%))}
+.g-strong{background-image:linear-gradient(120deg,rgb(var(--accent)),color-mix(in srgb,rgb(var(--accent)),rgb(var(--cocoa)) 45%))}
+.dark .g-strong{background-image:linear-gradient(120deg,rgb(var(--accent)),color-mix(in srgb,rgb(var(--accent)),rgb(var(--cream)) 45%))}
+/* 层次：搜索栏浮起一点，筛选面板浮得更高 */
+.lift-1{box-shadow:0 1px 2px rgb(70 49 43/.06),0 6px 18px -6px rgb(70 49 43/.18)}
+.lift-2{box-shadow:0 2px 6px rgb(70 49 43/.08),0 24px 48px -12px rgb(70 49 43/.38)}
+.dark .lift-1{box-shadow:0 6px 18px -6px rgb(0 0 0/.5)}
+.dark .lift-2{box-shadow:0 24px 48px -8px rgb(0 0 0/.75)}
+.beat-run{opacity:0}
+/* 文章卡片 */
+.card{box-shadow:0 1px 2px rgb(70 49 43/.05);transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 10px 24px -10px rgb(70 49 43/.28)}
+.dark .card:hover{box-shadow:0 10px 24px -8px rgb(0 0 0/.6)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.card:not(.card-open):hover{transform:translateY(-2px)}}
+/* Logo 字体（SIL OFL 授权），只内嵌标题用到的字；改标题文字时要重新生成 */
+/* 正文圆体的标点是繁体居中式，这里换成简体标点 */
+@font-face{font-family:"SC Punct";src:url(data:font/woff2;base64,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) format("woff2");unicode-range:U+3001-3002,U+FF01,U+FF0C,U+FF1A-FF1B,U+FF1F}
+@font-face{font-family:"Logo CN";src:url(data:font/woff2;base64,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) format("woff2")}
+@font-face{font-family:"Logo EN";src:url(data:font/woff2;base64,d09GMgABAAAAAAUoABAAAAAACUQAAATOAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgWYcLgZgP1NUQVREAGwRCAqFfIRcCxQAATYCJAMkBCAFhBYHIAwHG3gHyMSHx818PwQNVU0qTk2Euh11mChsTs7FgIkr+Z9jpqvg8rXg1La/yKDoAJrPZtOoywTcO9ADPz1A7wd4htE3m5gLAkAJw0GBqCpp+hRAgXCkQFRQVNEA576npzVA1/Rox42g75ROGBmzBqbHIduIYl4aFGQgLgrTD23VfDwHKaTwbMK/PPEvar0sJLLwZfKY8JfwtXQNHJABpwwRJBC7JBClcQpi0AWkqKDidweWFlK046KaqdMQBygj1Uzq8tUC0glv4i+uYT0ooQZc+eEVVdVVhVgPDjrRr9Z1UEEnEhUHsuxygHxGXWAVJ0lcYS7AOUUEBp8cGtb+YWRE26Mht6Da4SEXRfzeqyFxHERKnW4+AapEr8MjsDLSEPpaR9hDBAocclGKGgxAgxnoitX59E7hK+G8cEI4JKwTVgiLhIWf7xRkExBBgB2h5QpHPcQA+AktJORODS0ImkDcNIDvATTtJbF1kqs84wPVUhtJr41UqTbuXOs1a9Uphj/hMbJi9XaFcadnY6WyumH59lnN4TahrWrjWSI2nGP4M6D1uw++QIY3Qf9YoYB+dxvDW4jBrFD0GM1mYrBYGN70wAT9doWS2DgbDt5VGG8/BvQmhreEbNuyY8XywOOP1UYzERl2MfwJUPozDL/MbdkK6LcHLt6sNprTlq5ctWubywkTw58jhp3BjVfNxGCxMLwpdcmK5ds3B2+9qjCehn5HkNpkgv6x2mg2E2LYxfAnAP0FhrcQYvjsf1dh3EuIx/7HsYd083UdsSoHFeql7lcalkpLbpe4u5XclpVsVR928/7mVM7Suq112Utvn6Az+Yp1VfNmV2C2lKXYSo6wLOEq2V8wW8pSbBFnz/6sfX5mePh5rfbgXfYXVru2oDAjPb0wvWAtYuX1T2bmTFVVZE2N5xQn1Pnt821NdXzJLbfEwxq1hwsO3+pbFCutq6gp98xR3iv/JSDje8+gVmd8Ka+v72x/mxV8fe3YR1GzAmX3ux8s9PFI751fi1/lEV0O6r9vhou2/DldaOsf85GX21ef9zm+m5OXGJNQ2BGUqapwjP9yR6vzZumPczxjP/Z2OXW5zzGHyctOKp2qw8/yzGpVcEv+L5zV19eW+y1hQVRcdkHqe5zVvvSZnEyfn9iK9wsbUtG1rxOt9LmzkY3sssv4XSYSfQURvOu2xbQ694O4LYnW/6zfiNNpdkhLXhAPsqXFJdb/rL+L07vuW8jJb4ijvoIH8UQlNRuVlC+CSTZyyVcIpvKRRex+nC1HL6SYmDraArHjVGLpEFPSXd+zER/sWARKPISJUHMTWSKosJZFwxVvsMTwxDhLAlc0M22RBH8l+Y3GFeHTGgWOSPFoxA8KAHWYwBh6MI5SaNEDDUbQhyYMYARDGIY2LtdiEjNIQ7R2aAZ9mMYIJqFlRZQrwONqEIUJTGMI0ahGESpQBR3GMQItJhCJPExAg340YgDTD390AuPgEI8oJCEGcRqea7mlSNej1ahC4abrZ6VO2w1FvuaaxNNSxQX5TBziEINYJIBDA4YxAO63jhpM69FRDKDvUVcudBUARZs/Aw6hlaEaeq16GDr0Igp9lQkXHBOY4KgGAxgsKlTVdDTGf6QKm3iF5kxhP7wXu8zjRHh1Pz0H) format("woff2")}
+.logo-cn{font-family:"Logo CN",system-ui,sans-serif}
+.logo-en{font-family:"Logo EN",system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -32,17 +72,31 @@ body{background:rgb(var(--bg));color:rgb(var(--ink));font-family:system-ui,-appl
 <script type="text/babel" data-presets="react">
 const {useState,useEffect,useRef}=React;
 const VENDORS={
- OpenAI:{c:'text-emerald-700 dark:text-emerald-400',url:'https://help.openai.com/en/articles/6825453-chatgpt-release-notes'},
- Anthropic:{c:'text-orange-700 dark:text-orange-400',url:'https://claude.com/changelog'},
- Google:{c:'text-blue-700 dark:text-blue-400',url:'https://ai.google.dev/gemini-api/docs/changelog'},
- Meta:{c:'text-violet-700 dark:text-violet-400',url:'https://about.fb.com/news/'},
- '开源模型':{c:'text-pink-700 dark:text-pink-400',url:''},
+ OpenAI:{c:'text-ink',url:'https://help.openai.com/en/articles/6825453-chatgpt-release-notes'},
+ Anthropic:{c:'text-ink',url:'https://claude.com/changelog'},
+ Google:{c:'text-ink',url:'https://ai.google.dev/gemini-api/docs/changelog'},
+ Meta:{c:'text-ink',url:'https://about.fb.com/news/'},
+ '开源模型':{c:'text-ink',url:''},
  '其他':{c:'text-mute',url:''}
 };
 const vendorOf=n=>VENDORS[n]||VENDORS['其他'];
 const TYPES=['新功能','模型升级','API/开发者','价格/配额'];
 const LEVELS={'高':'重要','中':'一般','低':'次要'};
 const UNKNOWN='公告未说明';
+// ---- 中英文切换：界面文字用 tr(中,英)；公告内容的英文由 update.py 生成，放在 en 字段 ----
+let LANG='zh';
+const tr=(zh,en)=>LANG==='en'?en:zh;
+const LEVELS_EN={'高':'Important','中':'Normal','低':'Minor'};
+const TYPES_EN={'新功能':'New feature','模型升级':'Model update','API/开发者':'API / Developers','价格/配额':'Pricing / Limits'};
+const levelName=k=>tr(LEVELS[k],LEVELS_EN[k]);
+const typeName=k=>tr(k,TYPES_EN[k]||k);
+const vendorName=n=>LANG==='en'?({'开源模型':'Open models','其他':'Other'}[n]||n):n;
+// 还没有英文版时，显示官方原标题和原文摘录，不自己编内容
+function view(x){
+ if(LANG!=='en')return x;
+ const e=x.en||{};
+ return {...x,title:e.title||x.source_title||x.title,use:e.use||'',what:e.what||'',who:e.who||[],why:x.why?e.why||'':''};
+}
 const SOURCES=[
  ['OpenAI News','https://openai.com/news/',true],
  ['Google DeepMind Blog','https://deepmind.google/blog/',true],
@@ -52,7 +106,7 @@ const SOURCES=[
  ['Meta Newsroom','https://about.fb.com/news/',true],
  ['ChatGPT Release Notes',VENDORS.OpenAI.url],
  ['OpenAI API Changelog','https://platform.openai.com/docs/changelog'],
- ['Claude 开发者平台 Release Notes','https://platform.claude.com/docs/en/release-notes/overview'],
+ ['Claude Developer Platform Release Notes','https://platform.claude.com/docs/en/release-notes/overview'],
  ['Anthropic News','https://www.anthropic.com/news'],
  ['Gemini API Changelog',VENDORS.Google.url],
  ['Meta AI Blog','https://ai.meta.com/blog/']
@@ -76,64 +130,217 @@ function parse(text){
  return {id:'u'+Date.now(),vendor,type,date:day(0),title:cut(parts[0]||text,60),raw:text,what:cut(parts.slice(0,3).join(' '),220),use,who:who.length?who:['待确认'],url:(text.match(/https?:\/\/[^\s)\]，。]+/)||[VENDORS[vendor].url])[0]};
 }
 
-const Btn=({on,className='',children,...p})=><button type="button" {...p} aria-pressed={on} className={'shrink-0 min-h-[40px] rounded-lg border px-3 text-sm '+(on?'border-accent bg-accent text-bg font-semibold ':'border-line hover:border-mute ')+className}>{children}</button>;
-const Select=({label,value,onChange,options})=><select aria-label={label} value={value} onChange={e=>onChange(e.target.value)} className={'min-h-[40px] rounded-lg border bg-bg px-2 text-sm '+(value==='全部'?'border-line':'border-accent text-accent font-semibold')}>{options.map(([v,n])=><option key={v} value={v}>{n}</option>)}</select>;
-const Vendor=({name})=><span className={'font-semibold '+vendorOf(name).c}>{name}</span>;
+const Btn=({on,className='',children,...p})=><button type="button" {...p} aria-pressed={on} className={'shrink-0 min-h-[40px] rounded-full border px-4 text-sm '+(on?'border-transparent bg-accent g-strong bg-origin-border text-bg font-semibold ':'border-line hover:border-mute ')+className}>{children}</button>;
+// 图标与 Logo 同一套画法：圆头线条，加一个强调色圆点
+const ICONS={
+ source:{d:'M5 12.5a6.500 6.500 0 016.500 6.500M5 6a13 13 0 0113 13',dot:[6.500,17.500]},
+ import:{d:'M12 9v6.500m-3.500-3.500l3.500 3.500 3.500-3.500M4.500 14.500V18A2 2 0 006.500 20h11a2 2 0 002-2v-3.500',dot:[12,4.500]},
+ moon:{d:'M19.500 14.500A8 8 0 119.500 4.500a6.500 6.500 0 0010 10z',dot:[17.500,6.500]},
+ sun:{d:'M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400',dot:[12,12],r:4}
+};
+// 文字说明保留给屏幕阅读器和鼠标悬停提示
+const IconBtn=({label,icon,onClick})=>{const i=ICONS[icon];return <button type="button" aria-label={label} title={label} onClick={onClick} className="group grid h-11 w-10 sm:w-11 shrink-0 place-items-center rounded-full transition-colors hover:bg-bg active:bg-line">
+ <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[22px] w-[22px] transition-transform duration-200 group-hover:scale-110 motion-reduce:transform-none"><path d={i.d} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><circle cx={i.dot[0]} cy={i.dot[1]} r={i.r||1.9} className="fill-pulse"/></svg>
+</button>};
+// Logo：一条脉搏线，波峰是字母 A，后面是带圆点的 i
+const Logo=()=><svg aria-hidden="true" viewBox="0 0 60 40" className="h-9 w-[54px] shrink-0 sm:h-11 sm:w-[66px]">
+ <path className="logo-line" pathLength="1" d="M3 26h7L20.500 5 32 35l4.500-9H42" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
+ <path className="beat-run" pathLength="1" d="M3 26h7L20.500 5 32 35l4.500-9H42" fill="none" stroke="rgb(var(--pulse))" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
+ <path d="M53 18v17" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round"/>
+ <circle className="logo-dot fill-pulse" cx="53" cy="7" r="4"/>
+</svg>;
+// 公司标志（图形来自 Simple Icons，商标归各公司所有），单色显示，跟随文字颜色
+const MARKS={
+ OpenAI:'M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z',
+ Anthropic:'M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z',
+ Google:'M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z',
+ Meta:'M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z',
+};
+const Vendor=({name})=><span className={'inline-flex items-center gap-1.5 font-semibold '+vendorOf(name).c}>{MARKS[name]&&<svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0"><path d={MARKS[name]} fill="currentColor"/></svg>}{vendorName(name)}</span>;
 
-function Level({x}){
- if(!LEVELS[x.level])return null;
- return <span className={x.level==='高'?'rounded border border-alert px-1.5 text-alert font-semibold':'text-mute'}>{LEVELS[x.level]}</span>;
+// 重要=红，次要=橙，一般=白
+const LEVEL_STYLE={'高':'border-transparent bg-[#b23a48] text-cream','低':'border-transparent bg-[#f0a04b] text-[#46312b]','中':'border-line bg-white text-[#46312b]'};
+const Level=({x})=>LEVELS[x.level]?<span className={'whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-semibold leading-5 '+LEVEL_STYLE[x.level]}>{levelName(x.level)}</span>:null;
+
+const BRANDS=['OpenAI','Anthropic','Google','Meta'];
+// 每家厂商取最新一条往前 14 天内最重要的那条，优先选有封面图的
+function featured(list,vendor){
+ const mine=list.filter(x=>x.vendor===vendor).sort((a,b)=>b.date.localeCompare(a.date));
+ if(!mine.length)return null;
+ const from=new Date(mine[0].date);from.setDate(from.getDate()-14);
+ const rank=x=>x.level==='高'?0:x.level==='中'?1:2;
+ return mine.filter(x=>x.date>=from.toISOString().slice(0,10)).sort((a,b)=>!a.image-!b.image||rank(a)-rank(b)||b.date.localeCompare(a.date))[0];
+}
+
+function Carousel({items}){
+ const N=BRANDS.length,box=useRef(),[at,setAt]=useState(0);
+ // 位置用连续数值表示（可超出 0 到 3，取余后循环），直接写 transform，不触发 React 重绘
+ const m=useRef({pos:0,to:0,v:0,raf:0,drag:null,moved:false,wheel:0}).current;
+ const mod=i=>((i%N)+N)%N;
+ const draw=()=>{
+  // o 是离当前位置的距离：0 为正中，±1 为相邻。右侧那张盖在左侧上面逐渐变透明，避免出现直边和变暗
+  [...box.current.children].forEach((el,i)=>{
+   let o=mod(i-m.pos);if(o>=N/2)o-=N;
+   const d=Math.abs(o),[bg,text]=el.children,t=1-o,show=Math.max(0,1-d*2.2);
+   bg.style.visibility=d<1?'visible':'hidden';
+   bg.style.zIndex=o>0?2:1;
+   bg.style.opacity=o>0?t*t*(3-2*t):1;
+   bg.style.transform='translate3d('+o*2.5+'%,0,0) scale('+(1+d*.06)+')';
+   text.style.visibility=show?'visible':'hidden';
+   text.style.opacity=show;
+   text.style.transform='translate3d('+o*18+'%,0,0)';
+  });
+ };
+ const stop=()=>{cancelAnimationFrame(m.raf);m.raf=0};
+ const settle=to=>{
+  m.to=to;setAt(mod(to));stop();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){m.pos=to;m.v=0;draw();return}
+  let last=performance.now();
+  const step=now=>{
+   let dt=Math.min(Math.max(now-last,0)/1000,.05);last=now;
+   for(;dt>0;dt-=.004){const h=Math.min(dt,.004);m.v+=(-420*(m.pos-m.to)-41*m.v)*h;m.pos+=m.v*h} // 临界阻尼弹簧：不回弹
+   if(Math.abs(m.pos-m.to)<.0005&&Math.abs(m.v)<.005){m.pos=m.to=mod(m.to);m.v=0;m.raf=0;draw();return}
+   draw();m.raf=requestAnimationFrame(step);
+  };
+  m.raf=requestAnimationFrame(step);
+ };
+ const move=d=>settle(m.to+d);
+ const jump=i=>{let d=mod(i-m.to);if(d>N/2)d-=N;move(d)};
+ const down=e=>{
+  m.moved=false;
+  if(e.button||!e.isPrimary)return;
+  m.drag={x:e.clientX,pos:m.pos,lastX:e.clientX,lastT:e.timeStamp,v:0,on:false};
+ };
+ const drag=e=>{
+  const d=m.drag;if(!d)return;
+  if(!d.on){
+   if(Math.abs(e.clientX-d.x)<6)return;
+   d.on=m.moved=true;d.x=e.clientX;d.pos=m.pos;stop();box.current.setPointerCapture(e.pointerId);
+  }
+  const w=box.current.clientWidth,dt=e.timeStamp-d.lastT;
+  if(dt>0){d.v=.6*d.v+.4*(-(e.clientX-d.lastX)/w/dt*1000);d.lastX=e.clientX;d.lastT=e.timeStamp}
+  m.pos=d.pos-Math.max(-1,Math.min(1,(e.clientX-d.x)/w));draw();
+ };
+ const up=e=>{
+  const d=m.drag;m.drag=null;if(!d||!d.on)return;
+  const v=e.timeStamp-d.lastT>80?0:d.v,base=Math.round(d.pos),off=m.pos-base;
+  m.v=Math.max(-6,Math.min(6,v));
+  settle(base+(Math.abs(v)>.4?(v>0?(off>0?1:0):(off<0?-1:0)):Math.abs(off)>.35?Math.sign(off):0));
+ };
+ React.useLayoutEffect(draw,[]);
+ useEffect(()=>{
+  // 触控板横向滑动：一次手势只切一张；竖向滚动照常滚动页面
+  const el=box.current;let quiet;
+  const wheel=e=>{
+   if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
+   e.preventDefault();clearTimeout(quiet);quiet=setTimeout(()=>{m.wheel=0},140);
+   if(m.wheel===null)return;
+   m.wheel+=e.deltaX;if(Math.abs(m.wheel)>30){move(Math.sign(m.wheel));m.wheel=null}
+  };
+  el.addEventListener('wheel',wheel,{passive:false});
+  return ()=>{el.removeEventListener('wheel',wheel);clearTimeout(quiet);stop()};
+ },[]);
+ const onKey=e=>{if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}if(e.key==='ArrowRight'){e.preventDefault();move(1)}};
+ const arrow=(label,path,to,side)=><button type="button" aria-label={label} onClick={()=>move(to)} className={'absolute top-1/2 -translate-y-1/2 '+side+' grid h-11 w-11 place-items-center text-cream opacity-90 hover:opacity-100'}>
+  <svg aria-hidden="true" viewBox="0 0 20 20" className="h-8 w-8 [filter:drop-shadow(0_0_2px_rgb(0_0_0))_drop-shadow(0_0_6px_rgb(0_0_0/0.6))]"><path d={path} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+ </button>;
+ return <section aria-roledescription={tr('轮播','carousel')} aria-label={tr('各家厂商重点更新','Top updates by company')} onKeyDown={onKey} className="relative mt-6 overflow-hidden rounded-xl">
+  <div ref={box} tabIndex="0" onPointerDown={down} onPointerMove={drag} onPointerUp={up} onPointerCancel={up} onDragStart={e=>e.preventDefault()} onClickCapture={e=>{if(m.moved){e.preventDefault();e.stopPropagation();m.moved=false}}} className="relative isolate h-[24rem] cursor-grab touch-pan-y select-none overflow-hidden active:cursor-grabbing">
+   {BRANDS.map((v,i)=>{const f=featured(items,v),x=f&&view(f),url=x&&safeUrl(x.url);return <div key={v} role="group" aria-roledescription={tr('幻灯片','slide')} aria-label={tr(v+'，第 '+(i+1)+' 张，共 '+BRANDS.length+' 张',v+', slide '+(i+1)+' of '+BRANDS.length)} inert={i===at?undefined:''} className="absolute inset-0 text-cream">
+    <div className="absolute inset-0 bg-gradient-to-br from-[#b23a48] to-cocoa will-change-transform">
+    <span aria-hidden="true" className="absolute inset-x-0 top-12 text-center text-5xl font-black tracking-tight text-cream/25 sm:text-7xl">{v}</span>
+    {x&&x.image&&<img src={x.image} alt="" decoding="async" draggable="false" onError={e=>e.target.remove()} className="absolute inset-0 h-full w-full object-cover"/>}
+    <div className="absolute inset-0 bg-gradient-to-t from-cocoa via-cocoa/75 to-cocoa/5"/>
+    </div>
+    <div className="absolute inset-x-0 bottom-0 z-[3] px-16 pb-12 will-change-transform">
+     <p className="text-sm font-semibold"><span className="rounded bg-cocoa/80 px-2 py-0.5">{v}</span>{x&&<span className="ml-2 font-normal text-cream/85">{x.date}</span>}</p>
+     <h2 className="mt-2 line-clamp-3 text-xl font-bold leading-snug sm:text-2xl">{x?x.title:tr('暂无更新','No updates yet')}</h2>
+     {x&&x.use&&x.use!==UNKNOWN&&<p className="mt-2 line-clamp-2 text-sm leading-relaxed text-cream/90">{x.use}</p>}
+     {url&&<a href={url} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-[44px] items-center rounded-lg bg-cream px-4 text-sm font-semibold text-cocoa">{tr('阅读文章','Read article')}</a>}
+    </div>
+   </div>})}
+  </div>
+  {arrow(tr('上一张','Previous'),'M12 5l-5 5 5 5',-1,'left-2')}
+  {arrow(tr('下一张','Next'),'M8 5l5 5-5 5',1,'right-2')}
+  <div className="absolute inset-x-0 bottom-1 flex justify-center">
+   {BRANDS.map((v,i)=><button key={v} type="button" aria-label={tr('第 '+(i+1)+' 张：'+v,'Slide '+(i+1)+': '+v)} aria-current={i===at} onClick={()=>jump(i)} className="flex h-8 items-center px-1.5"><span className={'block h-2 rounded-full transition-all duration-300 motion-reduce:transition-none '+(i===at?'w-6 bg-cream':'w-2 bg-cream/45')}/></button>)}
+  </div>
+ </section>;
 }
 
 function Digest({d}){
  if(!d||!d.overview)return null;
  const md=s=>s?s.slice(5):'';
- const range=d.from?(d.from===d.to?md(d.from):md(d.from)+' 至 '+md(d.to)):'';
- return <section aria-labelledby="digest-h" className="mt-6 rounded-xl bg-panel p-4 sm:p-6">
-  <h2 id="digest-h" className="text-sm font-semibold text-mute">最新总结<span className="font-normal">（{d.date} 整理，{d.count} 条新收录{range&&'，发布于 '+range}）</span></h2>
-  <p className="mt-2 text-lg font-semibold leading-relaxed">{d.overview}</p>
+ const range=d.from?(d.from===d.to?md(d.from):md(d.from)+tr(' 至 ',' to ')+md(d.to)):'';
+ const en=LANG==='en',ready=!en||!!d.en;
+ const overview=en?d.en?.overview:d.overview;
+ const points=(d.points||[]).map((p,i)=>en?{...p,text:d.en?.points?.[i]}:p);
+ return <><details className="group mt-3">
+  <summary className="mx-auto flex min-h-[44px] w-fit cursor-pointer list-none items-center gap-2 rounded-full px-4 text-sm text-mute hover:text-ink group-open:text-ink [&::-webkit-details-marker]:hidden">{tr('最新总结','Latest summary')}<Caret className="group-open:rotate-180"/></summary>
+  <div className="mt-1 rounded-2xl bg-panel g-soft px-4 py-4 sm:px-6">
+  <p className="text-sm text-mute">{tr(d.date+' 整理，'+d.count+' 条新收录'+(range&&'，发布于 '+range),'Compiled '+d.date+' · '+d.count+' new'+(range&&' · published '+range))}</p>
+  <p className="mt-2 text-lg font-semibold leading-relaxed">{ready?overview:'The English summary will be available after the next daily update. Original posts:'}</p>
   <ul className="mt-3 space-y-3">
-   {(d.points||[]).map((p,i)=><li key={i} className="leading-relaxed">
+   {points.map((p,i)=><li key={i} className="leading-relaxed">
     {p.text}
-    <span className="block text-sm">{(p.links||[]).filter(l=>safeUrl(l.url)).map((l,j)=><a key={j} href={l.url} target="_blank" rel="noreferrer" title={l.title} className="mr-3 inline-block py-1 text-accent underline underline-offset-2">{l.vendor} 原文{p.links.length>1?' '+(j+1):''}</a>)}</span>
+    <span className="block text-sm">{(p.links||[]).filter(l=>safeUrl(l.url)).map((l,j)=><a key={j} href={l.url} target="_blank" rel="noreferrer" title={en?undefined:l.title} className="mr-3 inline-block py-1 text-accent underline underline-offset-2">{vendorName(l.vendor)}{tr(' 原文',' source')}{p.links.length>1?' '+(j+1):''}</a>)}</span>
    </li>)}
   </ul>
- </section>;
+  </div>
+ </details>
+ <Divider/></>;
+}
+// 分界线：和 Logo 同一条脉搏线，两端渐隐
+const Divider=()=><div role="separator" className="mt-3 flex items-center text-line">
+ <span className="h-px flex-1 bg-gradient-to-r from-transparent to-line"/>
+ <svg aria-hidden="true" viewBox="0 0 72 24" className="h-6 w-[72px] shrink-0"><path d="M0 12h20l5-8 7 16 5-12 3 4h8M60 12h12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><path className="beat-run" pathLength="1" d="M0 12h20l5-8 7 16 5-12 3 4h8" fill="none" stroke="rgb(var(--pulse))" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/><circle cx="54" cy="12" r="2.5" className="beat-dot fill-pulse"/></svg>
+ <span className="h-px flex-1 bg-gradient-to-l from-transparent to-line"/>
+</div>;
+
+const Caret=({className})=><svg aria-hidden="true" viewBox="0 0 12 8" className={'h-2 w-3 shrink-0 text-accent transition-transform duration-200 motion-reduce:transition-none '+className}><path d="M1.500 1h9a.6.6 0 01.45 1L6.500 7a.7.7 0 01-1 0L1.050 2a.6.6 0 01.45-1z" fill="currentColor"/></svg>;
+
+const Bar=()=><span aria-hidden="true" className="mx-2 font-normal text-mute/50">|</span>;
+
+// 右侧缩略图：有官方封面图就显示；没有、加载失败或多条共用同一张时，显示公司标志
+function Thumb({x,shared}){
+ const [bad,setBad]=useState(false),box='h-12 w-16 shrink-0 overflow-hidden rounded-xl sm:h-20 sm:w-32';
+ if(x.image&&!shared&&!bad)return <img src={x.image} alt="" loading="lazy" decoding="async" onError={()=>setBad(true)} className={box+' border border-line object-cover'}/>;
+ return <span aria-hidden="true" className={box+' grid place-items-center bg-panel g-soft text-accent'}>{MARKS[x.vendor]?<svg viewBox="0 0 24 24" className="h-6 w-6 sm:h-8 sm:w-8"><path d={MARKS[x.vendor]} fill="currentColor"/></svg>:<span className="text-lg font-semibold">{(x.vendor||'?').slice(0,1)}</span>}</span>;
 }
 
-function Row({x,mark,toggle,remove}){
- const [open,setOpen]=useState(false);
- const url=safeUrl(x.url),pid='d-'+x.id,blank=!x.use||x.use===UNKNOWN;
- return <article className="border-b border-line">
-  <button type="button" aria-expanded={open} aria-controls={pid} onClick={()=>setOpen(!open)} className={'flex w-full items-start gap-3 py-4 text-left '+(mark.read&&!open?'opacity-60':'')}>
-   <span className="min-w-0 flex-1">
-    <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm">
-     <Vendor name={x.vendor}/><Level x={x}/>
-     {!x.auto&&<span className="text-mute">手动导入</span>}
-     {mark.fav&&<span className="text-accent">已收藏</span>}
-     {mark.read&&<span className="text-mute">已读</span>}
-    </span>
-    <span role="heading" aria-level="3" className="mt-1 block break-words text-lg font-semibold leading-snug">{x.title&&x.title!==UNKNOWN?x.title:x.raw}</span>
-    <span className={'mt-1 block break-words leading-relaxed '+(blank?'text-mute':'')}><span className="text-mute">有什么用：</span>{blank?UNKNOWN:x.use}</span>
-   </span>
-   <svg aria-hidden="true" viewBox="0 0 20 20" className={'mt-1 h-5 w-5 shrink-0 text-mute '+(open?'rotate-180':'')}><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/></svg>
-  </button>
-  {open&&<div id={pid} className="pb-5 sm:pr-8">
-   <dl className="grid gap-x-4 gap-y-3 leading-relaxed sm:grid-cols-[6rem_1fr]">
-    {[['更新了什么',x.what],['谁受影响',(x.who||[]).join('、')],['重要程度',LEVELS[x.level]&&LEVELS[x.level]+(x.why?'：'+x.why:'')],['类型',x.type],['发布日期',x.date]].filter(r=>r[1]).map(([k,v])=><div key={k} className="sm:contents"><dt className="text-sm text-mute sm:pt-0.5">{k}</dt><dd className="break-words">{v}</dd></div>)}
-   </dl>
-   <details className="mt-3 text-sm text-mute">
-    <summary className="cursor-pointer py-2">{x.auto?'官方原文摘录':'你粘贴的公告原文'}</summary>
-    <p className="whitespace-pre-wrap break-words leading-relaxed">{x.raw}</p>
-   </details>
-   <div className="mt-3 flex flex-wrap items-center gap-2">
-    <Btn on={!!mark.read} onClick={()=>toggle(x,'read')}>{mark.read?'已读':'标记已读'}</Btn>
-    <Btn on={!!mark.fav} onClick={()=>toggle(x,'fav')}>{mark.fav?'已收藏':'收藏'}</Btn>
-    {!x.auto&&<button type="button" onClick={()=>remove(x.id)} className="min-h-[40px] px-2 text-sm text-alert">删除</button>}
-    {url&&<a href={url} target="_blank" rel="noreferrer" className="inline-flex min-h-[40px] items-center px-2 text-sm text-accent underline underline-offset-2">查看官方原文</a>}
+function Row({x,shared,mark,open,setOpen,toggle,remove}){
+ const url=safeUrl(x.url),pid='d-'+x.id,v=view(x),blank=!v.use||v.use===UNKNOWN,excerpt=LANG==='en'&&!x.en;
+ return <article className={'card mt-3 overflow-hidden rounded-2xl border border-line bg-raise '+(open?'card-open':'')}>
+  {/* 标题按钮的可点区域铺满整个头部 */}
+  <div className={'relative flex items-start gap-3 p-4 '+(mark.read&&!open?'opacity-60':'')}>
+   <div className="min-w-0 flex-1">
+    <h3 className="text-lg leading-snug"><button type="button" aria-expanded={open} aria-controls={pid} onClick={()=>setOpen(!open)} className="block w-full break-words text-left after:absolute after:inset-0 after:content-['']"><span className="whitespace-nowrap text-base"><Vendor name={x.vendor}/><Bar/></span><span className="font-semibold">{v.title&&v.title!==UNKNOWN?v.title:x.raw}</span><span className="whitespace-nowrap text-sm text-mute"><Bar/>{x.date}</span></button></h3>
+    <p className={'mt-1 break-words leading-relaxed '+(blank&&!excerpt?'text-mute':'')+(excerpt?' line-clamp-2':'')}><span className="text-mute">{excerpt?'Excerpt: ':tr('用处：','Use: ')}</span>{excerpt?x.raw:blank?tr(UNKNOWN,'Not stated in the announcement'):v.use}</p>
+    {(!x.auto||mark.fav||mark.read)&&<p className="mt-1 flex flex-wrap gap-x-3 text-sm text-mute">{!x.auto&&<span>{tr('手动导入','Imported')}</span>}{mark.fav&&<span className="text-accent">{tr('已收藏','Saved')}</span>}{mark.read&&<span>{tr('已读','Read')}</span>}</p>}
    </div>
-   {x.more?.length>0&&<div className="mt-3 text-sm"><p className="text-mute">同一事件的其他原文</p>{x.more.filter(l=>safeUrl(l.url)).map(l=><a key={l.url} href={l.url} target="_blank" rel="noreferrer" className="block py-1 text-accent underline underline-offset-2">{l.title}</a>)}</div>}
-  </div>}
+   <div className="flex shrink-0 flex-col items-end gap-2 sm:flex-row-reverse sm:items-start sm:gap-3">
+    <div className="flex flex-col items-center gap-3"><Level x={x}/><Caret className={open?'rotate-180':''}/></div>
+    <Thumb x={x} shared={shared}/>
+   </div>
+  </div>
+  <div id={pid} inert={open?undefined:''} className={'grid transition-[grid-template-rows,visibility] duration-200 motion-reduce:transition-none '+(open?'visible grid-rows-[1fr]':'invisible grid-rows-[0fr]')}>
+   <div className="min-h-0 overflow-hidden"><div className="border-t border-line px-4 pb-4 pt-4">
+    <dl className="grid gap-x-4 gap-y-3 leading-relaxed sm:grid-cols-[6rem_1fr]">
+     {[[tr('更新了什么','What changed'),v.what],[tr('重要程度','Importance'),LEVELS[x.level]&&levelName(x.level)+(v.why?tr('：',': ')+v.why:'')],[tr('影响群体','Who it affects'),v.who?.join(tr('、',', '))],[tr('类型','Type'),x.type&&typeName(x.type)]].filter(r=>r[1]).map(([k,v])=><div key={k} className="sm:contents"><dt className="text-sm text-mute sm:pt-0.5">{k}</dt><dd className="break-words">{v}</dd></div>)}
+    </dl>
+    <details className="group mt-3 text-sm text-mute">
+     <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">{x.auto?tr('官方原文摘录','Official excerpt'):tr('你粘贴的公告原文','Text you pasted')}<Caret className="group-open:rotate-180"/></summary>
+     <p className="whitespace-pre-wrap break-words leading-relaxed">{x.raw}</p>
+    </details>
+    <div className="mt-3 flex flex-wrap items-center gap-2">
+     <Btn on={!!mark.read} onClick={()=>toggle(x,'read')}>{mark.read?tr('已读','Read'):tr('标记已读','Mark as read')}</Btn>
+     <Btn on={!!mark.fav} onClick={()=>toggle(x,'fav')}>{mark.fav?tr('已收藏','Saved'):tr('收藏','Save')}</Btn>
+     {!x.auto&&<button type="button" onClick={()=>remove(x.id)} className="min-h-[40px] px-2 text-sm text-alert">{tr('删除','Delete')}</button>}
+     {url&&<a href={url} target="_blank" rel="noreferrer" className="inline-flex min-h-[40px] items-center px-2 text-sm text-accent underline underline-offset-2">{tr('查看官方原文','Official post')}</a>}
+    </div>
+    {x.more?.length>0&&<div className="mt-3 text-sm"><p className="text-mute">{tr('同一事件的其他原文','Other posts on this')}</p>{x.more.filter(l=>safeUrl(l.url)).map((l,i)=><a key={l.url} href={l.url} target="_blank" rel="noreferrer" className="block py-1 text-accent underline underline-offset-2">{tr(l.title,'Related post '+(i+1))}</a>)}</div>}
+   </div></div>
+  </div>
  </article>;
 }
 
@@ -143,72 +350,152 @@ function Panel({title,close,children}){
   const from=document.activeElement;ref.current.showModal();document.body.style.overflow='hidden';
   return ()=>{document.body.style.overflow='';from&&from.focus&&from.focus()};
  },[]);
- return <dialog ref={ref} aria-labelledby="panel-h" onClose={close} onClick={e=>e.target===ref.current&&close()} className="m-0 ml-auto h-full max-h-none w-full max-w-md overflow-y-auto bg-bg p-0 text-ink backdrop:bg-black/50">
+ return <dialog ref={ref} aria-labelledby="panel-h" onClose={close} onClick={e=>e.target===ref.current&&close()} className="m-0 ml-auto h-full max-h-none w-full max-w-md overflow-y-auto bg-bg p-0 text-ink backdrop:bg-cocoa/60">
   <div className="min-h-full p-5">
-   <div className="flex items-center justify-between"><h2 id="panel-h" className="text-xl font-bold">{title}</h2><Btn onClick={close}>关闭</Btn></div>
+   <div className="flex items-center justify-between"><h2 id="panel-h" className="text-xl font-bold">{title}</h2><Btn onClick={close}>{tr('关闭','Close')}</Btn></div>
    {children}
   </div>
  </dialog>;
 }
 
+// 搜索和筛选：已选条件显示成可移除标签，点“筛选”打开选择框。同一组可多选，不同组要同时符合
+const NO_FILTER={vendor:[],level:[],type:[],mark:[]};
+function Filters({q,setQ,sel,setSel,vendors,count,children}){
+ const [open,setOpen]=useState(false),btn=useRef(),root=useRef();
+ useEffect(()=>{ // 点面板外面就收起
+  if(!open)return;
+  const out=e=>{if(!root.current?.contains(e.target))setOpen(false)};
+  document.addEventListener('pointerdown',out);return()=>document.removeEventListener('pointerdown',out);
+ },[open]);
+ const groups=[['vendor',tr('厂商','Company'),vendors.map(n=>[n,vendorName(n)])],['level',tr('重要程度','Importance'),Object.keys(LEVELS).map(k=>[k,levelName(k)])],['type',tr('类型','Type'),TYPES.map(n=>[n,typeName(n)])],['mark',tr('我的标记','Mine'),[['fav',tr('收藏','Saved')],['unread',tr('未读','Unread')]]]];
+ const flip=(k,x)=>setSel(s=>({...s,[k]:s[k].includes(x)?s[k].filter(i=>i!==x):[...s[k],x]}));
+ const chips=groups.flatMap(([k,name,opts])=>opts.filter(o=>sel[k].includes(o[0])).map(([x,n])=>({k,x,label:n})));
+ const close=()=>{setOpen(false);btn.current?.focus()};
+ return <section ref={root} aria-label={tr('搜索和筛选','Search and filter')} onKeyDown={e=>{if(e.key==='Escape'&&open){e.preventDefault();close()}}} className="relative z-20 mt-6">
+  <div className="flex flex-col items-center gap-3 min-[520px]:flex-row">
+  <div className="lift-1 flex w-full min-w-0 flex-1 items-center rounded-full border border-line bg-raise p-1 focus-within:border-mute">
+   <svg aria-hidden="true" viewBox="0 0 24 24" className="pointer-events-none ml-3 h-5 w-5 shrink-0 text-mute"><path d="M10.500 4a6.500 6.500 0 100 13 6.500 6.500 0 000-13zM15.500 15.500L20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
+   <input type="search" value={q} onChange={e=>setQ(e.target.value)} placeholder={tr('搜索更新…','Search…')} aria-label={tr('搜索更新','Search updates')} className="min-h-[44px] w-full min-w-0 flex-1 rounded-full bg-transparent px-3 text-base placeholder:text-mute"/>
+   <button ref={btn} type="button" aria-expanded={open} aria-controls="filter-box" onClick={()=>setOpen(!open)} className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-panel g-soft px-4 text-sm font-semibold">{tr('筛选','Filter')}<Caret className={open?'rotate-180':''}/></button>
+  </div>
+  {children}
+  </div>
+  {open&&<div id="filter-box" className="lift-2 absolute left-0 top-[3.875rem] w-full max-w-[30rem] overflow-hidden rounded-2xl border border-line bg-raise">
+   <div className="divide-y divide-line px-4">{groups.map(([k,name,opts])=><div key={k} role="group" aria-label={name} className="flex gap-3 py-3"><p className={'shrink-0 pt-2.5 text-sm text-mute '+tr('w-16','w-20')}>{name}</p><div className="flex min-w-0 flex-wrap gap-2">{opts.map(([x,n])=>{const on=sel[k].includes(x);return <button key={x} type="button" aria-pressed={on} onClick={()=>flip(k,x)} className={'min-h-[40px] rounded-full px-3.5 text-sm transition-colors '+(on?'bg-accent g-strong font-semibold text-bg':'bg-panel hover:bg-line')}>{n}</button>})}</div></div>)}</div>
+   <div className="flex items-center justify-between gap-3 bg-panel g-soft px-4 py-3"><p aria-live="polite" className="text-sm">{tr('符合条件：'+count+' 条',count+' matching')}</p><button type="button" onClick={close} className="min-h-[40px] rounded-full bg-accent g-strong px-5 text-sm font-semibold text-bg">{tr('完成','Done')}</button></div>
+  </div>}
+  {chips.length>0&&<div role="group" aria-label={tr('已选条件','Selected filters')} className="mt-4 flex flex-wrap items-center justify-center gap-2">
+   {chips.map(c=><button key={c.k+c.x} type="button" aria-label={tr('移除 ','Remove ')+c.label} onClick={()=>{flip(c.k,c.x);btn.current?.focus()}} className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-accent/10 px-4 text-sm text-accent hover:bg-accent/20">{c.label}<svg aria-hidden="true" viewBox="0 0 12 12" className="h-3 w-3"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg></button>)}
+   <button type="button" onClick={()=>{setSel(NO_FILTER);btn.current?.focus()}} className="min-h-[40px] px-2 text-sm text-mute underline-offset-4 hover:text-ink hover:underline">{tr('重置条件','Reset')}</button>
+  </div>}
+ </section>;
+}
+
+// 正文圆体：只向 Google Fonts 要网页用到的字（约 0.3 MB，整套要近 10 MB）。
+// 只统计公开的更新和界面文字；手动导入的内容不会发出去，缺的字用系统字体。
+const loadFont=async data=>{
+ const ui=document.querySelector('script[type="text/babel"]')?.textContent||'';
+ const chars=[...new Set(JSON.stringify(data)+ui)].filter(c=>c>' ').sort();
+ for(let i=0;i<chars.length;i+=500){
+  const part=chars.slice(i,i+500),range=part.map(c=>'U+'+c.codePointAt(0).toString(16)).join(',');
+  try{
+   const r=await fetch('https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400..700&display=swap&text='+encodeURIComponent(part.join('')));
+   if(!r.ok)continue;
+   const el=document.createElement('style');
+   el.textContent=(await r.text()).replace(/}/g,'unicode-range:'+range+';}');
+   document.head.append(el);
+  }catch(e){} // 字体拿不到就用系统字体
+ }
+};
+
+// 点 Logo：从红色圆点弹出网页说明
+function Brand(){
+ const [open,setOpen]=useState(false),root=useRef(),btn=useRef();
+ useEffect(()=>{
+  if(!open)return;
+  const out=e=>{if(!root.current?.contains(e.target))setOpen(false)},key=e=>{if(e.key==='Escape'){setOpen(false);btn.current?.focus()}};
+  document.addEventListener('pointerdown',out);document.addEventListener('keydown',key);
+  return()=>{document.removeEventListener('pointerdown',out);document.removeEventListener('keydown',key)};
+ },[open]);
+ return <div ref={root} className="relative z-30 min-w-0">
+  <h1><button ref={btn} type="button" aria-expanded={open} aria-controls="about" title={tr('这个网页是做什么的？','What is this page?')} onClick={()=>setOpen(!open)} className={'flex items-center gap-2 sm:gap-3 rounded-xl text-left '+(open?'about-on':'')}><Logo/>{LANG==='en'?<span className="logo-en whitespace-nowrap text-[1.5rem] leading-none sm:text-[2rem]">AI Pulse</span>:<span className="leading-none"><span className="logo-cn block whitespace-nowrap text-[1.625rem] font-normal sm:text-[2rem]">AI 脉搏</span><span className="logo-en mt-1 block whitespace-nowrap text-base font-normal text-accent">AI Pulse</span></span>}</button></h1>
+  {open&&<div id="about" role="region" aria-label={tr('网页说明','About this page')} className="about-pop lift-2 absolute left-0 top-full mt-3 w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-line bg-raise p-4 text-left">
+   <span aria-hidden="true" className="absolute -top-[7px] left-[42px] h-3 w-3 rotate-45 border-l border-t border-line bg-raise sm:left-[52px]"/>
+   <div className="flex items-start justify-between gap-3">
+    <p className="flex items-center gap-2 pt-2 font-semibold"><span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-pulse"/>{tr('这个网页是做什么的？','What is this page?')}</p>
+    <button type="button" aria-label={tr('关闭说明','Close')} onClick={()=>{setOpen(false);btn.current?.focus()}} className="-mr-2 -mt-1 grid h-10 w-10 shrink-0 place-items-center rounded-full text-mute hover:bg-panel hover:text-ink"><svg aria-hidden="true" viewBox="0 0 12 12" className="h-3 w-3"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg></button>
+   </div>
+   <p className="mt-1 text-sm leading-relaxed">{tr('帮你快速看懂 AI 大公司最近更新了什么。网页每天自动检查 OpenAI、Anthropic、Google、Meta 的官方消息，再用中文整理出来。','A quick way to see what the big AI companies have shipped. It checks official news from OpenAI, Anthropic, Google and Meta every day and summarizes it.')}</p>
+   <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-mute">
+    <li>{tr('每条都写明用处和影响群体，并附官方原文链接','Each item says what it is for and who it affects, with a link to the official post')}</li>
+    <li>{tr('按重要、一般、次要分级，可以搜索和筛选','Rated Important, Normal or Minor; search and filter')}</li>
+    <li>{tr('收藏和已读只保存在你这台设备上','Saved and read marks stay on this device')}</li>
+   </ul>
+   <p className="mt-3 border-t border-line pt-3 text-sm text-mute">{tr('内容由 AI 整理，可能有误，请以原文为准。','Written by AI and may contain mistakes. Check the official post.')}</p>
+  </div>}
+ </div>;
+}
+
 function App(){
+ const [lang,setLang]=useStored('radar-lang','zh');LANG=lang;
+ useEffect(()=>{document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title=tr('AI 脉搏（AI Pulse）','AI Pulse')},[lang]);
  const [items,setItems]=useStored('radar-items',[]);
  const [marks,setMarks]=useStored('radar-marks',{});
  const [auto,setAuto]=useState([]),[state,setState]=useState('loading'),[digest,setDigest]=useState(null);
  const [dark,setDark]=useState(()=>document.documentElement.classList.contains('dark'));
- const [v,setV]=useState('全部'),[t,setT]=useState('全部'),[lv,setLv]=useState('全部'),[q,setQ]=useState(''),[fav,setFav]=useState(false),[unread,setUnread]=useState(false);
+ const [sel,setSel]=useState(NO_FILTER),[q,setQ]=useState('');
  const [panel,setPanel]=useState(null),[text,setText]=useState(''),[msg,setMsg]=useState('');
  useEffect(()=>{
   const get=f=>fetch(f,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
-  get('updates.json').then(d=>{setAuto(d.map(x=>({...x,auto:true})));setState('ok')}).catch(()=>setState('error'));
-  get('digest.json').then(setDigest).catch(()=>{});
+  const a=get('updates.json').then(d=>{setAuto(d.map(x=>({...x,auto:true})));setState('ok');return d}).catch(()=>setState('error'));
+  const b=get('digest.json').then(d=>{setDigest(d);return d}).catch(()=>{});
+  Promise.all([a,b]).then(loadFont);
  },[]);
+ const [opened,setOpened]=useState({});
+ const setAll=on=>setOpened(o=>({...o,...Object.fromEntries(list.map(x=>[x.id,on]))}));
  const theme=()=>{const n=!dark;setDark(n);document.documentElement.classList.toggle('dark',n);try{localStorage.setItem('radar-theme',JSON.stringify(n?'dark':'light'))}catch(e){}};
  const idsOf=x=>[x.id,...(x.more||[]).map(l=>l.url)];
  const markOf=x=>({read:idsOf(x).some(i=>marks[i]?.read),fav:idsOf(x).some(i=>marks[i]?.fav)});
  const toggle=(x,k)=>{const on=!markOf(x)[k],n={...marks};idsOf(x).forEach(i=>n[i]={...n[i],[k]:on});setMarks(n)};
- const reset=()=>{setV('全部');setT('全部');setLv('全部');setQ('');setFav(false);setUnread(false)};
- const filtered=v!=='全部'||t!=='全部'||lv!=='全部'||q.trim()||fav||unread;
+ const reset=()=>{setSel(NO_FILTER);setQ('')};
+ const filtered=!!q.trim()||Object.values(sel).some(a=>a.length);
+ const pass=(k,x)=>!sel[k].length||sel[k].includes(x);
  const all=[...items,...auto];
  const rank=x=>x.level==='高'?0:x.level==='低'?2:1;
- const list=all.filter(x=>(v==='全部'||x.vendor===v)&&(t==='全部'||x.type===t)&&(lv==='全部'||x.level===lv)&&(!fav||markOf(x).fav)&&(!unread||!markOf(x).read)&&[x.title,x.source_title,x.raw,x.what,x.use,x.vendor,...(x.who||[]),...(x.more||[]).map(l=>l.title)].join(' ').toLowerCase().includes(q.trim().toLowerCase())).sort((a,b)=>b.date.localeCompare(a.date)||rank(a)-rank(b));
+ const list=all.filter(x=>pass('vendor',x.vendor)&&pass('type',x.type)&&pass('level',x.level)&&(!sel.mark.includes('fav')||markOf(x).fav)&&(!sel.mark.includes('unread')||!markOf(x).read)&&[x.title,x.source_title,x.raw,x.what,x.use,x.vendor,x.en?.title,x.en?.use,x.en?.what,...(x.en?.who||[]),...(x.who||[]),...(x.more||[]).map(l=>l.title)].join(' ').toLowerCase().includes(q.trim().toLowerCase())).sort((a,b)=>b.date.localeCompare(a.date)||rank(a)-rank(b));
+ const sharedImages=new Set(all.map(x=>x.image).filter((u,i,a)=>u&&a.indexOf(u)!==i));
  const group=d=>d>=day(0)?'今天':d===day(1)?'昨天':d>=day(6)?'近 7 天':'更早';
- const vendors=['全部',...Object.keys(VENDORS).filter(n=>['OpenAI','Anthropic','Google','Meta'].includes(n)||all.some(x=>x.vendor===n))];
+ const vendors=Object.keys(VENDORS).filter(n=>['OpenAI','Anthropic','Google','Meta'].includes(n)||all.some(x=>x.vendor===n));
  const add=()=>{
-  if(text.trim().length<15){setMsg('内容太短，请粘贴完整的公告段落。');return}
+  if(text.trim().length<15){setMsg(tr('内容太短，请粘贴完整的公告段落。','Too short. Paste the full announcement.'));return}
   setItems([parse(text.trim()),...items]);setText('');setMsg('');setPanel(null);reset();
  };
  return <div className="mx-auto max-w-3xl px-4 py-6 sm:py-10">
-  <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-   <div><h1 className="text-2xl font-bold sm:text-3xl">AI 官方更新雷达</h1><p className="mt-1 text-mute">各家 AI 官方更新了什么，对你有什么用</p></div>
-   <div className="flex flex-wrap gap-2"><Btn onClick={()=>setPanel('src')}>官方来源</Btn><Btn onClick={()=>setPanel('add')}>导入更新</Btn><Btn onClick={theme}>{dark?'浅色模式':'深色模式'}</Btn></div>
+  <header className="flex items-center justify-between gap-2">
+   <Brand/>
+   <div className="flex shrink-0 rounded-full bg-panel g-soft p-1"><button type="button" lang={lang==='en'?'zh-CN':'en'} aria-label={tr('切换到英文','Switch to Chinese')} title={tr('Switch to English','切换到中文')} onClick={()=>setLang(lang==='en'?'zh':'en')} className="grid h-11 w-10 shrink-0 place-items-center rounded-full text-sm font-bold transition-colors hover:bg-bg active:bg-line sm:w-11">{lang==='en'?'中':'EN'}</button><IconBtn label={tr('官方来源','Official sources')} icon="source" onClick={()=>setPanel('src')}/><IconBtn label={tr('导入更新','Import')} icon="import" onClick={()=>setPanel('add')}/><IconBtn label={dark?tr('浅色模式','Light mode'):tr('深色模式','Dark mode')} icon={dark?'sun':'moon'} onClick={theme}/></div>
   </header>
+  {state==='ok'&&<Carousel items={auto}/>}
   <Digest d={digest}/>
-  <div className="mt-6 space-y-3">
-   <input type="search" value={q} onChange={e=>setQ(e.target.value)} placeholder="搜索，例如：文件、API、额度" aria-label="搜索更新" className="min-h-[44px] w-full rounded-lg border border-line bg-bg px-3 text-base placeholder:text-mute"/>
-   <div role="group" aria-label="按厂商筛选" className="flex flex-wrap gap-2">{vendors.map(n=><Btn key={n} on={v===n} onClick={()=>setV(n)}>{n}</Btn>)}</div>
-   <div className="flex flex-wrap gap-2">
-    <Select label="按重要程度筛选" value={lv} onChange={setLv} options={[['全部','全部程度'],...Object.entries(LEVELS)]}/>
-    <Select label="按类型筛选" value={t} onChange={setT} options={[['全部','全部类型'],...TYPES.map(n=>[n,n])]}/>
-    <Btn on={fav} onClick={()=>setFav(!fav)}>只看收藏</Btn>
-    <Btn on={unread} onClick={()=>setUnread(!unread)}>只看未读</Btn>
-   </div>
-  </div>
+  <Filters q={q} setQ={setQ} sel={sel} setSel={setSel} vendors={vendors} count={list.length}>
+   <div className="flex shrink-0 rounded-full bg-panel g-soft p-1">{[[tr('全部展开','Expand all'),true,list.every(x=>opened[x.id])],[tr('全部收起','Collapse all'),false,!list.some(x=>opened[x.id])]].map(([n,on,off])=><button key={n} type="button" disabled={off} onClick={()=>setAll(on)} className="min-h-[44px] rounded-full px-3.5 text-sm enabled:hover:bg-raise disabled:opacity-45">{n}</button>)}</div>
+  </Filters>
   <main>
-   {state==='error'&&<p role="alert" className="mt-6 rounded-lg border border-alert p-4 leading-relaxed">{location.protocol==='file:'?'直接双击打开时，浏览器不允许读取 updates.json。请用本地服务器预览，或打开线上网页。':'更新数据没有读取成功，请刷新重试。'}{items.length>0&&'下面只显示你手动导入的更新。'}</p>}
-   {['今天','昨天','近 7 天','更早'].map(g=>{const s=list.filter(x=>group(x.date)===g);return s.length>0&&<section key={g} className="mt-8"><h2 className="border-b border-line pb-2 text-sm font-semibold text-mute">{g}（{s.length}）</h2>{s.map(x=><Row key={x.id} x={x} mark={markOf(x)} toggle={toggle} remove={id=>setItems(items.filter(i=>i.id!==id))}/>)}</section>})}
-   {state==='loading'&&<p className="mt-10 text-center text-mute">正在读取更新…</p>}
-   {state==='ok'&&!list.length&&<div className="mt-10 text-center text-mute"><p>{filtered?'没有符合条件的更新。':'还没有收录任何更新。'}</p>{filtered&&<Btn className="mt-3" onClick={reset}>清除筛选</Btn>}</div>}
+   {state==='error'&&<p role="alert" className="mt-6 rounded-lg border border-alert p-4 leading-relaxed">{location.protocol==='file:'?tr('直接双击打开时，浏览器不允许读取 updates.json。请用本地服务器预览，或打开线上网页。','Browsers cannot read updates.json from a file opened directly. Use a local server or the live page.'):tr('更新数据没有读取成功，请刷新重试。','Could not load updates. Please refresh.')}{items.length>0&&tr('下面只显示你手动导入的更新。','Only your imported updates are shown below.')}</p>}
+   {['今天','昨天','近 7 天','更早'].map(g=>{const s=list.filter(x=>group(x.date)===g);return s.length>0&&<section key={g} className="mt-8"><h2 className="text-sm font-semibold text-mute">{tr(g+'（'+s.length+'）',{'今天':'Today','昨天':'Yesterday','近 7 天':'Last 7 days','更早':'Earlier'}[g]+' ('+s.length+')')}</h2>{s.map(x=><Row key={x.id} x={x} shared={sharedImages.has(x.image)} open={!!opened[x.id]} setOpen={on=>setOpened(o=>({...o,[x.id]:on}))} mark={markOf(x)} toggle={toggle} remove={id=>setItems(items.filter(i=>i.id!==id))}/>)}</section>})}
+   {state==='loading'&&<p className="mt-10 text-center text-mute">{tr('正在读取更新…','Loading…')}</p>}
+   {state==='ok'&&!list.length&&<div className="mt-10 text-center text-mute"><p>{filtered?tr('没有符合条件的更新。','No matching updates.'):tr('还没有收录任何更新。','No updates yet.')}</p>{filtered&&<Btn className="mt-3" onClick={reset}>{tr('清除筛选','Clear filters')}</Btn>}</div>}
+   {list.length>0&&<p className="mt-3 text-right text-sm text-mute">{tr('共 '+list.length+' 条',list.length+' items')}</p>}
   </main>
-  <footer className="mt-10 text-sm leading-relaxed text-mute">解读和总结由 AI 根据官方公告生成，可能有误，请以原文为准。{digest?.checked&&'最近检查：'+digest.checked+'。'}</footer>
-  {panel==='src'&&<Panel title="官方来源" close={()=>setPanel(null)}>
-   {[['每天自动检查',true],['需要自己查看',false]].map(([h,on])=><section key={h} className="mt-5"><h3 className="text-sm font-semibold text-mute">{h}</h3><ul className="mt-1">{SOURCES.filter(s=>!!s[2]===on).map(([n,u])=><li key={n}><a className="block py-2 text-accent underline underline-offset-2" href={u} target="_blank" rel="noreferrer">{n}</a></li>)}</ul></section>)}
+  <footer className="mt-10 text-sm leading-relaxed text-mute">{tr('解读和总结由 AI 根据官方公告生成，可能有误，请以原文为准。','Summaries are generated by AI from official announcements and may contain mistakes. ')}{digest?.checked&&tr('最近检查：'+digest.checked+'。','Last checked: '+digest.checked+'.')}</footer>
+  {panel==='src'&&<Panel title={tr('官方来源','Official sources')} close={()=>setPanel(null)}>
+   {[[tr('每天自动检查','Checked daily'),true],[tr('需要自己查看','Check yourself'),false]].map(([h,on])=><section key={h} className="mt-5"><h3 className="text-sm font-semibold text-mute">{h}</h3><ul className="mt-1">{SOURCES.filter(s=>!!s[2]===on).map(([n,u])=><li key={n}><a className="block py-2 text-accent underline underline-offset-2" href={u} target="_blank" rel="noreferrer">{n}</a></li>)}</ul></section>)}
   </Panel>}
-  {panel==='add'&&<Panel title="导入官方更新" close={()=>setPanel(null)}>
-   <p className="mt-4 text-sm leading-relaxed text-mute">按关键词规则归类并摘取前几句，不会翻译或理解全文。英文公告会保留英文，请核对结果。日期记为导入当天，内容只保存在这台设备的浏览器里。</p>
-   <textarea value={text} onChange={e=>setText(e.target.value)} rows="12" aria-label="公告内容" placeholder="在这里粘贴中文或英文公告（可附原文链接）" className="mt-3 w-full rounded-lg border border-line bg-bg p-3 text-base placeholder:text-mute"/>
+  {panel==='add'&&<Panel title={tr('导入官方更新','Import an update')} close={()=>setPanel(null)}>
+   <p className="mt-4 text-sm leading-relaxed text-mute">{tr('按关键词规则归类并摘取前几句，不会翻译或理解全文。英文公告会保留英文，请核对结果。日期记为导入当天，内容只保存在这台设备的浏览器里。','Sorted by keyword rules using the first few sentences; nothing is translated. Please check the result. Dated today and saved only in this browser.')}</p>
+   <textarea value={text} onChange={e=>setText(e.target.value)} rows="12" aria-label={tr('公告内容','Announcement text')} placeholder={tr('在这里粘贴中文或英文公告（可附原文链接）','Paste an announcement here (you can include the link)')} className="mt-3 w-full rounded-lg border border-line bg-bg p-3 text-base placeholder:text-mute"/>
    {msg&&<p role="alert" className="text-sm text-alert">{msg}</p>}
-   <button type="button" onClick={add} className="mt-2 min-h-[44px] w-full rounded-lg bg-accent font-semibold text-bg">解析并添加</button>
+   <button type="button" onClick={add} className="mt-2 min-h-[44px] w-full rounded-lg bg-accent g-strong font-semibold text-bg">{tr('解析并添加','Add')}</button>
   </Panel>}
  </div>;
 }
