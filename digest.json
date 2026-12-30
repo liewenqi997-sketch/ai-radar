@@ -1,0 +1,91 @@
+{
+ "date": "2026-12-30",
+ "count": 20,
+ "overview": "今天 Google、OpenAI、Meta 和 Anthropic 发布了多款重要 AI 模型与功能，包括 Gemini 新模型、GPT 系列扩展、Meta 协同工具及 Claude 系列升级。",
+ "points": [
+  {
+   "text": "Google 发布了 Gemini Helium 等多款 AI 模型，其中 Helium 具备高智能与高速度，适合高负载与复杂任务。",
+   "links": [
+    {
+     "title": "Google 发布 Gemini Helium 等多款 AI 模型与功能",
+     "vendor": "Google",
+     "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/"
+    },
+    {
+     "title": "发布新模型 Gemini Helium 并介绍其特性",
+     "vendor": "Google",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+    },
+    {
+     "title": "发布新模型 Gemini Helium",
+     "vendor": "Google",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    }
+   ]
+  },
+  {
+   "text": "OpenAI 推出了 Voyager 计划与 GPT-Ada 模型、自主网络安全模型 GPT-6.2 Cyber 以及支持全双工视频的 GPT-Live-1.2。",
+   "links": [
+    {
+     "title": "OpenAI 推出 Voyager 计划与 GPT-Ada 模型",
+     "vendor": "OpenAI",
+     "url": "https://openai.com/index/voyager"
+    },
+    {
+     "title": "推出 GPT-6.2 Cyber 与网络安全模型",
+     "vendor": "OpenAI",
+     "url": "https://openai.com/index/introducing-gpt-6-2-cyber"
+    },
+    {
+     "title": "发布支持全双工视频的 GPT-Live-1.2 模型",
+     "vendor": "OpenAI",
+     "url": "https://openai.com/index/introducing-gpt-live-1-2"
+    }
+   ]
+  },
+  {
+   "text": "Meta 推出了 Muse Network 智能体协作网络、共享空间功能，以及 Muse Video 2 和 Muse Image 2 视音频生成模型。",
+   "links": [
+    {
+     "title": "Meta 推出 Muse Network 与共享空间功能",
+     "vendor": "Meta",
+     "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/"
+    },
+    {
+     "title": "Meta 发布 Muse Video 2 和 Muse Image 2 模型",
+     "vendor": "Meta",
+     "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+    }
+   ]
+  },
+  {
+   "text": "Anthropic 发布了 Claude Opus 5.6 并支持零数据保留，同时对 Claude Sonnet 5.6 的结构化输出和思考功能进行了重要更新。",
+   "links": [
+    {
+     "title": "Claude Opus 5.6 和 Sonnet 5.6 结构化输出变更",
+     "vendor": "Anthropic",
+     "url": "https://claude.com/changelog/structured-outputs-v2"
+    },
+    {
+     "title": "Claude Sonnet 5.6 强制开启思考功能",
+     "vendor": "Anthropic",
+     "url": "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on"
+    },
+    {
+     "title": "Opus 5.6 发布并支持企业级零数据保留",
+     "vendor": "Anthropic",
+     "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+    }
+   ]
+  }
+ ],
+ "checked": "2026-12-30",
+ "skipped": {
+  "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/": "2026-12-30",
+  "https://about.fb.com/news/2026/12/meta-2026-highlights-ai-glasses-data-centers-muse-youth-well-being/": "2026-12-30",
+  "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/": "2026-12-30",
+  "https://openai.com/business/customer-stories/abundance-wealth-counselors": "2026-12-30",
+  "https://openai.com/index/faster-inference-with-etched": "2026-12-30",
+  "https://openai.com/business/customer-stories/perfectted": "2026-12-30"
+ }
+}

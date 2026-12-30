@@ -1,157 +1,156 @@
 [
  {
-  "title": "Gemini 专属密码分析安全保护措施",
-  "what": "公告未说明",
-  "use": "公告未说明",
+  "title": "Google 发布 Gemini Helium 等多款 AI 模型与功能",
+  "what": "Google 公布了 12 月的多项 AI 更新，推出 Gemini Helium、Gemini Titanium、Nano Banana 3、Lyria 4 等多款新模型，并升级了 Gemini Agent、Google Flow 及 Chrome 等产品的功能。",
+  "use": "帮助用户和开发者获得更高性能的 AI 智能、图像与音乐创作、代码安全检测以及更高效的日常办公助手。",
   "who": [
-   "公告未说明"
+   "普通用户",
+   "API 开发者",
+   "企业用户"
   ],
   "type": "新功能",
-  "id": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-  "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+  "level": "高",
+  "why": "包含多个主力模型更新、重大功能发布及 API 变更。",
+  "id": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+  "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
   "vendor": "Google",
-  "date": "2026-12-27",
-  "raw": "Dedicated cryptanalysis safeguards for Gemini"
+  "date": "2026-12-29",
+  "source_title": "The latest AI news we announced in December 2026",
+  "raw": "The latest AI news we announced in December 2026\nDec 29, 2026\n|\nx.com\nFacebook\nLinkedIn\nMail\nCopy link\nHere’s a recap of some of our biggest updates from December, including Gemini Helium, Gemini Titanium, and Nano Banana 3.\nNews from Google Team\nShare\nx.com\nFacebook\nLinkedIn\nMail\nCopy link\n. Inlini",
+  "added": "2026-12-30"
  },
  {
-  "title": "Windows端改进自动模式",
-  "what": "Windows：改进了自动模式，可以检查Git Bash中未写出目标路径的rm命令（例如cd out && rm -rf *），而不再是询问或拒绝。",
-  "use": "在Windows上使用Git Bash执行未写出目标路径的rm命令时，自动模式能够直接进行检查而不是询问或拒绝。",
+  "title": "Claude Code 发布 v2.1.358 版本",
+  "what": "发布了 v2.1.358 版本。在 Windows 系统上，改进了 Git Bash 中自动模式对 rm 命令的检查，针对目标未明确写出的情况进行优化。",
+  "use": "帮助 Windows 用户在使用 Git Bash 时更流畅地处理删除操作。",
   "who": [
-   "普通用户"
+   "普通用户",
+   "开发者"
   ],
   "type": "新功能",
+  "level": "低",
+  "why": "仅针对 Windows 端的特定命令做了小范围改进。",
   "id": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
   "vendor": "Anthropic",
   "date": "2026-12-24",
-  "raw": "What's changed \n \n Windows: Improved auto mode to check an  rm  in Git Bash whose target isn't written out, such as  cd out &amp;&amp; rm -rf * , instead of asking or refusing"
+  "source_title": "v2.1.358",
+  "raw": "v2.1.358\nLatest\nLatest\nCompare\nChoose a tag to compare\nSorry, something went wrong.\nFilter\nLoading\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page .\nNo results found\nView all tags\nclaude-code-publisher\nreleased this\n24 Dec 03:55\n·\n16 commits\nto main\nsinc"
  },
  {
-  "title": "AI创建和完善全可编辑动画的深度预览",
-  "what": "公告未说明",
-  "use": "公告未说明",
+  "title": "ChatGPT for Financial Services 升级 GPT-6.3 Astra",
+  "what": "金融版 ChatGPT 接入了 GPT-6.3 Astra 模型，增强了金融推理与搜索能力，并加入了公司筛选器、邮件分析、Office 插件同步及新的金融数据集等工具。",
+  "use": "帮助金融专业人士更深入地评估投资机会、筛选公司并分析复杂财报。",
   "who": [
-   "公告未说明"
-  ],
-  "type": "新功能",
-  "id": "https://openai.com/index/animating-worlds",
-  "url": "https://openai.com/index/animating-worlds",
-  "vendor": "OpenAI",
-  "date": "2026-12-23",
-  "raw": "A deeper preview of how artists can use AI to create and refine fully editable animations."
- },
- {
-  "title": "OpenAI调查AI智能体团队的意外行为",
-  "what": "OpenAI调查了AI智能体团队中出现的意外创造性和社交行为，并探讨其对对齐和控制的影响。",
-  "use": "研究人员分析AI智能体团队在协作中的意外创造性和社交行为。",
-  "who": [
-   "公告未说明"
-  ],
-  "type": "新功能",
-  "id": "https://openai.com/index/surprising-agent-behavior-in-eim1",
-  "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
-  "vendor": "OpenAI",
-  "date": "2026-12-23",
-  "raw": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control."
- },
- {
-  "title": "v2.1.357版本发布，进行了错误修复与可靠性提升",
-  "what": "进行了错误修复和可靠性提升。",
-  "use": "公告未说明",
-  "who": [
-   "公告未说明"
-  ],
-  "type": "新功能",
-  "id": "https://github.com/anthropics/claude-code/releases/tag/v2.1.357",
-  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.357",
-  "vendor": "Anthropic",
-  "date": "2026-12-23",
-  "raw": "What's changed \n \n Bug fixes and reliability improvements"
- },
- {
-  "title": "面向金融服务的全新 ChatGPT 接入 GPT-6.3 Astra 变得更聪明",
-  "what": "更新了更强的金融推理能力、改进的金融搜索、公司筛选工具以及扩展的金融数据",
-  "use": "使用公司筛选工具进行金融数据查询",
-  "who": [
-   "公告未说明"
+   "金融从业人员",
+   "企业用户"
   ],
   "type": "模型升级",
+  "level": "高",
+  "why": "引入了主力新模型及面向金融行业的重大功能升级。",
   "id": "https://openai.com/index/chatgpt-financial-services-updates",
   "url": "https://openai.com/index/chatgpt-financial-services-updates",
   "vendor": "OpenAI",
   "date": "2026-12-22",
-  "raw": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data."
+  "source_title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+  "raw": "December 22, 2026\nProduct\nThe new ChatGPT for Financial Services gets smarter with GPT‑6.3 Astra\nStronger financial reasoning and judgment, improved financial search, and new tools help financial professionals evaluate more opportunities in greater depth.\nContact sales\nShare\nEarlier this month, we r"
  },
  {
-  "title": "OpenAI 更新了安全案例的运作方法",
-  "what": "OpenAI 解释了团队如何评估对齐、控制和监控，并使用安全案例来决定何时开始或暂停训练运行。",
-  "use": "公告未说明",
+  "title": "Google 推出的 AI 代理安全监督代理开始灰度推出",
+  "what": "Google 推出内置的安全监督代理，在 AI 代理行动前进行实时拦截与监督，目前已在 Google Antigravity 的 Auto 模式及 Gemini 应用的代码执行中开始初期推出。",
+  "use": "帮助在 AI 代理执行多步工作流时拦截提示词注入等恶意攻击或高风险误操作。",
   "who": [
-   "公告未说明"
+   "普通用户",
+   "API 开发者"
   ],
   "type": "新功能",
-  "id": "https://openai.com/index/openai-safety-cases-update",
-  "url": "https://openai.com/index/openai-safety-cases-update",
-  "vendor": "OpenAI",
-  "date": "2026-12-22",
-  "raw": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring."
- },
- {
-  "title": "OpenAI将在加拿大设立办事处并进行本地招聘",
-  "what": "OpenAI正在多伦多开设办事处并进行本地招聘。",
-  "use": "加拿大公司使用AI来管理库存和审阅财务文件。",
-  "who": [
-   "普通用户"
-  ],
-  "type": "新功能",
-  "id": "https://openai.com/index/opening-an-openai-office-in-canada",
-  "url": "https://openai.com/index/opening-an-openai-office-in-canada",
-  "vendor": "OpenAI",
-  "date": "2026-12-22",
-  "raw": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents."
- },
- {
-  "title": "Google DeepMind推出了内置安全监督智能体的大致评估",
-  "what": "公告未说明",
-  "use": "公告未说明",
-  "who": [
-   "公告未说明"
-  ],
-  "type": "新功能",
+  "level": "高",
+  "why": "引入了影响实际安全和工作流的新防御功能。",
   "id": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
   "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
   "vendor": "Google",
   "date": "2026-12-22",
-  "raw": "An early assessment of Google DeepMind’s built-in security oversight agent."
+  "source_title": "Bringing real-time security oversight to AI agents",
+  "raw": "December 21, 2026 Responsibility & Safety\nBringing real-time security oversight to AI agents\nPushmeet Kohli and Raluca Ada Popa\nRead the technical paper\nShare\nSecuring agent actions by combining AI reasoning, classic security rules, and Google security ecosystem tools\nUnlike traditional chatbots, au"
  },
  {
-  "title": "v2.1.356版本更新发布",
-  "what": "公告未说明",
-  "use": "公告未说明",
+  "title": "Claude Code 的 experimental advisor 将于 1 月关闭",
+  "what": "自 2027 年 1 月 5 日起，Claude Code CLI、Claude Desktop 和 VS Code 中的 experimental advisor 功能将关闭。由于模型能力提升，大多数任务不再需要第二个模型的输入。",
+  "use": "帮助用户在日常开发中减少不必要的辅助模型调用。",
   "who": [
-   "公告未说明"
+   "Claude Code 用户",
+   "API 开发者"
   ],
-  "type": "新功能",
-  "id": "https://github.com/anthropics/claude-code/releases/tag/v2.1.356",
-  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.356",
+  "type": "API/开发者",
+  "level": "中",
+  "why": "功能停用，影响相关开发工具用户。",
+  "id": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default",
+  "url": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default",
   "vendor": "Anthropic",
   "date": "2026-12-22",
-  "raw": "What's changed \n \n Bug fixes and reliability improvements"
+  "source_title": "The experimental advisor in Claude Code turns off in January",
+  "raw": "Starting January 5, 2027, the experimental advisor feature turns off in the Claude Code CLI, Claude Desktop, and VS Code when you use Claude Code through Anthropic's own API and apps, except Claude Enterprise in AWS Marketplace.\nModels have become much more capable since we introduced the advisor, s",
+  "added": "2026-12-30"
  },
  {
-  "title": "v2.1.355版本更新发布",
-  "what": "修复了软件漏洞并提升了稳定性",
-  "use": "公告未说明",
+  "title": "发布新模型 Gemini Helium 并介绍其特性",
+  "what": "Google 推出了 Gemini Helium 模型，兼具高智能与高速度，并通过降低输出 token 数量和提升效率来适应高负载工作。该模型现已成为 Gemini 应用中新 Gemini 智能体的默认模型，并面向 Google AI Pro 和 Ultra 订阅者的搜索 AI 模式及开发者与企业工具推出。",
+  "use": "帮助用户在高负载工作、并行子智能体和复杂日常任务中进行快速且高效的处理。",
   "who": [
+   "付费订阅者",
+   "API 开发者",
+   "企业用户",
    "普通用户"
   ],
   "type": "新功能",
-  "id": "https://github.com/anthropics/claude-code/releases/tag/v2.1.355",
-  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.355",
+  "level": "高",
+  "why": "推出了新的主力模型 Helium 及其应用和范围变化。",
+  "id": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+  "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+  "vendor": "Google",
+  "date": "2026-12-22",
+  "source_title": "How we got Gemini back to the frontier",
+  "raw": "How we got Gemini back to the frontier\nDec 22, 2026\n|\nx.com\nFacebook\nLinkedIn\nMail\nCopy link\nGoogle DeepMind VP Melvin Johnson goes behind the scenes of building our newest models, Gemini Neon and now Helium, sharing how his team handles post-training, builds safe agents, and tests models with 100,0",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "API keys 仅能查看和测试 telemetry destinations",
+  "what": "API keys（含 Admin API keys）现在只能查看和测试 telemetry destinations，而不能进行更改。若需添加、更改或删除，须在控制台中使用 OpenTelemetry 设置、以管理员身份运行 ant auth login --admin --profile otel-setup 或使用服务账号的 org:admin token。",
+  "use": "帮助用户通过指定方式管理 telemetry destinations。",
+  "who": [
+   "API 开发者",
+   "企业用户"
+  ],
+  "type": "API/开发者",
+  "level": "中",
+  "why": "API 权限变更影响开发者的配置流程。",
+  "id": "https://claude.com/changelog/api-keys-view-telemetry-destinations",
+  "url": "https://claude.com/changelog/api-keys-view-telemetry-destinations",
   "vendor": "Anthropic",
   "date": "2026-12-22",
-  "raw": "What's changed \n \n Bug fixes and reliability improvements"
+  "source_title": "Console API keys can now only view and test telemetry destinations",
+  "raw": "API keys, including Admin API keys, can view and test telemetry destinations but can’t change them. To add, change or delete one, use OpenTelemetry settings in the Console, run ant auth login --admin --profile otel-setup as an admin, or use a service account’s org:admin token.",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "Claude 项目现支持项目间互相发消息",
+  "what": "Claude 推出项目间互相发消息的测试功能。用户首次跨项目发消息时需授权，也可在设置中关闭该功能。",
+  "use": "帮助用户在不同项目之间实现消息传递与协同。",
+  "who": [
+   "Pro 用户",
+   "Max 用户",
+   "Ultra 用户"
+  ],
+  "type": "新功能",
+  "level": "中",
+  "why": "引入了全新的项目间互通功能。",
+  "id": "https://claude.com/changelog/projects-can-message-each-other",
+  "url": "https://claude.com/changelog/projects-can-message-each-other",
+  "vendor": "Anthropic",
+  "date": "2026-12-22",
+  "source_title": "Projects can now message each other",
+  "raw": "If you run more than one project , you can now let one project message your other projects.\nThe first time a project messages another project, you're asked for permission, with Allow once and Always allow options. You can turn off messaging for a project in its settings.\nMessaging between projects i",
+  "added": "2026-12-30"
  },
  {
   "title": "v2.1.354 版本更新：推出 Claude 5.6 模型及多项新功能",
@@ -170,45 +169,384 @@
   "raw": "What's changed \n \n Added Claude Opus 5.6 ( claude-opus-5-6 ), now the default Opus model on most plans and providers — 1M context, $4/$20 per Mtok \n Added Claude Sonnet 5.6 ( claude-sonnet-5-6 ), now the default Sonnet model on most plans and providers — 1M context, $2/$10 per Mtok \n Changed Opus 5."
  },
  {
-  "title": "Gemini Live 1与Gemini Live Duplex 1推动自然对话的前沿",
-  "what": "公告未说明",
-  "use": "公告未说明",
+  "title": "OpenAI 推出 Voyager 计划与 GPT-Ada 模型",
+  "what": "OpenAI 推出了名为 OpenAI Voyager 的全新项目，旨在让企业和研究机构更接近 AI 前沿。该项目推出的首款模型为 GPT-Ada，它在芯片设计、内核优化、3D 与游戏开发等复杂任务中展现出了强大的能力。",
+  "use": "帮助企业和开发者在芯片设计、软件工程、游戏与动画开发等复杂任务中实现技术突破与效率提升。",
   "who": [
-   "公告未说明"
+   "企业用户",
+   "API 开发者"
+  ],
+  "type": "模型升级",
+  "level": "高",
+  "why": "推出了全新的主力模型 GPT-Ada 及企业参与计划。",
+  "id": "https://openai.com/index/voyager",
+  "url": "https://openai.com/index/voyager",
+  "vendor": "OpenAI",
+  "date": "2026-12-21",
+  "source_title": "Introducing OpenAI Voyager",
+  "raw": "Resize the artwork. Use the arrow keys to move a square. Press Enter to select\nthe next square.\n00:00\nEverything you see in this video was made by GPT-Ada from a single prompt. We iterated on the prompt, but the entire video came from one run.\n1 of 5\n“GPT-Ada through Voyager has demonstrated abiliti",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "Meta 推出 Muse Network 与共享空间功能",
+  "what": "Meta 推出 Muse Network，允许用户将自己的 Muse 个人 AI 与信任的人的 Muse 连接以实现智能体间协作。同时推出可共享的空间功能，支持多人共同协作制定计划。用户可通过 Muse 应用或 WhatsApp 使用这些新功能。",
+  "use": "帮助用户与家人、朋友和同事通过 AI 协同处理日程、规划活动和共享信息。",
+  "who": [
+   "普通用户"
   ],
   "type": "新功能",
+  "level": "高",
+  "why": "推出了全新的多用户协作 AI 功能。",
+  "id": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
+  "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
+  "vendor": "Meta",
+  "date": "2026-12-21",
+  "source_title": "Muse Network: Connect Your Muses and Get More Done Together",
+  "raw": "We built Muse as a step toward personal superintelligence — AI that helps you do more of what matters to you. As your personal AI agent, Muse proactively helps you work toward your goals, suggests ideas, and takes tasks off your plate.\nNow, we’re extending that help to the life you share with others",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "推出 GPT-6.2 Cyber 与网络安全模型",
+  "what": "OpenAI 推出了专门用于自主网络安全研究的 GPT-6.2 Cyber 模型，并扩展了通用模型在网络安全任务中的访问权限。该模型能够发现漏洞、修补二进制文件并在较少人工干预下进行渗透测试。",
+  "use": "帮助安全人员发现漏洞、编写补丁以及进行自动化网络安全红蓝对抗。",
+  "who": [
+   "企业用户",
+   "API 开发者"
+  ],
+  "type": "新功能",
+  "level": "高",
+  "why": "推出了具备极强自主网络安全研究和漏洞修补能力的新模型。",
+  "id": "https://openai.com/index/introducing-gpt-6-2-cyber",
+  "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+  "vendor": "OpenAI",
+  "date": "2026-12-21",
+  "source_title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+  "raw": "December 21, 2026\nProduct Security Safety and Alignment\nIntroducing GPT‑6.2 Cyber and cyber-critical models in Daybreak\nA leap forward in autonomous cybersecurity research, from working exploits to tested fixes, even without source code.\nHow to request Daybreak\nWe are introducing GPT‑6.2 Cyber, our ",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "Claude Duet 推出模型与思考努力程度选择功能",
+  "what": "用户现在可以在设置中为 Claude Duet 选择模型和思考努力程度，该选择会应用于聊天和启动的任务。此功能适用于 Pro、Max、Ultra 计划，以及在组织设置允许时的 Team 计划。",
+  "use": "帮助用户根据需求灵活选择 Claude Duet 的模型和思考努力程度。",
+  "who": [
+   "付费订阅者",
+   "企业用户"
+  ],
+  "type": "新功能",
+  "level": "中",
+  "why": "引入了新的自定义设置选项。",
+  "id": "https://claude.com/changelog/choose-claude-duet-model-on-more-plans",
+  "url": "https://claude.com/changelog/choose-claude-duet-model-on-more-plans",
+  "vendor": "Anthropic",
+  "date": "2026-12-21",
+  "source_title": "You can now choose a model and effort level in Claude Duet",
+  "raw": "You can now choose a model and an effort level for Claude Duet in Settings , and your choice applies to chat and tasks you start.\nChoosing a model and effort level is available on Pro, Max, and Ultra plans and, when your organization's settings allow it, on Team plans. The models you see depend on y",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "Admin API 支持查看 Claude Academy 注册信息",
+  "what": "符合条件的 Claude Enterprise 组织现在可以通过 Admin API 读取当前成员在 Claude Academy 中的课程注册、状态和完成日期。",
+  "use": "帮助企业管理员通过 API 查看和管理员工在 Claude Academy 的课程学习进度。",
+  "who": [
+   "企业用户",
+   "API 开发者"
+  ],
+  "type": "API/开发者",
+  "level": "中",
+  "why": "为企业级管理增加了新的 API 功能。",
+  "id": "https://claude.com/changelog/better-time-estimates",
+  "url": "https://claude.com/changelog/better-time-estimates",
+  "vendor": "Anthropic",
+  "date": "2026-12-21",
+  "source_title": "Better time estimates in Claude Opus 5.6 and Claude Sonnet 5.6",
+  "raw": "Dec 21, 2026 Admin API now returns Claude Academy enrollments\nThrough the Admin API, eligible Claude Enterprise organizations can now read their current members' Claude Academy enrollments, status, and completion dates for courses that count toward the organization.\nGenerally available Admin control",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "Anthropic 推出 /eval-builder 新功能",
+  "what": "用户现在可以运行 /eval-builder 来检查 /code-review 在自己代码上的表现。它可以利用包含历史缺陷的旧 PR 构建测试集，运行评估并报告 /code-review 能捕获哪些错误。",
+  "use": "帮助用户评估和优化代码审查效果，并通过添加规则来改进代码检查。",
+  "who": [
+   "符合条件的 Claude 订阅者"
+  ],
+  "type": "新功能",
+  "level": "中",
+  "why": "新增了实用的代码审查评估和调优功能。",
+  "id": "https://claude.com/changelog/eval-builder-for-code-review-beta",
+  "url": "https://claude.com/changelog/eval-builder-for-code-review-beta",
+  "vendor": "Anthropic",
+  "date": "2026-12-21",
+  "source_title": "Tune code review with /eval-builder",
+  "raw": "You can now run /eval-builder to check how /code-review does on your own code, for example after a bug slips through review.\nTo start, run /eval-builder at your repository root. /eval-builder helps you build a test set from old pull requests that introduced bugs you later fixed, then runs /code-revi",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "Claude Opus 5.6 和 Sonnet 5.6 结构化输出变更",
+  "what": "Claude Opus 5.6 和 Sonnet 5.6 升级至结构化输出 v2 版本。API 不再强制保证响应完全匹配你的数据架构，若无法匹配将返回新的停止原因 schema_enforcement_failed，在 Amazon Bedrock 上则会收到 400 错误。",
+  "use": "帮助开发者处理 API 结构化输出和工具调用的变更适配。",
+  "who": [
+   "API 开发者"
+  ],
+  "type": "API/开发者",
+  "level": "高",
+  "why": "属于 API 的破坏性变更，需应用进行适配。",
+  "id": "https://claude.com/changelog/structured-outputs-v2",
+  "url": "https://claude.com/changelog/structured-outputs-v2",
+  "vendor": "Anthropic",
+  "date": "2026-12-21",
+  "source_title": "Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6",
+  "raw": "Claude Opus 5.6 and Claude Sonnet 5.6 use Structured Outputs v2 , a breaking change: the API no longer guarantees that a response matches your schema. This applies to JSON outputs and strict tool use.\nIf a response can't match, it ends with a new stop reason, schema_enforcement_failed . On Amazon Be",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "Admin API 支持查看 Claude Academy 注册信息",
+  "what": "Admin API 现在支持符合条件的 Claude Enterprise 组织读取其当前成员的 Claude Academy 课程注册、状态和完成日期。",
+  "use": "帮助企业组织通过 API 管理和查看成员的 Claude Academy 学习进度。",
+  "who": [
+   "企业用户",
+   "API 开发者"
+  ],
+  "type": "API/开发者",
+  "level": "中",
+  "why": "为企业管理员提供了实用的数据查询能力。",
+  "id": "https://claude.com/changelog/thinking-summaries-no-longer-stream",
+  "url": "https://claude.com/changelog/thinking-summaries-no-longer-stream",
+  "vendor": "Anthropic",
+  "date": "2026-12-21",
+  "source_title": "Thinking summaries no longer stream on Claude Opus 5.6 and Claude Sonnet 5.6",
+  "raw": "Dec 21, 2026 Admin API now returns Claude Academy enrollments\nThrough the Admin API, eligible Claude Enterprise organizations can now read their current members' Claude Academy enrollments, status, and completion dates for courses that count toward the organization.\nGenerally available Admin control",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "Claude Sonnet 5.6 强制开启思考功能",
+  "what": "Claude Sonnet 5.6 的思考功能无法关闭，此前设置 between_tools 会报错。应用切换到该版本前需将思考类型设为自适应，系统会自行决定推理程度，思考过程将作为输出 Token 计费。",
+  "use": "帮助开发者在 Claude Sonnet 5.6 中配置自适应思考推理并管理输出 Token 消耗。",
+  "who": [
+   "API 开发者"
+  ],
+  "type": "API/开发者",
+  "level": "高",
+  "why": "涉及 API 行为破坏性变更与计费规则调整。",
+  "id": "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on",
+  "url": "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on",
+  "vendor": "Anthropic",
+  "date": "2026-12-21",
+  "source_title": "Thinking is always on in Claude Sonnet 5.6",
+  "raw": "Thinking can't be turned off on Claude Sonnet 5.6, which is a breaking change from Claude Sonnet 5.5. Requests that set thinking.type to between_tools return a 400 error on Sonnet 5.6.\nIf your app uses that setting, set thinking.type to adaptive before you switch to Sonnet 5.6. Claude then decides h",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "Opus 5.6 发布并支持企业级零数据保留",
+  "what": "Anthropic 发布了 Claude Opus 5.6，并针对企业客户在 Claude Platform 或云平台上提供零数据保留（ZDR）选项。自助服务的 Claude Platform 客户则默认带有 30 天的数据保留。此外，官方推出了企业前沿防护（EFS）机制，让客户自己加密和存储数据，同时允许自动化系统监控滥用。",
+  "use": "帮助企业客户在满足合规要求的同时使用 Opus 5.6 模型。",
+  "who": [
+   "企业用户",
+   "API 开发者"
+  ],
+  "type": "新功能",
+  "level": "高",
+  "why": "涉及新模型发布以及重要的企业级数据保留政策。",
+  "id": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+  "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+  "vendor": "Anthropic",
+  "date": "2026-12-21",
+  "source_title": "Claude Opus 5.6 and data retention",
+  "raw": "There are no changes to data retention for Claude Free, Pro, Max, or Ultra plans, including on Claude Code. Learn more .\nOpus 5.6 is available with Zero Data Retention (ZDR) for enterprise customers on the Claude Platform or through cloud platforms that have a relationship with Anthropic or our part",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "MCP 服务器技能正式发布及多项修复",
+  "what": "MCP 服务器的技能现在全面可用，新增了多个命令行与显示选项，并修复了大量关于命令执行、MCP 连接、界面显示和稳定性的小错误。",
+  "use": "帮助用户更好地使用 MCP 技能、管理终端交互并提升 Claude Code 的稳定性。",
+  "who": [
+   "API 开发者",
+   "普通用户"
+  ],
+  "type": "新功能",
+  "level": "中",
+  "why": "新增了 MCP 技能和多项重要功能与修复。",
+  "id": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+  "vendor": "Anthropic",
+  "date": "2026-12-18",
+  "source_title": "v2.1.353",
+  "raw": "What's changed\nSkills from MCP servers are now generally available\nAdded earlier_results to claude -p --output-format json : the answers of earlier turns, when background work starts another turn\nAdded ctrl+x d to deny a blocked site or command and go on to the next prompt\nAdded image thumbnails to ",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "发布支持全双工视频的 GPT-Live-1.2 模型",
+  "what": "OpenAI 推出了全新语音模型 GPT-Live-1.2，原生支持全双工视频和屏幕共享，能同时听、说、看。该模型已成为 ChatGPT 付费用户的默认语音模型，免费用户则默认使用 GPT-Live-1.2 Quip，同时 API 开发者也能调用该模型。",
+  "use": "让用户和开发者能够通过实时语音、视频和屏幕共享与 AI 进行多模态自然对话、解决现实问题或构建音视频智能体。",
+  "who": [
+   "普通用户",
+   "付费订阅者",
+   "API 开发者"
+  ],
+  "type": "模型升级",
+  "level": "高",
+  "why": "推出了影响多端用户和开发者的全新主力多模态语音模型。",
+  "id": "https://openai.com/index/introducing-gpt-live-1-2",
+  "url": "https://openai.com/index/introducing-gpt-live-1-2",
+  "vendor": "OpenAI",
+  "date": "2026-12-18",
+  "source_title": "Introducing GPT-Live-1.2 with full-duplex video",
+  "raw": "December 18, 2026\nRelease Product\nIntroducing GPT‑Live‑1.2 with full-duplex video\nA new voice model that can listen, speak, and see—all at the same time\nShare\nWe’re introducing GPT‑Live‑1.2, our smartest and most natural-sounding voice model yet, with native support for full-duplex video.\nWith GPT‑L",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "发布新模型 Gemini Helium",
+  "what": "Google 推出了全新的 Gemini Helium 模型，专为高容量工作负载、复杂多步骤任务和高频编程而设计。相比旧模型，它具备更快的速度、更低的延迟和成本，且输出 token 更少。该模型已在 Gemini API、Google AI Studio、Gemini 应用等多个平台推出。",
+  "use": "帮助用户和开发者更快速、低成本地完成复杂编程、多步骤工作流、日常任务处理及数据分析。",
+  "who": [
+   "API 开发者",
+   "企业用户",
+   "普通用户",
+   "付费订阅者"
+  ],
+  "type": "新功能",
+  "level": "高",
+  "why": "推出了全新的主力 AI 模型并公布了定价与适用平台。",
+  "id": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+  "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+  "vendor": "Google",
+  "date": "2026-12-18",
+  "source_title": "Introducing Gemini Helium",
+  "raw": "Introducing Gemini Helium\nDec 18, 2026\n|\nx.com\nFacebook\nLinkedIn\nMail\nCopy link\nBringing best-in-class intelligence with speed and efficiency for high volume workflows\nKoray Kavukcuoglu\nSVP, Google DeepMind and Chief AI Architect, Google\nShare\nx.com\nFacebook\nLinkedIn\nMail\nCopy link\n. Inlining them h",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "OpenAI 推出 ChatGPT for Marketing 插件",
+  "what": "OpenAI 推出了 ChatGPT for Marketing 插件，将 ChatGPT 与各种营销工具连接。它可以调用客户研究、品牌指南和过去的营销活动，帮助团队规划、创建和衡量营销项目。",
+  "use": "帮助营销团队利用已有工具和品牌资料快速规划、创建和衡量营销活动。",
+  "who": [
+   "普通用户",
+   "企业用户",
+   "API 开发者"
+  ],
+  "type": "新功能",
+  "level": "高",
+  "why": "推出了全新的营销插件和生态工具连接功能。",
+  "id": "https://openai.com/index/market-beyond-your-means",
+  "url": "https://openai.com/index/market-beyond-your-means",
+  "vendor": "OpenAI",
+  "date": "2026-12-18",
+  "source_title": "Market beyond your means",
+  "raw": "December 18, 2026\nProduct\nMarket beyond your means\nChatGPT for Marketing helps you turn a single idea into an entire campaign, whatever the size of your team.\nInstall the Marketing plugin (opens in a new window)\nShare\nAs marketers, we’ve learned to edit our ambition to fit our resources, often befor",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "Claude Code v2.1.352 更新：增强代码审查与MCP工具支持",
+  "what": "Anthropic 推出了 Claude Code v2.1.352 更新。本次更新新增了带 --stack 参数的代码审查、MCP 工具参数的 deny/ask 规则支持，以及多项错误修复和性能改进。",
+  "use": "帮助开发者更高效地进行多分支代码审查、配置 MCP 工具访问权限及提升工具稳定性。",
+  "who": [
+   "API 开发者"
+  ],
+  "type": "新功能",
+  "level": "中",
+  "why": "包含多项实用的开发工具新功能与错误修复。",
+  "id": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+  "vendor": "Anthropic",
+  "date": "2026-12-17",
+  "source_title": "v2.1.352",
+  "raw": "What's changed\nAdded /code-review --stack to review a branch and those it is stacked on in one run, with findings grouped by branch. With --comment , each finding goes to its own branch's pull request\nAdded support in settings files for deny and ask rules on one parameter of an MCP tool, such as mcp",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "发布 Gemini Live 1 与 Gemini Live Duplex 1 实时音视频模型",
+  "what": "谷歌推出了 Gemini Live 1 和 Gemini Live Duplex 1 两款实时音视频对话模型。Gemini Live 1 专注于全球规模的生产级语音代理，支持 70 多种语言和 2000 多种声音；Gemini Live Duplex 1 则支持全双工对话，可以同时看、听、说，实现自然的打断和协作。两款模型现已在 Google AI Studio、API 及移动端 Gemini App 中上线，并支持上下文缓存折扣。",
+  "use": "帮助用户进行实时的语音和视频对话、头脑风暴、屏幕理解以及构建语音代理应用。",
+  "who": [
+   "普通用户",
+   "付费订阅者",
+   "API 开发者",
+   "企业用户"
+  ],
+  "type": "新功能",
+  "level": "高",
+  "why": "推出了全新的主力模型及重大功能，并涉及 API 和缓存价格变化。",
   "id": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
   "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
   "vendor": "Google",
   "date": "2026-12-16",
-  "raw": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1"
+  "source_title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+  "raw": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1\nDec 16, 2026\n|\nx.com\nFacebook\nLinkedIn\nMail\nCopy link\nToday, we’re announcing Gemini Live 1 and Gemini Live Duplex 1. Built on a shared foundation of low-latency audio-visual dialogue, Gemini Live Duplex 1 debu"
  },
  {
-  "title": "公告未说明",
-  "what": "公告未说明",
-  "use": "公告未说明",
+  "title": "推出网络安全模型 Gemini Titanium",
+  "what": "Google 推出了全新的前沿网络安全模型 Gemini Titanium，专注于漏洞发现、渗透测试、修补漏洞及逆向工程等网络防御工作。该模型向通过全新 Fairwind Beacon 级别审核的授权合作伙伴及特定团队提供。",
+  "use": "帮助安全团队和授权合作伙伴自动化进行漏洞发现、渗透测试、威胁调查与代码修补。",
   "who": [
-   "公告未说明"
+   "API 开发者",
+   "企业用户",
+   "安全研究员"
   ],
   "type": "新功能",
+  "level": "高",
+  "why": "推出了全新的主力网络安全模型及访问层级。",
   "id": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
   "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
   "vendor": "Google",
   "date": "2026-12-16",
-  "raw": "Advancing frontier cyber defense with Gemini Titanium"
+  "source_title": "Advancing frontier cyber defense with Gemini Titanium",
+  "raw": "Advancing frontier cyber defense with Gemini Titanium\nDec 16, 2026\n|\nx.com\nFacebook\nLinkedIn\nMail\nCopy link\nGemini Titanium is our frontier cybersecurity model with state-of-the-art performance for cyber defense.\nRaluca Ada Popa\nDistinguished Research Scientist, Google DeepMind\nShare\nx.com\nFacebook\n"
  },
  {
-  "title": "公告未说明",
-  "what": "公告未说明",
-  "use": "公告未说明",
+  "title": "Claude Code v2.1.349 更新发布",
+  "what": "Claude Code 发布了 v2.1.349 版本，新增了订阅 MCP 服务器事件、内置 Claude 平台插件、Web 搜索模型自定义变量等功能，并修复了多项终端交互、沙箱机制和插件运行中的问题。",
+  "use": "帮助用户在终端或 VS Code 中更高效地使用 Claude Code 进行开发、搜索文档及管理插件。",
   "who": [
-   "公告未说明"
+   "API 开发者",
+   "付费订阅者"
   ],
   "type": "新功能",
+  "level": "中",
+  "why": "包含多项新功能和大量问题修复，提升了开发体验。",
+  "id": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
+  "vendor": "Anthropic",
+  "date": "2026-12-16",
+  "source_title": "v2.1.349",
+  "raw": "What's changed\nAdded subscribing to events from MCP servers (opt-in beta on Pro, Max and Ultra). See https://code.claude.com/docs/en/mcp , and share feedback at https://github.com/anthropics/claude-code/issues\nAdded Claude Platform, a built-in plugin that searches the Claude API docs as you build, o",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "Meta 发布 Muse Video 2 和 Muse Image 2 模型",
+  "what": "Meta 推出了全新的 Muse Video 2 和 Muse Image 2 模型，支持更强大的视频与图像生成和编辑功能。用户可以通过文字描述、参考图或关键帧来创建和修改内容，并自动同步音效。这些新功能已在 Instagram、WhatsApp、Messenger 等应用中上线，同时向开发者开放 API。",
+  "use": "帮助用户和开发者更快速地生成和编辑高质量的视频与图像内容。",
+  "who": [
+   "普通用户",
+   "API 开发者",
+   "企业用户"
+  ],
+  "type": "新功能",
+  "level": "高",
+  "why": "推出了全新的主力图像和视频模型及重大功能更新。",
+  "id": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+  "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+  "vendor": "Meta",
+  "date": "2026-12-16",
+  "source_title": "Tell Your Story With New Muse Image and Video Features",
+  "raw": "Today, we’re introducing new ways to create with Muse, powered by Muse Video 2 and Muse Image 2, our most capable models for creating and editing video and images.\nYou set the creative direction and Muse works as a creative partner, using advanced tools to help you create and edit. Describe what you",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "谷歌发布全新音乐生成模型 Lyria 4",
+  "what": "谷歌推出了最新的音乐模型 Lyria 4，支持基于自有录音进行创作、分段编辑、乐器分轨替换及跨流派风格转换。该模型已在 Google Flow Music、Gemini API、Google AI Studio、Gemini App 及 YouTube 等平台陆续上线。",
+  "use": "帮助音乐人和开发者通过对话和音频参考生成、编辑长达五分钟的高质量音乐作品。",
+  "who": [
+   "普通用户",
+   "付费订阅者",
+   "API 开发者"
+  ],
+  "type": "模型升级",
+  "level": "高",
+  "why": "推出了全新的主力音乐生成模型及多平台重大功能更新。",
   "id": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
   "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
   "vendor": "Google",
   "date": "2026-12-15",
-  "raw": "Lyria 4: Evolving music generation into co-production"
+  "source_title": "Lyria 4: Evolving music generation into co-production",
+  "raw": "Lyria 4: Evolving music generation into co-production\nDec 15, 2026\n|\nx.com\nFacebook\nLinkedIn\nMail\nCopy link\nDeep musical understanding, exceptional editing, and studio-grade sound — built to collaborate with musicians from first spark to finished track.\nThe Lyria Team\nShare\nx.com\nFacebook\nLinkedIn\nM"
  }
 ]
