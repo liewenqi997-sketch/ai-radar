@@ -4,53 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI 官方更新雷达</title>
-<meta name="claude:search" content="AI 官方更新雷达：按厂商和类型筛选 AI 产品更新，阅读白话解读，并粘贴公告生成新卡片。浅色科技资讯风格的单页应用，内置演示数据。">
+<meta name="description" content="每天汇总 OpenAI、Anthropic、Google、Meta 的官方更新：更新了什么、有什么用、谁受影响。">
+<script>
+// 在页面绘制前决定深浅色，避免闪烁
+(function(){
+ var t=null;try{t=JSON.parse(localStorage.getItem('radar-theme'))}catch(e){}
+ var dark=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ document.documentElement.classList.toggle('dark',dark);
+})();
+</script>
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={darkMode:'class',theme:{extend:{colors:Object.fromEntries(['bg','panel','ink','mute','line','accent','alert'].map(function(n){return [n,'rgb(var(--'+n+') / <alpha-value>)']}))}}};
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
 <style>
-:root{color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-body{background:#f3f6fa;color:#14213d}
+:root{color-scheme:light;--bg:255 255 255;--panel:243 245 247;--ink:24 32 42;--mute:91 102 115;--line:221 226 231;--accent:11 99 146;--alert:180 48 32}
+.dark{color-scheme:dark;--bg:18 23 29;--panel:28 35 43;--ink:229 233 238;--mute:154 165 177;--line:49 58 68;--accent:116 190 230;--alert:255 146 128}
+body{background:rgb(var(--bg));color:rgb(var(--ink));font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+:focus-visible{outline:2px solid rgb(var(--accent));outline-offset:2px}
 </style>
 </head>
 <body>
-<div id="root"></div>
+<div id="root"><p style="padding:2rem 1rem;text-align:center">正在加载…</p></div>
 <script type="text/babel" data-presets="react">
-const {useState,useEffect}=React;
+const {useState,useEffect,useRef}=React;
 const VENDORS={
- OpenAI:{c:'bg-emerald-600',url:'https://help.openai.com/en/articles/6825453-chatgpt-release-notes'},
- Anthropic:{c:'bg-orange-600',url:'https://docs.claude.com/en/release-notes/overview'},
- Google:{c:'bg-blue-600',url:'https://ai.google.dev/gemini-api/docs/changelog'},
- '开源模型':{c:'bg-violet-600',url:'https://ai.meta.com/blog/'},
- '其他':{c:'bg-slate-500',url:''}
+ OpenAI:{c:'text-emerald-700 dark:text-emerald-400',url:'https://help.openai.com/en/articles/6825453-chatgpt-release-notes'},
+ Anthropic:{c:'text-orange-700 dark:text-orange-400',url:'https://claude.com/changelog'},
+ Google:{c:'text-blue-700 dark:text-blue-400',url:'https://ai.google.dev/gemini-api/docs/changelog'},
+ Meta:{c:'text-violet-700 dark:text-violet-400',url:'https://about.fb.com/news/'},
+ '开源模型':{c:'text-pink-700 dark:text-pink-400',url:''},
+ '其他':{c:'text-mute',url:''}
 };
+const vendorOf=n=>VENDORS[n]||VENDORS['其他'];
 const TYPES=['新功能','模型升级','API/开发者','价格/配额'];
+const LEVELS={'高':'重要','中':'一般','低':'次要'};
+const UNKNOWN='公告未说明';
 const SOURCES=[
+ ['OpenAI News','https://openai.com/news/',true],
+ ['Google DeepMind Blog','https://deepmind.google/blog/',true],
+ ['Google Gemini Blog','https://blog.google/products/gemini/',true],
+ ['Claude Changelog','https://claude.com/changelog',true],
+ ['Claude Code Releases','https://github.com/anthropics/claude-code/releases',true],
+ ['Meta Newsroom','https://about.fb.com/news/',true],
  ['ChatGPT Release Notes',VENDORS.OpenAI.url],
  ['OpenAI API Changelog','https://platform.openai.com/docs/changelog'],
- ['Claude 开发者平台 Release Notes',VENDORS.Anthropic.url],
+ ['Claude 开发者平台 Release Notes','https://platform.claude.com/docs/en/release-notes/overview'],
  ['Anthropic News','https://www.anthropic.com/news'],
  ['Gemini API Changelog',VENDORS.Google.url],
- ['Google AI Blog','https://blog.google/technology/ai/'],
- ['Meta AI Blog',VENDORS['开源模型'].url]
+ ['Meta AI Blog','https://ai.meta.com/blog/']
 ];
 const day=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.toLocaleDateString('en-CA')};
-const demo=(id,vendor,type,ago,title,raw,what,use,who)=>({id,vendor,type,date:day(ago),title,raw,what,use,who,url:VENDORS[vendor].url,demo:true});
-const DEMO=[
- demo('d1','OpenAI','新功能',0,'ChatGPT 可以按时间自动执行任务','Users can now schedule recurring tasks and receive results automatically.','不用每次重新提问，设定时间后自动运行。','每天早上 8 点收到一份行业新闻摘要。',['普通用户','Pro 订阅者']),
- demo('d2','Anthropic','API/开发者',0,'API 支持缓存长提示词','Developers can cache long prompts to reduce cost and latency on repeated requests.','重复使用的长资料可以缓存，不必每次完整处理。','客服机器人反复读取同一本产品手册时更快、更省。',['API 开发者']),
- demo('d3','Google','模型升级',1,'Gemini 长文档理解能力升级','An updated Gemini model improves reasoning over long documents.','处理长文件时，查找和归纳更准确。','上传一份长合同，让它列出付款条款。',['普通用户','API 开发者']),
- demo('d4','开源模型','模型升级',1,'Meta 发布更轻量的开放权重模型','A smaller open-weight model is available for on-device use.','更小的模型可以在自己的设备上运行。','公司内部资料不外传，在本地做问答。',['API 开发者']),
- demo('d5','OpenAI','价格/配额',3,'部分订阅的使用上限调整','Usage limits for some plans have been updated.','某些功能在一段时间内可用的次数有变化。','经常批量处理文件的人，应先查看新额度。',['Pro 订阅者']),
- demo('d6','Anthropic','新功能',5,'Claude 可以直接生成可下载的文件','Claude can now create and edit files directly in conversations.','对话结果可以直接变成表格或文档。','把一段记账文字整理成 Excel 表。',['普通用户','Pro 订阅者'])
-];
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
 const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}};
 function useStored(k,f){const [v,set]=useState(()=>load(k,f));useEffect(()=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},[v]);return [v,set]}
 
 function parse(text){
  const has=r=>r.test(text);
- const vendor=has(/openai|chatgpt|\bgpt|codex/i)?'OpenAI':has(/anthropic|claude/i)?'Anthropic':has(/gemini|google|deepmind/i)?'Google':has(/llama|\bmeta\b|mistral|qwen|deepseek|open[- ]weight|开源/i)?'开源模型':'其他';
+ const vendor=has(/openai|chatgpt|\bgpt|codex/i)?'OpenAI':has(/anthropic|claude/i)?'Anthropic':has(/gemini|google|deepmind/i)?'Google':has(/llama|\bmeta\b/i)?'Meta':has(/mistral|qwen|deepseek|open[- ]weight|开源/i)?'开源模型':'其他';
  const type=has(/pric|quota|rate limit|usage limit|价格|定价|配额|额度/i)?'价格/配额':has(/\bapi\b|\bsdk\b|developer|endpoint|开发者|接口/i)?'API/开发者':has(/\bmodel\b|模型/i)?'模型升级':'新功能';
  const parts=text.split(/\n+|(?<=[。！？])|(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
  const cut=(s,n)=>s.length>n?s.slice(0,n)+'…':s;
@@ -62,73 +76,136 @@ function parse(text){
  return {id:'u'+Date.now(),vendor,type,date:day(0),title:cut(parts[0]||text,60),raw:text,what:cut(parts.slice(0,3).join(' '),220),use,who:who.length?who:['待确认'],url:(text.match(/https?:\/\/[^\s)\]，。]+/)||[VENDORS[vendor].url])[0]};
 }
 
-const Chip=({on,children,...p})=><button {...p} aria-pressed={on} className={'shrink-0 rounded-full px-3 py-1.5 text-sm border '+(on?'bg-slate-900 text-white border-slate-900':'bg-white border-slate-200 hover:border-slate-400')}>{children}</button>;
+const Btn=({on,className='',children,...p})=><button type="button" {...p} aria-pressed={on} className={'shrink-0 min-h-[40px] rounded-lg border px-3 text-sm '+(on?'border-accent bg-accent text-bg font-semibold ':'border-line hover:border-mute ')+className}>{children}</button>;
+const Select=({label,value,onChange,options})=><select aria-label={label} value={value} onChange={e=>onChange(e.target.value)} className={'min-h-[40px] rounded-lg border bg-bg px-2 text-sm '+(value==='全部'?'border-line':'border-accent text-accent font-semibold')}>{options.map(([v,n])=><option key={v} value={v}>{n}</option>)}</select>;
+const Vendor=({name})=><span className={'font-semibold '+vendorOf(name).c}>{name}</span>;
 
-function Card({x,marks,toggle,remove}){
- const m=marks[x.id]||{};
- return <article className={'rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 '+(m.read?'opacity-60':'')}>
-  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-   <span className={'rounded-md px-2 py-0.5 font-semibold text-white '+VENDORS[x.vendor].c}>{x.vendor}</span>
-   <span>{x.date}</span><span className="rounded-md bg-slate-100 px-2 py-0.5">{x.type}</span>
-   <span className="rounded-md bg-amber-50 text-amber-800 px-2 py-0.5">{x.demo?'演示内容':x.auto?'AI 自动解读':'手动导入'}</span>
-  </div>
-  <h3 className="mt-2 text-lg font-bold leading-snug">{x.title}</h3>
-  <dl className="mt-3 grid gap-2 md:grid-cols-3 text-sm">
-   {[['更新了什么',x.what],['有什么用',x.use],['谁受影响',x.who.join('、')]].map(([k,v])=><div key={k} className="rounded-xl bg-sky-50 p-3"><dt className="font-bold text-sky-800">{k}</dt><dd className="mt-1 leading-relaxed break-words">{v}</dd></div>)}
-  </dl>
-  <details className="mt-3 border-l-2 border-slate-300 pl-3 text-sm text-slate-600">
-   <summary className="cursor-pointer">{x.demo?'示例摘要（虚构演示，非官方原文）':x.auto?'官方订阅源摘录':'你粘贴的公告原文'}</summary>
-   <p className="mt-2 whitespace-pre-wrap break-words">{x.raw}</p>
-  </details>
-  <div className="mt-3 flex flex-wrap gap-2 items-center text-sm">
-   <Chip on={!!m.read} onClick={()=>toggle(x.id,'read')}>{m.read?'已读':'标记已读'}</Chip>
-   <Chip on={!!m.fav} onClick={()=>toggle(x.id,'fav')}>{m.fav?'已收藏':'收藏'}</Chip>
-   {!x.demo&&!x.auto&&<button onClick={()=>remove(x.id)} className="text-red-700 px-2">删除</button>}
-   {x.url&&<a href={x.url} target="_blank" rel="noreferrer" className="ml-auto text-blue-700 underline">{x.demo?'查看官方更新页':'查看来源链接'}</a>}
-  </div>
+function Level({x}){
+ if(!LEVELS[x.level])return null;
+ return <span className={x.level==='高'?'rounded border border-alert px-1.5 text-alert font-semibold':'text-mute'}>{LEVELS[x.level]}</span>;
+}
+
+function Digest({d}){
+ if(!d||!d.overview)return null;
+ const today=d.date===day(0);
+ return <section aria-labelledby="digest-h" className="mt-6 rounded-xl bg-panel p-4 sm:p-6">
+  <h2 id="digest-h" className="text-sm font-semibold text-mute">{today?'今日总结':'最近一次总结'}<span className="font-normal">（{d.date}，根据当天收录的 {d.count} 条更新）</span></h2>
+  <p className="mt-2 text-lg font-semibold leading-relaxed">{d.overview}</p>
+  <ul className="mt-3 space-y-3">
+   {(d.points||[]).map((p,i)=><li key={i} className="leading-relaxed">
+    {p.text}
+    <span className="block text-sm">{(p.links||[]).filter(l=>safeUrl(l.url)).map((l,j)=><a key={j} href={l.url} target="_blank" rel="noreferrer" title={l.title} className="mr-3 inline-block py-1 text-accent underline underline-offset-2">{l.vendor} 原文{p.links.length>1?' '+(j+1):''}</a>)}</span>
+   </li>)}
+  </ul>
+ </section>;
+}
+
+function Row({x,mark,toggle,remove}){
+ const [open,setOpen]=useState(false);
+ const url=safeUrl(x.url),pid='d-'+x.id,blank=!x.use||x.use===UNKNOWN;
+ return <article className="border-b border-line">
+  <button type="button" aria-expanded={open} aria-controls={pid} onClick={()=>setOpen(!open)} className={'flex w-full items-start gap-3 py-4 text-left '+(mark.read&&!open?'opacity-60':'')}>
+   <span className="min-w-0 flex-1">
+    <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm">
+     <Vendor name={x.vendor}/><Level x={x}/>
+     {!x.auto&&<span className="text-mute">手动导入</span>}
+     {mark.fav&&<span className="text-accent">已收藏</span>}
+     {mark.read&&<span className="text-mute">已读</span>}
+    </span>
+    <span role="heading" aria-level="3" className="mt-1 block break-words text-lg font-semibold leading-snug">{x.title&&x.title!==UNKNOWN?x.title:x.raw}</span>
+    <span className={'mt-1 block break-words leading-relaxed '+(blank?'text-mute':'')}><span className="text-mute">有什么用：</span>{blank?UNKNOWN:x.use}</span>
+   </span>
+   <svg aria-hidden="true" viewBox="0 0 20 20" className={'mt-1 h-5 w-5 shrink-0 text-mute '+(open?'rotate-180':'')}><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/></svg>
+  </button>
+  {open&&<div id={pid} className="pb-5 sm:pr-8">
+   <dl className="grid gap-x-4 gap-y-3 leading-relaxed sm:grid-cols-[6rem_1fr]">
+    {[['更新了什么',x.what],['谁受影响',(x.who||[]).join('、')],['重要程度',LEVELS[x.level]&&LEVELS[x.level]+(x.why?'：'+x.why:'')],['类型',x.type],['发布日期',x.date]].filter(r=>r[1]).map(([k,v])=><div key={k} className="sm:contents"><dt className="text-sm text-mute sm:pt-0.5">{k}</dt><dd className="break-words">{v}</dd></div>)}
+   </dl>
+   <details className="mt-3 text-sm text-mute">
+    <summary className="cursor-pointer py-2">{x.auto?'官方原文摘录':'你粘贴的公告原文'}</summary>
+    <p className="whitespace-pre-wrap break-words leading-relaxed">{x.raw}</p>
+   </details>
+   <div className="mt-3 flex flex-wrap items-center gap-2">
+    <Btn on={!!mark.read} onClick={()=>toggle(x.id,'read')}>{mark.read?'已读':'标记已读'}</Btn>
+    <Btn on={!!mark.fav} onClick={()=>toggle(x.id,'fav')}>{mark.fav?'已收藏':'收藏'}</Btn>
+    {!x.auto&&<button type="button" onClick={()=>remove(x.id)} className="min-h-[40px] px-2 text-sm text-alert">删除</button>}
+    {url&&<a href={url} target="_blank" rel="noreferrer" className="inline-flex min-h-[40px] items-center px-2 text-sm text-accent underline underline-offset-2">查看官方原文</a>}
+   </div>
+  </div>}
  </article>;
+}
+
+function Panel({title,close,children}){
+ const ref=useRef();
+ useEffect(()=>{
+  const from=document.activeElement;ref.current.showModal();document.body.style.overflow='hidden';
+  return ()=>{document.body.style.overflow='';from&&from.focus&&from.focus()};
+ },[]);
+ return <dialog ref={ref} aria-labelledby="panel-h" onClose={close} onClick={e=>e.target===ref.current&&close()} className="m-0 ml-auto h-full max-h-none w-full max-w-md overflow-y-auto bg-bg p-0 text-ink backdrop:bg-black/50">
+  <div className="min-h-full p-5">
+   <div className="flex items-center justify-between"><h2 id="panel-h" className="text-xl font-bold">{title}</h2><Btn onClick={close}>关闭</Btn></div>
+   {children}
+  </div>
+ </dialog>;
 }
 
 function App(){
  const [items,setItems]=useStored('radar-items',[]);
- const [auto,setAuto]=useState([]);
- useEffect(()=>{fetch('updates.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(d=>setAuto(d.map(x=>({...x,auto:true})))).catch(()=>{})},[]);
  const [marks,setMarks]=useStored('radar-marks',{});
- const [v,setV]=useState('全部'),[t,setT]=useState('全部'),[q,setQ]=useState(''),[fav,setFav]=useState(false);
+ const [auto,setAuto]=useState([]),[state,setState]=useState('loading'),[digest,setDigest]=useState(null);
+ const [dark,setDark]=useState(()=>document.documentElement.classList.contains('dark'));
+ const [v,setV]=useState('全部'),[t,setT]=useState('全部'),[lv,setLv]=useState('全部'),[q,setQ]=useState(''),[fav,setFav]=useState(false),[unread,setUnread]=useState(false);
  const [panel,setPanel]=useState(null),[text,setText]=useState(''),[msg,setMsg]=useState('');
+ useEffect(()=>{
+  const get=f=>fetch(f,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+  get('updates.json').then(d=>{setAuto(d.map(x=>({...x,auto:true})));setState('ok')}).catch(()=>setState('error'));
+  get('digest.json').then(setDigest).catch(()=>{});
+ },[]);
+ const theme=()=>{const n=!dark;setDark(n);document.documentElement.classList.toggle('dark',n);try{localStorage.setItem('radar-theme',JSON.stringify(n?'dark':'light'))}catch(e){}};
  const toggle=(id,k)=>setMarks({...marks,[id]:{...marks[id],[k]:!marks[id]?.[k]}});
- const list=[...items,...(auto.length?auto:DEMO)].filter(x=>(v==='全部'||x.vendor===v)&&(t==='全部'||x.type===t)&&(!fav||marks[x.id]?.fav)&&[x.title,x.raw,x.what,x.use,x.vendor,...x.who].join(' ').toLowerCase().includes(q.trim().toLowerCase())).sort((a,b)=>b.date.localeCompare(a.date));
- const group=d=>d===day(0)?'今天':d===day(1)?'昨天':d>=day(6)?'近 7 天':'更早';
+ const reset=()=>{setV('全部');setT('全部');setLv('全部');setQ('');setFav(false);setUnread(false)};
+ const filtered=v!=='全部'||t!=='全部'||lv!=='全部'||q.trim()||fav||unread;
+ const all=[...items,...auto];
+ const rank=x=>x.level==='高'?0:x.level==='低'?2:1;
+ const list=all.filter(x=>(v==='全部'||x.vendor===v)&&(t==='全部'||x.type===t)&&(lv==='全部'||x.level===lv)&&(!fav||marks[x.id]?.fav)&&(!unread||!marks[x.id]?.read)&&[x.title,x.source_title,x.raw,x.what,x.use,x.vendor,...(x.who||[])].join(' ').toLowerCase().includes(q.trim().toLowerCase())).sort((a,b)=>b.date.localeCompare(a.date)||rank(a)-rank(b));
+ const group=d=>d>=day(0)?'今天':d===day(1)?'昨天':d>=day(6)?'近 7 天':'更早';
+ const vendors=['全部',...Object.keys(VENDORS).filter(n=>['OpenAI','Anthropic','Google','Meta'].includes(n)||all.some(x=>x.vendor===n))];
  const add=()=>{
   if(text.trim().length<15){setMsg('内容太短，请粘贴完整的公告段落。');return}
-  setItems([parse(text.trim()),...items]);setText('');setMsg('');setPanel(null);setV('全部');setT('全部');setQ('');setFav(false);
+  setItems([parse(text.trim()),...items]);setText('');setMsg('');setPanel(null);reset();
  };
- return <div className="max-w-4xl mx-auto px-4 py-6">
-  <header className="flex flex-wrap items-end justify-between gap-3">
-   <div><h1 className="text-2xl sm:text-3xl font-black">AI 官方更新雷达</h1><p className="text-slate-600">AI Official Radar：3 秒看懂谁更新了什么</p></div>
-   <div className="flex gap-2"><Chip onClick={()=>setPanel('src')}>官方来源速查</Chip><Chip on onClick={()=>setPanel('add')}>导入官方更新</Chip></div>
+ return <div className="mx-auto max-w-3xl px-4 py-6 sm:py-10">
+  <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+   <div><h1 className="text-2xl font-bold sm:text-3xl">AI 官方更新雷达</h1><p className="mt-1 text-mute">各家 AI 官方更新了什么，对你有什么用</p></div>
+   <div className="flex flex-wrap gap-2"><Btn onClick={()=>setPanel('src')}>官方来源</Btn><Btn onClick={()=>setPanel('add')}>导入更新</Btn><Btn onClick={theme}>{dark?'浅色模式':'深色模式'}</Btn></div>
   </header>
-  <p className="mt-3 inline-block rounded-lg bg-amber-50 text-amber-800 text-sm px-3 py-1">{auto.length?'自动更新数据，解读由 AI 生成，请以原文为准':'当前为演示数据，支持手动导入最新官方日志'}</p>
-  <div className="mt-4 space-y-2">
-   <input value={q} onChange={e=>setQ(e.target.value)} placeholder="搜索关键词，例如：文件、API、额度" aria-label="搜索更新" className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5"/>
-   <div className="flex gap-2 overflow-x-auto">{['全部','OpenAI','Anthropic','Google','开源模型'].map(n=><Chip key={n} on={v===n} onClick={()=>setV(n)}>{n}</Chip>)}</div>
-   <div className="flex gap-2 overflow-x-auto">{['全部',...TYPES].map(n=><Chip key={n} on={t===n} onClick={()=>setT(n)}>{n}</Chip>)}<Chip on={fav} onClick={()=>setFav(!fav)}>只看收藏</Chip></div>
+  <Digest d={digest}/>
+  <div className="mt-6 space-y-3">
+   <input type="search" value={q} onChange={e=>setQ(e.target.value)} placeholder="搜索，例如：文件、API、额度" aria-label="搜索更新" className="min-h-[44px] w-full rounded-lg border border-line bg-bg px-3 text-base placeholder:text-mute"/>
+   <div role="group" aria-label="按厂商筛选" className="flex flex-wrap gap-2">{vendors.map(n=><Btn key={n} on={v===n} onClick={()=>setV(n)}>{n}</Btn>)}</div>
+   <div className="flex flex-wrap gap-2">
+    <Select label="按重要程度筛选" value={lv} onChange={setLv} options={[['全部','全部程度'],...Object.entries(LEVELS)]}/>
+    <Select label="按类型筛选" value={t} onChange={setT} options={[['全部','全部类型'],...TYPES.map(n=>[n,n])]}/>
+    <Btn on={fav} onClick={()=>setFav(!fav)}>只看收藏</Btn>
+    <Btn on={unread} onClick={()=>setUnread(!unread)}>只看未读</Btn>
+   </div>
   </div>
   <main>
-   {['今天','昨天','近 7 天','更早'].map(g=>{const s=list.filter(x=>group(x.date)===g);return s.length>0&&<section key={g} className="mt-6"><h2 className="font-bold text-slate-500 mb-2">{g}（{s.length}）</h2><div className="space-y-3">{s.map(x=><Card key={x.id} x={x} marks={marks} toggle={toggle} remove={id=>setItems(items.filter(i=>i.id!==id))}/>)}</div></section>})}
-   {!list.length&&<p className="mt-10 text-center text-slate-500">没有匹配的更新。换个关键词，或把筛选改回“全部”。</p>}
+   {state==='error'&&<p role="alert" className="mt-6 rounded-lg border border-alert p-4 leading-relaxed">{location.protocol==='file:'?'直接双击打开时，浏览器不允许读取 updates.json。请用本地服务器预览，或打开线上网页。':'更新数据没有读取成功，请刷新重试。'}{items.length>0&&'下面只显示你手动导入的更新。'}</p>}
+   {['今天','昨天','近 7 天','更早'].map(g=>{const s=list.filter(x=>group(x.date)===g);return s.length>0&&<section key={g} className="mt-8"><h2 className="border-b border-line pb-2 text-sm font-semibold text-mute">{g}（{s.length}）</h2>{s.map(x=><Row key={x.id} x={x} mark={marks[x.id]||{}} toggle={toggle} remove={id=>setItems(items.filter(i=>i.id!==id))}/>)}</section>})}
+   {state==='loading'&&<p className="mt-10 text-center text-mute">正在读取更新…</p>}
+   {state==='ok'&&!list.length&&<div className="mt-10 text-center text-mute"><p>{filtered?'没有符合条件的更新。':'还没有收录任何更新。'}</p>{filtered&&<Btn className="mt-3" onClick={reset}>清除筛选</Btn>}</div>}
   </main>
-  {panel&&<div className="fixed inset-0 z-20 bg-slate-900/40 flex justify-end" onClick={()=>setPanel(null)}>
-   <div role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()} className="w-full max-w-md h-full overflow-y-auto bg-white p-5">
-    <div className="flex justify-between"><h2 className="text-xl font-bold">{panel==='src'?'官方来源速查':'导入官方更新'}</h2><button onClick={()=>setPanel(null)}>关闭</button></div>
-    {panel==='src'?<ul className="mt-4 space-y-3">{SOURCES.map(([n,u])=><li key={n}><a className="text-blue-700 underline" href={u} target="_blank" rel="noreferrer">{n}</a></li>)}</ul>:<div className="mt-4">
-     <p className="text-sm text-slate-600">按关键词规则归类并摘取前几句，不会翻译或理解全文。英文公告会保留英文，请核对结果。卡片日期记为导入当天。</p>
-     <textarea value={text} onChange={e=>setText(e.target.value)} rows="12" aria-label="公告内容" placeholder="在这里粘贴中文或英文公告（可附原文链接）" className="mt-3 w-full rounded-xl border border-slate-300 p-3 text-sm"/>
-     {msg&&<p className="text-red-700 text-sm">{msg}</p>}
-     <button onClick={add} className="mt-2 w-full rounded-xl bg-blue-700 text-white py-2.5 font-bold">解析并添加卡片</button>
-    </div>}
-   </div>
-  </div>}
+  <footer className="mt-10 text-sm leading-relaxed text-mute">解读和总结由 AI 根据官方公告生成，可能有误，请以原文为准。{digest?.checked&&'最近检查：'+digest.checked+'。'}</footer>
+  {panel==='src'&&<Panel title="官方来源" close={()=>setPanel(null)}>
+   {[['每天自动检查',true],['需要自己查看',false]].map(([h,on])=><section key={h} className="mt-5"><h3 className="text-sm font-semibold text-mute">{h}</h3><ul className="mt-1">{SOURCES.filter(s=>!!s[2]===on).map(([n,u])=><li key={n}><a className="block py-2 text-accent underline underline-offset-2" href={u} target="_blank" rel="noreferrer">{n}</a></li>)}</ul></section>)}
+  </Panel>}
+  {panel==='add'&&<Panel title="导入官方更新" close={()=>setPanel(null)}>
+   <p className="mt-4 text-sm leading-relaxed text-mute">按关键词规则归类并摘取前几句，不会翻译或理解全文。英文公告会保留英文，请核对结果。日期记为导入当天，内容只保存在这台设备的浏览器里。</p>
+   <textarea value={text} onChange={e=>setText(e.target.value)} rows="12" aria-label="公告内容" placeholder="在这里粘贴中文或英文公告（可附原文链接）" className="mt-3 w-full rounded-lg border border-line bg-bg p-3 text-base placeholder:text-mute"/>
+   {msg&&<p role="alert" className="text-sm text-alert">{msg}</p>}
+   <button type="button" onClick={add} className="mt-2 min-h-[44px] w-full rounded-lg bg-accent font-semibold text-bg">解析并添加</button>
+  </Panel>}
  </div>;
 }
 ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
