@@ -24,9 +24,9 @@ tailwind.config={darkMode:'class',theme:{extend:{colors:Object.fromEntries(['bg'
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
 <style>
-/* 三色：奶油白 #FFF8EC、可可棕 #46312B、莓果红 #B23A48；其余深浅都由这三色调出 */
-:root{color-scheme:light;--cream:255 248 236;--cocoa:70 49 43;--bg:var(--cream);--panel:247 235 220;--raise:255 253 249;--ink:var(--cocoa);--mute:120 96 89;--line:232 216 199;--accent:178 58 72;--alert:178 58 72;--pulse:178 58 72}
-.dark{color-scheme:dark;--bg:41 29 26;--panel:56 41 36;--raise:49 35 31;--ink:var(--cream);--mute:199 176 163;--line:84 64 57;--accent:240 150 155;--alert:240 150 155;--pulse:240 150 155}
+/* 界面用中性色；页面背景的颜色来自当前轮播封面（见 .ambient） */
+:root{color-scheme:light;--cream:250 250 249;--cocoa:22 24 28;--bg:246 246 245;--panel:255 255 255;--raise:255 255 255;--ink:var(--cocoa);--mute:84 88 97;--line:218 219 222;--accent:30 33 40;--alert:190 30 50;--pulse:214 40 76}
+.dark{color-scheme:dark;--bg:13 14 17;--panel:44 46 53;--raise:25 27 32;--ink:var(--cream);--mute:172 176 185;--line:58 61 70;--accent:238 239 242;--alert:251 140 150;--pulse:251 100 125}
 body{background:rgb(var(--bg));color:rgb(var(--ink));font-family:"SC Punct","Chiron GoRound TC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
 :focus-visible{outline:2px solid rgb(var(--accent));outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){
@@ -42,24 +42,43 @@ body{background:rgb(var(--bg));color:rgb(var(--ink));font-family:"SC Punct","Chi
 @keyframes logo-beat{0%{transform:scale(0)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
 }
 /* 渐变：只用三色之间的过渡 */
-body{background-image:radial-gradient(60rem 30rem at 85% -8rem,rgb(var(--accent)/.26),transparent 70%),radial-gradient(48rem 26rem at 5% -6rem,rgb(var(--cocoa)/.13),transparent 70%);background-repeat:no-repeat}
-.dark body{background-image:radial-gradient(60rem 30rem at 85% -8rem,rgb(178 58 72/.42),transparent 70%)}
-.g-soft{background-image:linear-gradient(100deg,rgb(var(--panel)),color-mix(in srgb,rgb(var(--panel)),rgb(var(--accent)) 18%))}
-.g-strong{background-image:linear-gradient(120deg,rgb(var(--accent)),color-mix(in srgb,rgb(var(--accent)),rgb(var(--cocoa)) 45%))}
-.dark .g-strong{background-image:linear-gradient(120deg,rgb(var(--accent)),color-mix(in srgb,rgb(var(--accent)),rgb(var(--cream)) 45%))}
+/* 当前封面放大虚化后铺在页面底层，切换时交叉淡入 */
+.ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:.6;-webkit-mask-image:linear-gradient(to bottom,#000 45%,rgb(0 0 0/.45));mask-image:linear-gradient(to bottom,#000 45%,rgb(0 0 0/.45))}
+.ambient>img{filter:blur(9px) saturate(1.6) brightness(1.2)}
+.ambient{opacity:.45}
+.dark .ambient{opacity:.5}
+/* 轮播顶部渐渐融进页面背景，不留硬边 */
+.hero-art{-webkit-mask-image:linear-gradient(to bottom,transparent,rgb(0 0 0/.55) 12%,#000 34%);mask-image:linear-gradient(to bottom,transparent,rgb(0 0 0/.55) 12%,#000 34%)}
+.dark .ambient>img{filter:blur(9px) saturate(1.6)}
+.ambient>*{position:absolute;left:43%;top:43%;width:14%;height:14%;transform:scale(10);object-fit:cover;filter:blur(9px) saturate(1.8);transition:opacity .7s}
+@media (prefers-reduced-motion:reduce){.ambient>*{transition:none}}
+.g-soft{background-image:none;background-color:rgb(var(--panel)/.68)}
+.g-strong{background-image:none}
 /* 层次：搜索栏浮起一点，筛选面板浮得更高 */
-.lift-1{box-shadow:0 1px 2px rgb(70 49 43/.06),0 6px 18px -6px rgb(70 49 43/.18)}
-.lift-2{box-shadow:0 2px 6px rgb(70 49 43/.08),0 24px 48px -12px rgb(70 49 43/.38)}
+.lift-1{box-shadow:0 1px 2px rgb(20 22 30/.06),0 6px 18px -6px rgb(20 22 30/.18)}
+.lift-2{box-shadow:0 2px 6px rgb(20 22 30/.08),0 24px 48px -12px rgb(20 22 30/.38)}
 .dark .lift-1{box-shadow:0 6px 18px -6px rgb(0 0 0/.5)}
 .dark .lift-2{box-shadow:0 24px 48px -8px rgb(0 0 0/.75)}
 .beat-run{opacity:0}
-/* 轮播封面下半部分模糊 */
-.cover-blur{filter:blur(14px);transform:scale(1.08);-webkit-mask-image:linear-gradient(to top,#000 62%,transparent 80%);mask-image:linear-gradient(to top,#000 62%,transparent 80%)}
-.brand-art{-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent);mask-image:linear-gradient(to bottom,#000 72%,transparent)}
+.slide{opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .35s}
+@media (prefers-reduced-motion:reduce){.slide,.slide.on{transition:none}}
+/* 脉搏的颜色跟着当前轮播图走 */
+:root[data-slide="OpenAI"]{--pulse:8 140 110}
+:root[data-slide="Anthropic"]{--pulse:212 82 38}
+:root[data-slide="Google"]{--pulse:38 99 230}
+:root[data-slide="Meta"]{--pulse:176 112 20}
+.dark[data-slide="OpenAI"]{--pulse:45 212 191}
+.dark[data-slide="Anthropic"]{--pulse:255 154 108}
+.dark[data-slide="Google"]{--pulse:122 162 255}
+.dark[data-slide="Meta"]{--pulse:242 192 99}
+.beat-run{transition:stroke .7s}
+.fill-pulse{transition:fill .7s}
 /* 文章卡片 */
-.card{box-shadow:0 1px 2px rgb(70 49 43/.05);transition:box-shadow .2s,transform .2s}
-.card:hover{box-shadow:0 10px 24px -10px rgb(70 49 43/.28)}
-.dark .card:hover{box-shadow:0 10px 24px -8px rgb(0 0 0/.6)}
+.card{box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 2px 3px rgb(20 22 30/.10),0 14px 26px -14px rgb(20 22 30/.45);transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 4px 8px rgb(20 22 30/.14),0 22px 34px -14px rgb(20 22 30/.55)}
+.dark .card{box-shadow:inset 0 1px 0 rgb(255 255 255/.07),0 14px 28px -14px rgb(0 0 0/.85)}
+.dark .card:hover{box-shadow:inset 0 1px 0 rgb(255 255 255/.1),0 22px 36px -14px rgb(0 0 0/.95)}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.card:not(.card-open):hover{transform:translateY(-2px)}}
 /* Logo 字体（SIL OFL 授权），只内嵌标题用到的字；改标题文字时要重新生成 */
 /* 正文圆体的标点是繁体居中式，这里换成简体标点 */
@@ -162,7 +181,7 @@ const MARKS={
 const Vendor=({name})=><span className={'inline-flex items-center gap-1.5 font-semibold '+vendorOf(name).c}>{MARKS[name]&&<svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0"><path d={MARKS[name]} fill="currentColor"/></svg>}{vendorName(name)}</span>;
 
 // 重要=红，次要=橙，一般=白
-const LEVEL_STYLE={'高':'border-transparent bg-[#b23a48] text-cream','低':'border-transparent bg-[#f0a04b] text-[#46312b]','中':'border-line bg-white text-[#46312b]'};
+const LEVEL_STYLE={'高':'border-transparent bg-[#d61f45] text-white','低':'border-transparent bg-[#f59e0b] text-[#16181c]','中':'border-line bg-white text-[#16181c]'};
 const Level=({x})=>LEVELS[x.level]?<span className={'whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-semibold leading-5 '+LEVEL_STYLE[x.level]}>{levelName(x.level)}</span>:null;
 
 const BRANDS=['OpenAI','Anthropic','Google','Meta'];
@@ -175,62 +194,24 @@ function featured(list,vendor){
  return mine.filter(x=>x.date>=from.toISOString().slice(0,10)).sort((a,b)=>!a.image-!b.image||rank(a)-rank(b)||b.date.localeCompare(a.date))[0];
 }
 
-function Carousel({items}){
- const N=BRANDS.length,box=useRef(),[at,setAt]=useState(0);
- // 位置用连续数值表示（可超出 0 到 3，取余后循环），直接写 transform，不触发 React 重绘
- const m=useRef({pos:0,to:0,v:0,raf:0,drag:null,moved:false,wheel:0}).current;
- const mod=i=>((i%N)+N)%N;
- const draw=()=>{
-  // o 是离当前位置的距离：0 为正中，±1 为相邻。右侧那张盖在左侧上面逐渐变透明，避免出现直边和变暗
-  [...box.current.children].forEach((el,i)=>{
-   let o=mod(i-m.pos);if(o>=N/2)o-=N;
-   const d=Math.abs(o),[bg,text]=el.children,t=1-o,show=Math.max(0,1-d*2.2);
-   bg.style.visibility=d<1?'visible':'hidden';
-   bg.style.zIndex=o>0?2:1;
-   bg.style.opacity=o>0?t*t*(3-2*t):1;
-   bg.style.transform='translate3d('+o*2.5+'%,0,0) scale('+(1+d*.06)+')';
-   text.style.visibility=show?'visible':'hidden';
-   text.style.opacity=show;
-   text.style.transform='translate3d('+o*18+'%,0,0)';
-  });
- };
- const stop=()=>{cancelAnimationFrame(m.raf);m.raf=0};
- const settle=to=>{
-  m.to=to;setAt(mod(to));stop();
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){m.pos=to;m.v=0;draw();return}
-  let last=performance.now();
-  const step=now=>{
-   let dt=Math.min(Math.max(now-last,0)/1000,.05);last=now;
-   for(;dt>0;dt-=.004){const h=Math.min(dt,.004);m.v+=(-420*(m.pos-m.to)-41*m.v)*h;m.pos+=m.v*h} // 临界阻尼弹簧：不回弹
-   if(Math.abs(m.pos-m.to)<.0005&&Math.abs(m.v)<.005){m.pos=m.to=mod(m.to);m.v=0;m.raf=0;draw();return}
-   draw();m.raf=requestAnimationFrame(step);
-  };
-  m.raf=requestAnimationFrame(step);
- };
- const move=d=>settle(m.to+d);
- const jump=i=>{let d=mod(i-m.to);if(d>N/2)d-=N;move(d)};
- const down=e=>{
-  m.moved=false;
-  if(e.button||!e.isPrimary)return;
-  m.drag={x:e.clientX,pos:m.pos,lastX:e.clientX,lastT:e.timeStamp,v:0,on:false};
- };
- const drag=e=>{
-  const d=m.drag;if(!d)return;
-  if(!d.on){
-   if(Math.abs(e.clientX-d.x)<6)return;
-   d.on=m.moved=true;d.x=e.clientX;d.pos=m.pos;stop();box.current.setPointerCapture(e.pointerId);
-  }
-  const w=box.current.clientWidth,dt=e.timeStamp-d.lastT;
-  if(dt>0){d.v=.6*d.v+.4*(-(e.clientX-d.lastX)/w/dt*1000);d.lastX=e.clientX;d.lastT=e.timeStamp}
-  m.pos=d.pos-Math.max(-1,Math.min(1,(e.clientX-d.x)/w));draw();
- };
+const TINTS={OpenAI:'#10a37f',Anthropic:'#d97757',Google:'#4285f4',Meta:'#0866ff'};
+// 页面背景：当前轮播封面虚化后的颜色。放在 App 里，“全部更新”界面沿用同一种颜色
+function Ambient({items,at}){
+ return <div aria-hidden="true" className="ambient">{BRANDS.map((v,i)=>{const x=featured(items,v),art=!x||!x.image||items.filter(y=>y.image===x.image).length>1,style={opacity:i===at?1:0};
+  // 品牌标志图几乎是白底，虚化后看不出颜色，改用品牌色
+  return art?<div key={v} style={{...style,background:TINTS[v]}}/>:<img key={v} src={x.image} alt="" decoding="async" style={style} onError={e=>{e.target.style.display='none'}}/>})}</div>;
+}
+function Carousel({items,at,setAt}){
+ const N=BRANDS.length,box=useRef();
+ // 切换交给 CSS 淡入淡出，看不见的那几张会整张隐藏，不会残留旧画面
+ const m=useRef({x:null,moved:false,wheel:0}).current;
+ const move=d=>setAt(a=>(a+d+N)%N);
+ const down=e=>{m.moved=false;m.x=e.button||!e.isPrimary?null:e.clientX};
  const up=e=>{
-  const d=m.drag;m.drag=null;if(!d||!d.on)return;
-  const v=e.timeStamp-d.lastT>80?0:d.v,base=Math.round(d.pos),off=m.pos-base;
-  m.v=Math.max(-6,Math.min(6,v));
-  settle(base+(Math.abs(v)>.4?(v>0?(off>0?1:0):(off<0?-1:0)):Math.abs(off)>.35?Math.sign(off):0));
+  if(m.x===null)return;
+  const dx=e.clientX-m.x;m.x=null;
+  if(Math.abs(dx)>40){m.moved=true;move(dx<0?1:-1)}
  };
- React.useLayoutEffect(draw,[]);
  useEffect(()=>{
   // 触控板横向滑动：一次手势只切一张；竖向滚动照常滚动页面
   const el=box.current;let quiet;
@@ -241,25 +222,23 @@ function Carousel({items}){
    m.wheel+=e.deltaX;if(Math.abs(m.wheel)>30){move(Math.sign(m.wheel));m.wheel=null}
   };
   el.addEventListener('wheel',wheel,{passive:false});
-  return ()=>{el.removeEventListener('wheel',wheel);clearTimeout(quiet);stop()};
+  return ()=>{el.removeEventListener('wheel',wheel);clearTimeout(quiet)};
  },[]);
  const onKey=e=>{if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}if(e.key==='ArrowRight'){e.preventDefault();move(1)}};
  const arrow=(label,path,to,side)=><button type="button" aria-label={label} onClick={()=>move(to)} className={'absolute top-1/2 -translate-y-1/2 '+side+' grid h-11 w-11 place-items-center text-cream opacity-90 hover:opacity-100'}>
   <svg aria-hidden="true" viewBox="0 0 20 20" className="h-8 w-8 [filter:drop-shadow(0_0_2px_rgb(0_0_0))_drop-shadow(0_0_6px_rgb(0_0_0/0.6))]"><path d={path} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
  </button>;
- return <section aria-roledescription={tr('轮播','carousel')} aria-label={tr('各家厂商重点更新','Top updates by company')} onKeyDown={onKey} className="relative mt-6 overflow-hidden rounded-xl">
-  <div ref={box} tabIndex="0" onPointerDown={down} onPointerMove={drag} onPointerUp={up} onPointerCancel={up} onDragStart={e=>e.preventDefault()} onClickCapture={e=>{if(m.moved){e.preventDefault();e.stopPropagation();m.moved=false}}} className="relative isolate h-[24rem] cursor-grab touch-pan-y select-none overflow-hidden active:cursor-grabbing">
-   {BRANDS.map((v,i)=>{const f=featured(items,v),x=f&&view(f),url=x&&safeUrl(x.url),brandArt=!!(x&&x.image)&&items.filter(y=>y.image===x.image).length>1;return <div key={v} role="group" aria-roledescription={tr('幻灯片','slide')} aria-label={tr(v+'，第 '+(i+1)+' 张，共 '+BRANDS.length+' 张',v+', slide '+(i+1)+' of '+BRANDS.length)} inert={i===at?undefined:''} className="absolute inset-0 text-cream">
-    <div className="absolute inset-0 bg-gradient-to-br from-[#b23a48] to-cocoa will-change-transform">
-    <span aria-hidden="true" className="absolute inset-x-0 top-12 text-center text-5xl font-black tracking-tight text-cream/25 sm:text-7xl">{v}</span>
-    {x&&x.image&&<img src={x.image} alt="" decoding="async" draggable="false" onError={e=>e.target.remove()} className="absolute inset-0 h-full w-full object-cover"/>}
-    {/* 封面图自带的大字会和标题打架：标题背后再叠一层模糊的同一张图 */}
-    {x&&x.image&&<img src={x.image} alt="" aria-hidden="true" decoding="async" draggable="false" onError={e=>e.target.remove()} className="cover-blur absolute inset-0 h-full w-full object-cover"/>}
-    <div className="absolute inset-0 bg-gradient-to-t from-cocoa via-cocoa/75 to-cocoa/5"/>
+ return <section aria-roledescription={tr('轮播','carousel')} aria-label={tr('各家厂商重点更新','Top updates by company')} onKeyDown={onKey} className="hero relative mt-2 overflow-hidden rounded-xl" data-hero="">
+  <div ref={box} tabIndex="0" onPointerDown={down} onPointerUp={up} onPointerCancel={()=>{m.x=null}} onDragStart={e=>e.preventDefault()} onClickCapture={e=>{if(m.moved){e.preventDefault();e.stopPropagation();m.moved=false}}} className="relative isolate h-[24rem] cursor-grab touch-pan-y select-none overflow-hidden active:cursor-grabbing">
+   {BRANDS.map((v,i)=>{const f=featured(items,v),x=f&&view(f),url=x&&safeUrl(x.url),brandArt=!!(x&&x.image)&&(x.vendor==='OpenAI'||items.filter(y=>y.image===x.image).length>1);return <div key={v} role="group" aria-roledescription={tr('幻灯片','slide')} aria-label={tr(v+'，第 '+(i+1)+' 张，共 '+BRANDS.length+' 张',v+', slide '+(i+1)+' of '+BRANDS.length)} inert={i===at?undefined:''} className={"slide absolute inset-0 text-cream"+(i===at?" on":"")}>
+    <div className={"hero-art absolute inset-0 "+(brandArt?"bg-cocoa":"bg-gradient-to-br from-[#4a4d55] to-cocoa")}>
+    {!brandArt&&<span aria-hidden="true" className="absolute inset-x-0 top-12 text-center text-5xl font-black tracking-tight text-cream/25 sm:text-7xl">{v}</span>}
+    {x&&x.image&&!brandArt&&<img src={x.image} alt="" decoding="async" draggable="false" onError={e=>e.target.remove()} className="absolute inset-0 h-full w-full object-cover"/>}
+    {!brandArt&&<div className="absolute inset-0 bg-gradient-to-t from-cocoa via-cocoa/75 to-cocoa/5"/>}
     {/* 多条共用的封面是品牌标志图：在标题上方清晰地放一条，避免标志被模糊或被文字盖住 */}
-    {brandArt&&<img src={x.image} alt="" aria-hidden="true" decoding="async" draggable="false" onError={e=>e.target.remove()} className="brand-art absolute inset-x-0 top-0 h-32 w-full object-cover sm:h-36"/>}
+    {brandArt&&<div className="absolute inset-x-0 top-0 h-32 sm:h-36"><img src={x.image} alt="" aria-hidden="true" decoding="async" draggable="false" onError={e=>e.target.parentNode.remove()} className="h-full w-full object-cover"/><div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-cocoa to-transparent"/></div>}
     </div>
-    <div className="absolute inset-x-0 bottom-0 z-[3] px-16 pb-12 will-change-transform">
+    <div className="absolute inset-x-0 bottom-0 z-[3] px-16 pb-12">
      <p className="text-sm font-semibold"><span className="rounded bg-cocoa/80 px-2 py-0.5">{v}</span>{x&&<span className="ml-2 font-normal text-cream/85">{x.date}</span>}</p>
      <h2 className="mt-2 line-clamp-3 text-xl font-bold leading-snug sm:text-2xl">{x?x.title:tr('暂无更新','No updates yet')}</h2>
      {x&&x.use&&x.use!==UNKNOWN&&<p className="mt-2 line-clamp-2 text-sm leading-relaxed text-cream/90">{x.use}</p>}
@@ -270,7 +249,7 @@ function Carousel({items}){
   {arrow(tr('上一张','Previous'),'M12 5l-5 5 5 5',-1,'left-2')}
   {arrow(tr('下一张','Next'),'M8 5l5 5-5 5',1,'right-2')}
   <div className="absolute inset-x-0 bottom-1 flex justify-center">
-   {BRANDS.map((v,i)=><button key={v} type="button" aria-label={tr('第 '+(i+1)+' 张：'+v,'Slide '+(i+1)+': '+v)} aria-current={i===at} onClick={()=>jump(i)} className="flex h-8 items-center px-1.5"><span className={'block h-2 rounded-full transition-all duration-300 motion-reduce:transition-none '+(i===at?'w-6 bg-cream':'w-2 bg-cream/45')}/></button>)}
+   {BRANDS.map((v,i)=><button key={v} type="button" aria-label={tr('第 '+(i+1)+' 张：'+v,'Slide '+(i+1)+': '+v)} aria-current={i===at} onClick={()=>setAt(i)} className="flex h-8 items-center px-1.5"><span className={'block h-2 rounded-full transition-all duration-300 motion-reduce:transition-none '+(i===at?'w-6 bg-cream':'w-2 bg-cream/45')}/></button>)}
   </div>
  </section>;
 }
@@ -315,6 +294,53 @@ function Thumb({x,shared}){
  return <span aria-hidden="true" className={box+' grid place-items-center bg-panel g-soft text-accent'}>{MARKS[x.vendor]?<svg viewBox="0 0 24 24" className="h-6 w-6 sm:h-8 sm:w-8"><path d={MARKS[x.vendor]} fill="currentColor"/></svg>:<span className="text-lg font-semibold">{(x.vendor||'?').slice(0,1)}</span>}</span>;
 }
 
+function Details({x,mark,toggle,remove}){
+ const url=safeUrl(x.url),v=view(x);
+ return <>
+    <dl className="grid gap-x-4 gap-y-3 leading-relaxed sm:grid-cols-[6rem_1fr]">
+     {[[tr('更新了什么','What changed'),v.what],[tr('重要程度','Importance'),LEVELS[x.level]&&levelName(x.level)+(v.why?tr('：',': ')+v.why:'')],[tr('影响群体','Who it affects'),v.who?.join(tr('、',', '))],[tr('类型','Type'),x.type&&typeName(x.type)]].filter(r=>r[1]).map(([k,v])=><div key={k} className="sm:contents"><dt className="text-sm text-mute sm:pt-0.5">{k}</dt><dd className="break-words">{v}</dd></div>)}
+    </dl>
+    <details className="group mt-3 text-sm text-mute">
+     <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">{x.auto?tr('官方原文摘录','Official excerpt'):tr('你粘贴的公告原文','Text you pasted')}<Caret className="group-open:rotate-180"/></summary>
+     <p className="whitespace-pre-wrap break-words leading-relaxed">{x.raw}</p>
+    </details>
+    <div className="mt-3 flex flex-wrap items-center gap-2">
+     <Btn on={!!mark.read} onClick={()=>toggle(x,'read')}>{mark.read?tr('已读','Read'):tr('标记已读','Mark as read')}</Btn>
+     <Btn on={!!mark.fav} onClick={()=>toggle(x,'fav')}>{mark.fav?tr('已收藏','Saved'):tr('收藏','Save')}</Btn>
+     {!x.auto&&<button type="button" onClick={()=>remove(x.id)} className="min-h-[40px] px-2 text-sm text-alert">{tr('删除','Delete')}</button>}
+     {url&&<a href={url} target="_blank" rel="noreferrer" className="inline-flex min-h-[40px] items-center px-2 text-sm text-accent underline underline-offset-2">{tr('查看官方原文','Official post')}</a>}
+    </div>
+    {x.more?.length>0&&<div className="mt-3 text-sm"><p className="text-mute">{tr('同一事件的其他原文','Other posts on this')}</p>{x.more.filter(l=>safeUrl(l.url)).map((l,i)=><a key={l.url} href={l.url} target="_blank" rel="noreferrer" className="block py-1 text-accent underline underline-offset-2">{tr(l.title,'Related post '+(i+1))}</a>)}</div>}
+ </>;
+}
+
+// “全部更新”界面：瀑布流卡片（封面在上，标题和公司在下）
+function useCols(){
+ const q=matchMedia('(min-width:700px)'),[wide,setWide]=useState(q.matches);
+ useEffect(()=>{const on=()=>setWide(q.matches);q.addEventListener('change',on);return ()=>q.removeEventListener('change',on)},[]);
+ return wide?3:2;
+}
+function Cover({x,shared}){
+ const [bad,setBad]=useState(false);
+ if(x.image&&!shared&&!bad)return <img src={x.image} alt="" loading="lazy" decoding="async" onError={()=>setBad(true)} className="block w-full"/>;
+ const c=TINTS[x.vendor]||'#6b7280';
+ return <span aria-hidden="true" className="grid aspect-[4/3] w-full place-items-center" style={{background:'linear-gradient(145deg,'+c+'40,'+c+'14)',color:'rgb(var(--ink))'}}>{MARKS[x.vendor]?<svg viewBox="0 0 24 24" className="h-12 w-12"><path d={MARKS[x.vendor]} fill="currentColor"/></svg>:<span className="text-3xl font-bold">{(x.vendor||'?').slice(0,1)}</span>}</span>;
+}
+function Tile({x,shared,mark,show,toggle}){
+ const v=view(x),title=v.title&&v.title!==UNKNOWN?v.title:x.raw,use=v.use&&v.use!==UNKNOWN?v.use:'';
+ return <article className={'card relative overflow-hidden rounded-2xl border border-line bg-raise '+(mark.read?'opacity-60':'')}>
+  <div className="relative"><Cover x={x} shared={shared}/><span className="absolute left-2 top-2"><Level x={x}/></span></div>
+  <div className="px-3 pt-2.5">
+   <h3 className="leading-snug"><button type="button" aria-haspopup="dialog" onClick={show} className="line-clamp-3 w-full break-words text-left font-semibold after:absolute after:inset-0 after:content-['']">{title}</button></h3>
+   {use&&<p className="mt-1 line-clamp-2 break-words text-sm leading-relaxed text-mute">{use}</p>}
+  </div>
+  <div className="flex items-center justify-between gap-1 py-1 pl-3 pr-1">
+   <p className="min-w-0 text-xs leading-tight"><span className="block truncate"><Vendor name={x.vendor}/></span><span className="text-mute">{x.date}</span></p>
+   <button type="button" aria-pressed={!!mark.fav} aria-label={mark.fav?tr('取消收藏','Unsave'):tr('收藏','Save')} title={mark.fav?tr('已收藏','Saved'):tr('收藏','Save')} onClick={()=>toggle(x,'fav')} className={'relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full hover:bg-panel '+(mark.fav?'text-pulse':'text-mute')}><svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5"><path d="M12 20s-8-4.6-8-10.6A4.4 4.4 0 0112 6.5a4.4 4.4 0 018 2.9C20 15.400 12 20 12 20z" fill={mark.fav?'currentColor':'none'} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/></svg></button>
+  </div>
+ </article>;
+}
+
 function Row({x,shared,mark,open,setOpen,toggle,remove}){
  const url=safeUrl(x.url),pid='d-'+x.id,v=view(x),blank=!v.use||v.use===UNKNOWN,excerpt=LANG==='en'&&!x.en;
  return <article className={'card mt-3 overflow-hidden rounded-2xl border border-line bg-raise '+(open?'card-open':'')}>
@@ -332,20 +358,7 @@ function Row({x,shared,mark,open,setOpen,toggle,remove}){
   </div>
   <div id={pid} inert={open?undefined:''} className={'grid transition-[grid-template-rows,visibility] duration-200 motion-reduce:transition-none '+(open?'visible grid-rows-[1fr]':'invisible grid-rows-[0fr]')}>
    <div className="min-h-0 overflow-hidden"><div className="border-t border-line px-4 pb-4 pt-4">
-    <dl className="grid gap-x-4 gap-y-3 leading-relaxed sm:grid-cols-[6rem_1fr]">
-     {[[tr('更新了什么','What changed'),v.what],[tr('重要程度','Importance'),LEVELS[x.level]&&levelName(x.level)+(v.why?tr('：',': ')+v.why:'')],[tr('影响群体','Who it affects'),v.who?.join(tr('、',', '))],[tr('类型','Type'),x.type&&typeName(x.type)]].filter(r=>r[1]).map(([k,v])=><div key={k} className="sm:contents"><dt className="text-sm text-mute sm:pt-0.5">{k}</dt><dd className="break-words">{v}</dd></div>)}
-    </dl>
-    <details className="group mt-3 text-sm text-mute">
-     <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">{x.auto?tr('官方原文摘录','Official excerpt'):tr('你粘贴的公告原文','Text you pasted')}<Caret className="group-open:rotate-180"/></summary>
-     <p className="whitespace-pre-wrap break-words leading-relaxed">{x.raw}</p>
-    </details>
-    <div className="mt-3 flex flex-wrap items-center gap-2">
-     <Btn on={!!mark.read} onClick={()=>toggle(x,'read')}>{mark.read?tr('已读','Read'):tr('标记已读','Mark as read')}</Btn>
-     <Btn on={!!mark.fav} onClick={()=>toggle(x,'fav')}>{mark.fav?tr('已收藏','Saved'):tr('收藏','Save')}</Btn>
-     {!x.auto&&<button type="button" onClick={()=>remove(x.id)} className="min-h-[40px] px-2 text-sm text-alert">{tr('删除','Delete')}</button>}
-     {url&&<a href={url} target="_blank" rel="noreferrer" className="inline-flex min-h-[40px] items-center px-2 text-sm text-accent underline underline-offset-2">{tr('查看官方原文','Official post')}</a>}
-    </div>
-    {x.more?.length>0&&<div className="mt-3 text-sm"><p className="text-mute">{tr('同一事件的其他原文','Other posts on this')}</p>{x.more.filter(l=>safeUrl(l.url)).map((l,i)=><a key={l.url} href={l.url} target="_blank" rel="noreferrer" className="block py-1 text-accent underline underline-offset-2">{tr(l.title,'Related post '+(i+1))}</a>)}</div>}
+    <Details x={x} mark={mark} toggle={toggle} remove={remove}/>
    </div></div>
   </div>
  </article>;
@@ -366,7 +379,9 @@ function Panel({title,close,children}){
 }
 
 // 搜索和筛选：已选条件显示成可移除标签，点“筛选”打开选择框。同一组可多选，不同组要同时符合
-const NO_FILTER={vendor:[],level:[],type:[],mark:[]};
+const NO_FILTER={vendor:[],level:[],type:[],mark:[],time:[]};
+// 时间筛选：“近 7 日”包含今天；“更早”是 7 天以前
+const IN_TIME={today:d=>d>=day(0),week:d=>d>=day(6),older:d=>d<day(6)};
 function Filters({q,setQ,sel,setSel,vendors,count,children}){
  const [open,setOpen]=useState(false),btn=useRef(),root=useRef();
  useEffect(()=>{ // 点面板外面就收起
@@ -374,7 +389,7 @@ function Filters({q,setQ,sel,setSel,vendors,count,children}){
   const out=e=>{if(!root.current?.contains(e.target))setOpen(false)};
   document.addEventListener('pointerdown',out);return()=>document.removeEventListener('pointerdown',out);
  },[open]);
- const groups=[['vendor',tr('厂商','Company'),vendors.map(n=>[n,vendorName(n)])],['level',tr('重要程度','Importance'),Object.keys(LEVELS).map(k=>[k,levelName(k)])],['type',tr('类型','Type'),TYPES.map(n=>[n,typeName(n)])],['mark',tr('我的标记','Mine'),[['fav',tr('收藏','Saved')],['unread',tr('未读','Unread')]]]];
+ const groups=[['vendor',tr('厂商','Company'),vendors.map(n=>[n,vendorName(n)])],['level',tr('重要程度','Importance'),Object.keys(LEVELS).map(k=>[k,levelName(k)])],['type',tr('类型','Type'),TYPES.map(n=>[n,typeName(n)])],['mark',tr('我的标记','Mine'),[['fav',tr('收藏','Saved')],['unread',tr('未读','Unread')]]],['time',tr('时间','Date'),[['today',tr('今日','Today')],['week',tr('近 7 日','Last 7 days')],['older',tr('更早','Earlier')]]]];
  const flip=(k,x)=>setSel(s=>({...s,[k]:s[k].includes(x)?s[k].filter(i=>i!==x):[...s[k],x]}));
  const chips=groups.flatMap(([k,name,opts])=>opts.filter(o=>sel[k].includes(o[0])).map(([x,n])=>({k,x,label:n})));
  const close=()=>{setOpen(false);btn.current?.focus()};
@@ -451,6 +466,17 @@ function App(){
  const [auto,setAuto]=useState([]),[state,setState]=useState('loading'),[digest,setDigest]=useState(null);
  const [dark,setDark]=useState(()=>document.documentElement.classList.contains('dark'));
  const [sel,setSel]=useState(NO_FILTER),[q,setQ]=useState('');
+ // 首页只放前 10 条；地址带 #all 时是“全部更新”界面，浏览器返回键可回首页
+ const [full,setFull]=useState(location.hash==='#all'),homeY=useRef(null);
+ const [at,setAt]=useState(0),[detail,setDetail]=useState(null),cols=useCols();
+ useEffect(()=>{document.documentElement.dataset.slide=BRANDS[at]},[at]);
+ const [sortBy,setSortBy]=useState('date'); // 列表排序：date 或 level，三个时间分组一起生效
+ useEffect(()=>{
+  const on=()=>{const f=location.hash==='#all';setFull(f);setDetail(null);setTimeout(()=>scrollTo(0,f?0:homeY.current||0),0)};
+  addEventListener('hashchange',on);return ()=>removeEventListener('hashchange',on);
+ },[]);
+ const showAll=()=>{homeY.current=scrollY;location.hash='all'};
+ const showHome=()=>{if(homeY.current!==null){history.back();return}history.replaceState(null,'',location.pathname+location.search);setFull(false);scrollTo(0,0)};
  const [panel,setPanel]=useState(null),[text,setText]=useState(''),[msg,setMsg]=useState('');
  useEffect(()=>{
   const get=f=>fetch(f,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
@@ -469,32 +495,47 @@ function App(){
  const pass=(k,x)=>!sel[k].length||sel[k].includes(x);
  const all=[...items,...auto];
  const rank=x=>x.level==='高'?0:x.level==='低'?2:1;
- const list=all.filter(x=>pass('vendor',x.vendor)&&pass('type',x.type)&&pass('level',x.level)&&(!sel.mark.includes('fav')||markOf(x).fav)&&(!sel.mark.includes('unread')||!markOf(x).read)&&[x.title,x.source_title,x.raw,x.what,x.use,x.vendor,x.en?.title,x.en?.use,x.en?.what,...(x.en?.who||[]),...(x.who||[]),...(x.more||[]).map(l=>l.title)].join(' ').toLowerCase().includes(q.trim().toLowerCase())).sort((a,b)=>b.date.localeCompare(a.date)||rank(a)-rank(b));
+ const list=all.filter(x=>pass('vendor',x.vendor)&&pass('type',x.type)&&pass('level',x.level)&&(!sel.time.length||sel.time.some(t=>IN_TIME[t](x.date)))&&(!sel.mark.includes('fav')||markOf(x).fav)&&(!sel.mark.includes('unread')||!markOf(x).read)&&[x.title,x.source_title,x.raw,x.what,x.use,x.vendor,x.en?.title,x.en?.use,x.en?.what,...(x.en?.who||[]),...(x.who||[]),...(x.more||[]).map(l=>l.title)].join(' ').toLowerCase().includes(q.trim().toLowerCase())).sort((a,b)=>b.date.localeCompare(a.date)||rank(a)-rank(b));
  const sharedImages=new Set(all.map(x=>x.image).filter((u,i,a)=>u&&a.indexOf(u)!==i));
- const group=d=>d>=day(0)?'今天':d===day(1)?'昨天':d>=day(6)?'近 7 天':'更早';
+ const group=d=>d>=day(0)?'今日':d>=day(6)?'近 7 日':'更早';
  const vendors=Object.keys(VENDORS).filter(n=>['OpenAI','Anthropic','Google','Meta'].includes(n)||all.some(x=>x.vendor===n));
  const add=()=>{
   if(text.trim().length<15){setMsg(tr('内容太短，请粘贴完整的公告段落。','Too short. Paste the full announcement.'));return}
   setItems([parse(text.trim()),...items]);setText('');setMsg('');setPanel(null);reset();
  };
+ const groups=['今日','近 7 日','更早'].map(g=>{const s=list.filter(x=>group(x.date)===g);return [g,sortBy==='level'?[...s].sort((a,b)=>rank(a)-rank(b)||b.date.localeCompare(a.date)):s]});
+ const shown=full?list:groups.flatMap(e=>e[1]).slice(0,10);
  return <div className="mx-auto max-w-3xl px-4 py-6 sm:py-10">
+  {state==='ok'&&<Ambient items={auto} at={at}/>}
   <header className="flex items-center justify-between gap-2">
    <Brand/>
    <div className="flex shrink-0 rounded-full bg-panel g-soft p-1"><button type="button" lang={lang==='en'?'zh-CN':'en'} aria-label={tr('切换到英文','Switch to Chinese')} title={tr('Switch to English','切换到中文')} onClick={()=>setLang(lang==='en'?'zh':'en')} className="grid h-11 w-10 shrink-0 place-items-center rounded-full text-sm font-bold transition-colors hover:bg-bg active:bg-line sm:w-11">{lang==='en'?'中':'EN'}</button><IconBtn label={tr('官方来源','Official sources')} icon="source" onClick={()=>setPanel('src')}/><IconBtn label={tr('导入更新','Import')} icon="import" onClick={()=>setPanel('add')}/><IconBtn label={dark?tr('浅色模式','Light mode'):tr('深色模式','Dark mode')} icon={dark?'sun':'moon'} onClick={theme}/></div>
   </header>
-  {state==='ok'&&<Carousel items={auto}/>}
-  <Digest d={digest}/>
+  {full?<div className="mt-6 flex items-center gap-3"><button type="button" onClick={showHome} className="min-h-[44px] rounded-full bg-panel g-soft px-4 text-sm font-semibold">{tr('← 返回首页','← Back')}</button><h2 className="text-lg font-bold">{tr('全部更新','All updates')}</h2></div>:<>{state==='ok'&&<Carousel items={auto} at={at} setAt={setAt}/>}
+  <Digest d={digest}/></>}
   <Filters q={q} setQ={setQ} sel={sel} setSel={setSel} vendors={vendors} count={list.length}>
-   <div className="flex shrink-0 rounded-full bg-panel g-soft p-1">{[[tr('全部展开','Expand all'),true,list.every(x=>opened[x.id])],[tr('全部收起','Collapse all'),false,!list.some(x=>opened[x.id])]].map(([n,on,off])=><button key={n} type="button" disabled={off} onClick={()=>setAll(on)} className="min-h-[44px] rounded-full px-3.5 text-sm enabled:hover:bg-raise disabled:opacity-45">{n}</button>)}</div>
+   <div className="flex shrink-0 items-center rounded-full bg-panel g-soft p-1">{[[tr('全部展开','Expand all'),'M7 9l5-5 5 5M7 15l5 5 5-5',()=>setAll(true),list.every(x=>opened[x.id])],[tr('全部收起','Collapse all'),'M7 4l5 5 5-5M7 20l5-5 5 5',()=>setAll(false),!list.some(x=>opened[x.id])],null,[tr('按日期排列','Sort by date'),'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4',()=>setSortBy('date'),false,sortBy==='date'],[tr('按重要程度排列','Sort by importance'),'M6 21V4h11l-2 4 2 4H6',()=>setSortBy('level'),false,sortBy==='level']].slice(full?3:0).map((t,i)=>{if(!t)return <span key={i} aria-hidden="true" className="mx-1 h-6 w-px bg-line"/>;const [n,d,run,off,on]=t;return <button key={i} type="button" aria-label={n} title={n} aria-pressed={on} disabled={off} onClick={run} className={'grid h-11 w-11 place-items-center rounded-full transition-colors disabled:opacity-35 '+(on?'bg-accent text-bg':'enabled:hover:bg-raise')}><svg aria-hidden="true" viewBox="0 0 24 24" className="h-[22px] w-[22px]"><path d={d} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></button>})}</div>
   </Filters>
   <main>
    {state==='error'&&<p role="alert" className="mt-6 rounded-lg border border-alert p-4 leading-relaxed">{location.protocol==='file:'?tr('直接双击打开时，浏览器不允许读取 updates.json。请用本地服务器预览，或打开线上网页。','Browsers cannot read updates.json from a file opened directly. Use a local server or the live page.'):tr('更新数据没有读取成功，请刷新重试。','Could not load updates. Please refresh.')}{items.length>0&&tr('下面只显示你手动导入的更新。','Only your imported updates are shown below.')}</p>}
-   {['今天','昨天','近 7 天','更早'].map(g=>{const s=list.filter(x=>group(x.date)===g);return s.length>0&&<section key={g} className="mt-8"><h2 className="text-sm font-semibold text-mute">{tr(g+'（'+s.length+'）',{'今天':'Today','昨天':'Yesterday','近 7 天':'Last 7 days','更早':'Earlier'}[g]+' ('+s.length+')')}</h2>{s.map(x=><Row key={x.id} x={x} shared={sharedImages.has(x.image)} open={!!opened[x.id]} setOpen={on=>setOpened(o=>({...o,[x.id]:on}))} mark={markOf(x)} toggle={toggle} remove={id=>setItems(items.filter(i=>i.id!==id))}/>)}</section>})}
+   {groups.map(([g,s])=>{const rows=s.filter(x=>shown.includes(x));return (rows.length>0||(g==='今日'&&!filtered&&list.length>0))&&<section key={g} className="mt-8"><h2 className="text-sm font-semibold text-mute">{tr(g+'（'+s.length+'）',{'今日':'Today','近 7 日':'Last 7 days','更早':'Earlier'}[g]+' ('+s.length+')')}</h2>{!s.length&&<p className="mt-2 text-sm text-mute">{tr('今天还没有新的更新。','No new updates today.')}</p>}{full?rows.length>0&&<div className="mt-3 flex items-start gap-2 sm:gap-3">{Array.from({length:cols},(_,c)=><div key={c} className="flex min-w-0 flex-1 flex-col gap-2 sm:gap-3">{rows.filter((_,i)=>i%cols===c).map(x=><Tile key={x.id} x={x} shared={sharedImages.has(x.image)} mark={markOf(x)} show={()=>setDetail(x.id)} toggle={toggle}/>)}</div>)}</div>:rows.map(x=><Row key={x.id} x={x} shared={sharedImages.has(x.image)} open={!!opened[x.id]} setOpen={on=>setOpened(o=>({...o,[x.id]:on}))} mark={markOf(x)} toggle={toggle} remove={id=>setItems(items.filter(i=>i.id!==id))}/>)}</section>})}
    {state==='loading'&&<p className="mt-10 text-center text-mute">{tr('正在读取更新…','Loading…')}</p>}
    {state==='ok'&&!list.length&&<div className="mt-10 text-center text-mute"><p>{filtered?tr('没有符合条件的更新。','No matching updates.'):tr('还没有收录任何更新。','No updates yet.')}</p>{filtered&&<Btn className="mt-3" onClick={reset}>{tr('清除筛选','Clear filters')}</Btn>}</div>}
+   {shown.length<list.length&&<button type="button" onClick={showAll} className="mx-auto mt-5 flex min-h-[48px] flex-col items-center justify-center rounded-full px-6 text-sm font-semibold hover:bg-panel">{tr('展示更多','Show more')}<Caret/></button>}
    {list.length>0&&<p className="mt-3 text-right text-sm text-mute">{tr('共 '+list.length+' 条',list.length+' items')}</p>}
   </main>
   <footer className="mt-10 text-sm leading-relaxed text-mute">{tr('解读和总结由 AI 根据官方公告生成，可能有误，请以原文为准。','Summaries are generated by AI from official announcements and may contain mistakes. ')}{digest?.checked&&tr('最近检查：'+digest.checked+'。','Last checked: '+digest.checked+'.')}</footer>
+  {full&&all.filter(x=>x.id===detail).map(x=>{const v=view(x);return <Panel key={x.id} title={vendorName(x.vendor)} close={()=>setDetail(null)}>
+   <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-raise">
+    {x.image&&!sharedImages.has(x.image)&&<Cover x={x}/>}
+    <div className="p-4">
+     <div className="flex items-center gap-2"><Level x={x}/><span className="text-sm text-mute">{x.date}</span></div>
+     <h3 className="mt-2 break-words text-lg font-semibold leading-snug">{v.title&&v.title!==UNKNOWN?v.title:x.raw}</h3>
+     {v.use&&v.use!==UNKNOWN&&<p className="mb-4 mt-1 break-words leading-relaxed"><span className="text-mute">{tr('用处：','Use: ')}</span>{v.use}</p>}
+     <Details x={x} mark={markOf(x)} toggle={toggle} remove={id=>{setDetail(null);setItems(items.filter(i=>i.id!==id))}}/>
+    </div>
+   </div>
+  </Panel>})}
   {panel==='src'&&<Panel title={tr('官方来源','Official sources')} close={()=>setPanel(null)}>
    {[[tr('每天自动检查','Checked daily'),true],[tr('需要自己查看','Check yourself'),false]].map(([h,on])=><section key={h} className="mt-5"><h3 className="text-sm font-semibold text-mute">{h}</h3><ul className="mt-1">{SOURCES.filter(s=>!!s[2]===on).map(([n,u])=><li key={n}><a className="block py-2 text-accent underline underline-offset-2" href={u} target="_blank" rel="noreferrer">{n}</a></li>)}</ul></section>)}
   </Panel>}
